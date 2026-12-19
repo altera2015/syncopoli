@@ -1,7 +1,5 @@
-# ? an idiosyncracy in windows+android studio
-# make(e=87) Parameter is incorrect
-APP_SHORT_COMMANDS := true
-
-# armeabi is deprecated
-APP_ABI := armeabi-v7a x86 arm64-v8a
-APP_PLATFORM := android-16
+# The app runs these two programs as child processes: ssh (dropbear's client) and rsync.
+APP_MODULES := ssh rsync
+APP_PLATFORM := android-26
+# dropbear calls getpass() without declaring it; recent clang treats that as an error.
+APP_CFLAGS += -include $(abspath $(dir $(lastword $(MAKEFILE_LIST))))/compat.h

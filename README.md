@@ -1,3 +1,38 @@
+Syncopoli (modernised fork)
+===========================
+
+A fork of [Syncopoli](https://gitlab.com/fengshaun/syncopoli) by Ashkan Moradi, updated for current
+Android (tested on Android 17). It still uses rsync, over SSH or to an rsync daemon, with the same
+bundled rsync 3.1.1 and Dropbear SSH client.
+
+What changed
+------------
+* **Live progress**: percentage, bytes, speed, time left, files sent and the current file, in the app
+  and in a notification with a Cancel button. Comes from rsync's `--info=progress2` output.
+* **Plain-English errors**: failures name the cause and what to do (login refused, host key not
+  trusted, server unreachable...), with the full log one tap away.
+* **New UI** in Jetpack Compose and Material 3, with run history per profile.
+* **Reliable background syncs**: WorkManager with a foreground service, so long syncs aren't stopped
+  after 10 minutes. Automatic syncs check the server is reachable first and say why they skipped.
+* **Runs on modern Android**: rsync and ssh are packaged as native libraries, the only place Android
+  10+ allows an app to execute programs from.
+* Fixes: "charger only" works without "Wi-Fi only", network-name checks get the permission they
+  need, profile names may contain quotes.
+
+Installs as `org.amoradi.syncopoli.fork`, next to the original. Settings exports are compatible both
+ways: Export in the original app, Import in this one.
+
+Building
+--------
+Needs the Android SDK and NDK 29 (`sdk.dir` in `local.properties`) and JDK 21, which Gradle can
+download itself.
+
+    git submodule update --init
+    ./gradlew assembleDebug
+
+Original README
+===============
+
 Syncopoli - Rsync for Android
 =============================
 
