@@ -67,7 +67,7 @@ import org.amoradi.syncopoli.sync.RemoteBrowser
  * "" is the home folder, other relative paths are inside it, absolute paths start with `/`.
  * For the rsync daemon, "" is the module list and other paths start with a module.
  */
-private object RemotePaths {
+internal object RemotePaths {
     fun child(path: String, name: String) = when (path) {
         "" -> name
         "/" -> "/$name"

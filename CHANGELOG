@@ -8,6 +8,8 @@ v1.0.0 (Syncopoli++)
 - Host key checks: confirm a new server's fingerprint; a red warning when a server's key changed
 - Import keys made with ssh-keygen (OpenSSH/PEM), converted with a bundled dropbearconvert
 - Server paths with spaces work over SSH (--protect-args)
+- Passwords are stored encrypted with an Android Keystore key; older plain-text ones are migrated
+- Unit test suite (JVM, seconds) and GitHub Actions CI on pull requests; releases run it too
 - Security fixes: host keys are only trusted if they match the fingerprint shown; server address,
   username and key path are validated or quoted before reaching ssh/rsync; "Run as root" quotes
   every argument; exports leave out passwords; imports can't enable root; broadcast-triggered

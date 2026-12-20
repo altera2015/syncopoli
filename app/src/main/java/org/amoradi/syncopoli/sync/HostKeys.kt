@@ -35,12 +35,8 @@ class HostKeys(context: Context) {
     suspend fun check(s: Settings): Status = when (val r = fetchFingerprint(s)) {
         is Result.Error -> Status.Unreachable(r.message)
         is Result.Fingerprint -> {
-            val stored = withContext(Dispatchers.IO) { storedFingerprints(s.serverAddress) }
-            when {
-                stored.isEmpty() -> Status.New(r.value)
-                stored.any { it.equals(r.value, ignoreCase = true) } -> Status.Trusted(r.value)
-                else -> Status.Changed(r.value, stored)
-            }
+            val lines = withContext(Dispatchers.IO) { knownLines() }
+            statusFor(lines, s.serverAddress, r.value)
         }
     }
 
@@ -69,9 +65,7 @@ class HostKeys(context: Context) {
     }
 
     /** SHA-1 fingerprints of the keys known_hosts holds for [host], formatted like dropbear's. */
-    private fun storedFingerprints(host: String): List<String> = knownLines()
-        .filter { it.substringBefore(' ') == host }
-        .mapNotNull { line -> line.split(' ').getOrNull(2)?.let(::fingerprintOf) }
+    private fun storedFingerprints(host: String): List<String> = fingerprintsFor(knownLines(), host)
 
     private fun forget(host: String) {
         if (!tools.knownHosts.exists()) return
@@ -129,6 +123,21 @@ class HostKeys(context: Context) {
 
     companion object {
         private val FINGERPRINT = Regex("""Fingerprint: \S+ ([0-9a-fA-F:]+)""")
+
+        /** SHA-1 fingerprints of the keys in known_hosts [lines] ("host type base64") for [host]. */
+        fun fingerprintsFor(lines: List<String>, host: String): List<String> = lines
+            .filter { it.substringBefore(' ') == host }
+            .mapNotNull { line -> line.split(' ').getOrNull(2)?.let(::fingerprintOf) }
+
+        /** Compares the [presented] fingerprint with what known_hosts [lines] trust for [host]. */
+        fun statusFor(lines: List<String>, host: String, presented: String): Status {
+            val stored = fingerprintsFor(lines, host)
+            return when {
+                stored.isEmpty() -> Status.New(presented)
+                stored.any { it.equals(presented, ignoreCase = true) } -> Status.Trusted(presented)
+                else -> Status.Changed(presented, stored)
+            }
+        }
 
         /** "ab:cd:…": SHA-1 of the base64 key blob from a known_hosts line, as dropbear prints it. */
         fun fingerprintOf(base64Key: String): String? = try {
