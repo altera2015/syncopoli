@@ -93,7 +93,7 @@ downloaded from their official releases, checked and cross-compiled during the b
     ./gradlew assembleDebug                # build app/build/outputs/apk/debug/app-debug.apk
     ./gradlew testDebugUnitTest lintDebug  # unit tests and lint; a few seconds, no phone needed
 
-GitHub Actions runs the tests and lint on every pull request and builds a debug APK. Pushing a tag
+GitHub Actions runs the tests and lint on every pull request. Only pushing a tag
 such as `v1.0.0` (matching `versionName` in `app/build.gradle.kts`) builds a release and attaches the
 APK. To sign it, set the repository secrets `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`,
 `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD`. Without them, the release gets an unsigned APK.
