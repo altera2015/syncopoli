@@ -37,6 +37,7 @@ Install
 -------
 Download the APK from the [Releases](https://github.com/altera2015/syncopoli/releases) page and open
 it on the phone. It installs as `org.amoradi.syncopoli.fork`, so it can sit next to the original app.
+Until the first release is published, build the APK yourself (see [Development](#development)).
 
 Getting started
 ---------------
@@ -73,8 +74,13 @@ Security
 --------
 * Passwords are encrypted with a key held in the Android Keystore. Settings exports leave them
   out. Still, a key is safer than a password.
+* The imported private key is kept in the app's private storage, readable only by the app, but it
+  isn't encrypted beyond Android's own storage encryption. Use a key only for this purpose, so
+  you can remove it from the server's `authorized_keys` if the phone is lost.
 * Trusting a server saves exactly the key whose fingerprint you were shown.
 * Server addresses, usernames and paths are checked, so they can't be read as rsync or ssh options.
+* The bundled rsync 3.5.2 and Dropbear 2026.95 are built from the official releases, with
+  their security fixes.
 * An import can't switch on "Run as root". After an import, the app tells you which server it now
   points to.
 
