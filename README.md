@@ -30,8 +30,9 @@ Features
 * **Automatic syncs** every few hours, optionally only on Wi-Fi, on specific networks or while
   charging. Long syncs keep running in the background.
 * **History** of each profile's runs.
-* Passwords are stored encrypted. Settings can be exported and imported, including from the
-  original Syncopoli.
+* **Imports classic Syncopoli exports**, so your server settings and profiles carry over (see
+  [Moving from Syncopoli](#moving-from-syncopoli)).
+* Passwords are stored encrypted. Settings can be exported and imported.
 * In English, Czech, Dutch, French, German, Italian, Japanese, Portuguese, Russian, Spanish and
   Ukrainian. It follows the phone's language; on Android 13 and later you can also pick one for
   this app alone, in Android's settings under *Apps → Syncopoli++ → Language*.
@@ -72,6 +73,19 @@ suggests turning on notifications and letting syncs run in the background; you c
   Magisk's `su`.
 * Other apps, such as Tasker, can start a profile by sending the broadcast
   `org.amoradi.syncopoli.SYNC_PROFILE` with the extra `profile_name`.
+
+Moving from Syncopoli
+---------------------
+Syncopoli++ reads the export files of the classic Syncopoli app, so you don't have to set
+everything up again:
+
+1. In the classic app, export your settings to a file.
+2. In Syncopoli++, open *Settings → Import settings* and pick that file.
+
+This brings over the server, username, rsync options, sync schedule and all profiles. Passwords in
+the file are stored encrypted. Import your private key again under *Settings*, since the new app
+keeps its own copy, and confirm the server's fingerprint once. Both apps can stay installed side by
+side, and Syncopoli++ exports can be read by the classic app too.
 
 Security
 --------
