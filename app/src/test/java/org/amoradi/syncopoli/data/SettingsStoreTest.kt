@@ -2,6 +2,7 @@ package org.amoradi.syncopoli.data
 
 import org.amoradi.syncopoli.data.SettingsStore.Companion.KEY_AS_ROOT
 import org.amoradi.syncopoli.data.SettingsStore.Companion.KEY_PORT
+import org.amoradi.syncopoli.data.SettingsStore.Companion.KEY_PRIVATE_KEY
 import org.amoradi.syncopoli.data.SettingsStore.Companion.KEY_RSYNC_PASSWORD
 import org.amoradi.syncopoli.data.SettingsStore.Companion.KEY_SERVER_ADDRESS
 import org.amoradi.syncopoli.data.SettingsStore.Companion.KEY_SSH_PASSWORD
@@ -107,5 +108,21 @@ class SettingsStoreTest {
         val store = SettingsStore(prefs, cipher)
         store.importValues(mapOf("evil_key" to "x"))
         assertFalse("evil_key" in prefs.values)
+    }
+
+    @Test
+    fun importKeepsTheCurrentKeyWhenTheFileHasOneThisAppCantRead() {
+        val readable = setOf("/data/user/0/fork/files/key")
+        val store = SettingsStore(prefs, cipher) { it in readable }
+        store.update { it.copy(privateKeyPath = "/data/user/0/fork/files/key") }
+        store.importValues(mapOf(KEY_PRIVATE_KEY to "/data/user/0/org.amoradi.syncopoli/files/id_rsa"))
+        assertEquals("/data/user/0/fork/files/key", store.current.privateKeyPath)
+    }
+
+    @Test
+    fun importTakesAKeyPathThatIsReadable() {
+        val store = SettingsStore(prefs, cipher) { true }
+        store.importValues(mapOf(KEY_PRIVATE_KEY to "/data/user/0/fork/files/key"))
+        assertEquals("/data/user/0/fork/files/key", store.current.privateKeyPath)
     }
 }

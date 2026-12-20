@@ -92,6 +92,7 @@ import org.amoradi.syncopoli.data.Repo
 import org.amoradi.syncopoli.data.Settings
 import org.amoradi.syncopoli.sync.HostKeys
 import org.amoradi.syncopoli.sync.KeyImport
+import org.amoradi.syncopoli.sync.Root
 import org.amoradi.syncopoli.sync.SyncScheduler
 import org.amoradi.syncopoli.sync.Tools
 
@@ -126,6 +127,7 @@ fun SettingsScreen(nav: Navigator) {
     val s by Repo.settings.settings.collectAsStateWithLifecycle()
     var dialog by remember { mutableStateOf<Dialog?>(null) }
     val tick = resumeTick()
+    val rooted = remember(tick) { Root.hasSu() }
     val hostKeys = remember { HostKeys(ctx) }
     val tools = remember { Tools(ctx) }
     var trusted by remember { mutableStateOf(hostKeys.knownHostCount()) }
@@ -407,7 +409,8 @@ fun SettingsScreen(nav: Navigator) {
                     dialog = Dialog.Text(res.getString(R.string.settings_rsync_options_title), s.rsyncOptions, res.getString(R.string.settings_rsync_options_hint), mono = true) { v -> update { it.copy(rsyncOptions = v.trim()) } }
                 }
             }
-            item {
+            // Only offered on a rooted phone, but always shown while on so it can be turned off.
+            if (s.asRoot || rooted) item {
                 SwitchRow(Icons.Rounded.Security, stringResource(R.string.settings_root_title), stringResource(R.string.settings_root_text), s.asRoot) { v -> update { it.copy(asRoot = v) } }
             }
 

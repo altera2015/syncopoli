@@ -69,8 +69,8 @@ suggests turning on notifications and letting syncs run in the background; you c
 **Tips**
 * A source path ending in `/` copies the folder's contents; without it, the folder itself is copied.
 * Extra rsync options can be set for all profiles in Settings, or per profile.
-* "Run as root" (Settings) can sync folders apps can't normally read. It needs a rooted phone with
-  Magisk's `su`.
+* "Run as root" (Settings) can sync folders apps can't normally read. It only appears on a rooted
+  phone, when the app finds `su` (as Magisk installs it).
 * Other apps, such as Tasker, can start a profile by sending the broadcast
   `org.amoradi.syncopoli.SYNC_PROFILE` with the extra `profile_name`.
 
@@ -84,7 +84,8 @@ everything up again:
 
 This brings over the server, username, rsync options, sync schedule and all profiles. Passwords in
 the file are stored encrypted. Import your private key again under *Settings*, since the new app
-keeps its own copy, and confirm the server's fingerprint once. Both apps can stay installed side by
+keeps its own copy and can't use the classic app's key file, and confirm the server's fingerprint
+once. Both apps can stay installed side by
 side, and Syncopoli++ exports can be read by the classic app too.
 
 Security
