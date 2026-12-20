@@ -1,0 +1,1 @@
+Sincronize pastas do celular com seu servidor via rsync, com progresso ao vivo
