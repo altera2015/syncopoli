@@ -45,13 +45,13 @@
     <!-- Label above the destination folder field, when copying to the phone -->
     <string name="edit_destination_local">Destino en este teléfono</string>
     <!-- Shown under the destination field when no server is configured yet -->
-    <string name="edit_server_not_set_up">Configura el servidor en Ajustes para explorar sus carpetas</string>
+    <string name="edit_server_not_set_up">Configura el servidor en Configuración para explorar sus carpetas</string>
     <!-- Content description of the icon button that removes one source folder -->
     <string name="edit_remove">Quitar</string>
     <!-- Label of the field for additional rsync command-line options -->
     <string name="edit_rsync_options">Opciones extra de rsync (opcional)</string>
     <!-- Under the rsync options field. %1$s: the global rsync options from Settings, e.g. "-rltv" -->
-    <string name="edit_rsync_options_help">Se añaden después de las opciones de Ajustes: %1$s</string>
+    <string name="edit_rsync_options_help">Se añaden después de las opciones de Configuración: %1$s</string>
 
     <!-- ===== Profile screen: one sync profile, its route and its history ===== -->
     <!-- Content descriptions of the top bar icons -->

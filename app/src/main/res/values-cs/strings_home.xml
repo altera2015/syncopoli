@@ -35,7 +35,7 @@
     <string name="home_auto_sync_due">Automatická synchronizace je na řadě</string>
     <!-- %d is a number of hours; "h" is the abbreviation for hours -->
     <plurals name="home_auto_sync_every_hours">
-        <item quantity="one">Automatická synchronizace každou %d h</item>
+        <item quantity="one">Automatická synchronizace každou hodinu</item>
         <item quantity="few">Automatická synchronizace každé %d h</item>
         <item quantity="many">Automatická synchronizace každých %d h</item>
         <item quantity="other">Automatická synchronizace každých %d h</item>

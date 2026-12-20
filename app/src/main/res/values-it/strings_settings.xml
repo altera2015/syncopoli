@@ -66,7 +66,7 @@
     <!-- Shown under "SSH password" when a private key is imported -->
     <string name="settings_ssh_password_unused">Non usata finché è impostata una chiave</string>
     <string name="settings_ssh_password_hint">Salvata cifrata su questo telefono. Una chiave resta comunque più sicura.</string>
-    <string name="settings_trust_server_title">Fidati del server</string>
+    <string name="settings_trust_server_title">Server attendibili</string>
     <string name="settings_trust_server_needed">Necessario una volta prima della prima sincronizzazione</string>
     <!-- Shown under "Trust server". %d is the number of trusted servers. -->
     <plurals name="settings_trust_server_count">
@@ -100,13 +100,13 @@
     <string name="settings_frequency_off">Disattivata</string>
     <!-- Shown under "Frequency", short form. %d is a number of hours. -->
     <plurals name="settings_frequency_every_short">
-        <item quantity="one">Ogni %d h</item>
+        <item quantity="one">Ogni ora</item>
         <item quantity="many">Ogni %d h</item>
         <item quantity="other">Ogni %d h</item>
     </plurals>
     <!-- Option in the frequency dialog. %d is a number of hours. -->
     <plurals name="settings_frequency_every">
-        <item quantity="one">Ogni %d ora</item>
+        <item quantity="one">Ogni ora</item>
         <item quantity="many">Ogni %d di ore</item>
         <item quantity="other">Ogni %d ore</item>
     </plurals>

@@ -161,7 +161,7 @@
     <!-- The safe choice, the main (red) button -->
     <string name="prompt_dont_trust">Niet vertrouwen</string>
     <!-- The risky choice, a red text button -->
-    <string name="prompt_trust_anyway">Ik verwachtte dit, vertrouwen</string>
+    <string name="prompt_trust_anyway">Verwacht – server vertrouwen</string>
     <!-- How to see the fingerprint on the server. %1$s: a shell command (prompt_check_command), on its own line -->
     <string name="prompt_check_hint">Voer dit uit op de server om te vergelijken:\n%1$s</string>
 </resources>

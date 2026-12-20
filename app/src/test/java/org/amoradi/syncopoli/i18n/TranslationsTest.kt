@@ -59,6 +59,9 @@ class TranslationsTest {
         "pt" to setOf("one", "many", "other"),
     ).withDefault { setOf("one", "other") }
 
+    /** Languages whose "one" form also covers numbers other than 1 (21, 31...). */
+    private val oneCoversMore = setOf("ru", "uk")
+
     @Test
     fun everyLanguageIsCompleteAndMatchesTheEnglishPlaceholders() {
         val english = load(File(res, "values"))
@@ -76,9 +79,11 @@ class TranslationsTest {
                 if (en.items != null) {
                     val need = pluralForms.getValue(lang)
                     if (tr.items?.keys != need) problems += "${dir.name}: $name has plural forms ${tr.items?.keys}, needs $need"
-                    // Every form keeps the count: "one" also covers 21, 31... in Russian and Ukrainian.
+                    // Every form keeps the count, except "one" where it only means 1 ("Every hour").
+                    // In Russian and Ukrainian "one" also covers 21, 31..., so the number must stay.
                     tr.items?.forEach { (q, ph) ->
-                        if (ph != en.placeholders) problems += "${dir.name}: $name[$q] has $ph, English has ${en.placeholders}"
+                        val mayDrop = q == "one" && lang !in oneCoversMore && ph.isEmpty()
+                        if (ph != en.placeholders && !mayDrop) problems += "${dir.name}: $name[$q] has $ph, English has ${en.placeholders}"
                     }
                 }
             }

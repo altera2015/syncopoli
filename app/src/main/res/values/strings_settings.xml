@@ -96,14 +96,14 @@
     <string name="settings_frequency_title">Frequency</string>
     <!-- Automatic sync is turned off; shown under "Frequency" and as an option -->
     <string name="settings_frequency_off">Off</string>
-    <!-- Shown under "Frequency", short form. %d is a number of hours. -->
+    <!-- Shown under "Frequency", short form. %d is a number of hours. "one" may leave out the number where it only means 1; keep it in Russian and Ukrainian. -->
     <plurals name="settings_frequency_every_short">
-        <item quantity="one">Every %d h</item>
+        <item quantity="one">Every hour</item>
         <item quantity="other">Every %d h</item>
     </plurals>
-    <!-- Option in the frequency dialog. %d is a number of hours. -->
+    <!-- Option in the frequency dialog. %d is a number of hours. "one" may leave out the number where it only means 1; keep it in Russian and Ukrainian. -->
     <plurals name="settings_frequency_every">
-        <item quantity="one">Every %d hour</item>
+        <item quantity="one">Every hour</item>
         <item quantity="other">Every %d hours</item>
     </plurals>
     <string name="settings_frequency_dialog_title">Sync automatically</string>

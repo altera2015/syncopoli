@@ -34,7 +34,7 @@
     <string name="home_auto_sync_due">Sincronizzazione automatica prevista ora</string>
     <!-- %d is a number of hours; "h" is the abbreviation for hours -->
     <plurals name="home_auto_sync_every_hours">
-        <item quantity="one">Sincronizza automaticamente ogni %d h</item>
+        <item quantity="one">Sincronizza automaticamente ogni ora</item>
         <item quantity="many">Sincronizza automaticamente ogni %d h</item>
         <item quantity="other">Sincronizza automaticamente ogni %d h</item>
     </plurals>

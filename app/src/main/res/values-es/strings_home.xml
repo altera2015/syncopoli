@@ -6,7 +6,7 @@
     <!-- Content description of the "+" icon in the top bar (screen readers) -->
     <string name="home_add_profile_desc">Añadir perfil</string>
     <!-- Content description of the gear icon in the top bar (screen readers) -->
-    <string name="home_settings_desc">Ajustes</string>
+    <string name="home_settings_desc">Configuración</string>
     <!-- Floating button label when there is only one profile. Short. -->
     <string name="home_sync_now">Sincronizar</string>
     <!-- Floating button label when there are several profiles. Short. -->
@@ -34,7 +34,7 @@
     <string name="home_auto_sync_due">Sincronización automática pendiente</string>
     <!-- %d is a number of hours; "h" is the abbreviation for hours -->
     <plurals name="home_auto_sync_every_hours">
-        <item quantity="one">Se sincroniza automáticamente cada %d h</item>
+        <item quantity="one">Se sincroniza automáticamente cada hora</item>
         <item quantity="many">Se sincroniza automáticamente cada %d h</item>
         <item quantity="other">Se sincroniza automáticamente cada %d h</item>
     </plurals>
@@ -57,7 +57,7 @@
 
     <!-- ===== Home screen: setup cards at the top ===== -->
     <string name="home_setup_server_title">Configura tu servidor</string>
-    <string name="home_setup_server_text">Introduce la dirección y el inicio de sesión del ordenador con el que quieres sincronizar.</string>
+    <string name="home_setup_server_text">Introduce la dirección y el inicio de sesión del equipo con el que quieres sincronizar.</string>
     <!-- Button on the server setup card. Short. -->
     <string name="home_setup_server_action">Configurar</string>
     <string name="home_setup_files_title">Permite el acceso a los archivos</string>
@@ -73,7 +73,7 @@
     <!-- Button to hide a setup card. Short. -->
     <string name="home_setup_not_now">Ahora no</string>
     <!-- Toast after hiding a setup card -->
-    <string name="home_setup_later_in_settings">Puedes activarlo más tarde en Ajustes</string>
+    <string name="home_setup_later_in_settings">Puedes activarlo más tarde en Configuración</string>
 
     <!-- ===== Home screen: no profiles yet ===== -->
     <string name="home_empty_title">Aún no hay perfiles</string>
@@ -82,10 +82,10 @@
 
     <!-- ===== Welcome dialog, shown on first start ===== -->
     <string name="home_welcome_title">Te damos la bienvenida a Syncopoli++</string>
-    <string name="home_welcome_intro">Syncopoli++ copia carpetas entre este teléfono y un ordenador que administras, como un servidor doméstico o un NAS, usando rsync.</string>
+    <string name="home_welcome_intro">Syncopoli++ copia carpetas entre este teléfono y un equipo que administras, como un servidor doméstico o un NAS, usando rsync.</string>
     <string name="home_welcome_needs_header">Para empezar, necesitas:</string>
     <!-- A bulleted list, one item per line. Keep the "•  " bullets and line breaks. -->
-    <string name="home_welcome_needs_list">•  La dirección del ordenador, como 192.168.1.10 o nas.local\n•  rsync instalado en él\n•  Una forma de acceder: un inicio de sesión SSH (con clave o contraseña) o un módulo del daemon de rsync</string>
+    <string name="home_welcome_needs_list">•  La dirección del equipo, como 192.168.1.10 o nas.local\n•  rsync instalado en él\n•  Una forma de acceder: un inicio de sesión SSH (con clave o contraseña) o un módulo del daemon de rsync</string>
     <string name="home_welcome_outro">La configuración te los pide de uno en uno y tarda aproximadamente un minuto. Después, añades un perfil para elegir qué carpetas sincronizar.</string>
     <string name="home_welcome_set_up">Configurar servidor</string>
     <string name="home_welcome_later">Más tarde</string>

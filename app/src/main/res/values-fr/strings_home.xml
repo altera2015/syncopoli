@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation (Claude). Needs human review by a native speaker. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- ===== Home screen: top bar and main button ===== -->
     <!-- Content description of the "+" icon in the top bar (screen readers) -->
@@ -33,8 +33,9 @@
     <string name="home_next_auto_sync">Prochaine synchronisation automatique %1$s</string>
     <string name="home_auto_sync_due">Synchronisation automatique imminente</string>
     <!-- %d is a number of hours; "h" is the abbreviation for hours -->
-    <plurals name="home_auto_sync_every_hours">
-        <item quantity="one">Synchronisation automatique toutes les %d h</item>
+    <!-- "one" also covers 0 here, but 0 hours shows "Off" instead of this text -->
+    <plurals name="home_auto_sync_every_hours" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Synchronisation automatique toutes les heures</item>
         <item quantity="many">Synchronisation automatique toutes les %d h</item>
         <item quantity="other">Synchronisation automatique toutes les %d h</item>
     </plurals>

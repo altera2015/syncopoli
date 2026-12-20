@@ -33,7 +33,7 @@
     <string name="home_auto_sync_due">Automatische synchronisatie is nu aan de beurt</string>
     <!-- %d is a number of hours; "h" is the abbreviation for hours -->
     <plurals name="home_auto_sync_every_hours">
-        <item quantity="one">Synchroniseert automatisch om de %d u</item>
+        <item quantity="one">Synchroniseert automatisch elk uur</item>
         <item quantity="other">Synchroniseert automatisch om de %d u</item>
     </plurals>
     <!-- %1$s is a relative time, e.g. "5 min. ago"; %2$s is the reason, e.g. "Not on Wi-Fi" -->
