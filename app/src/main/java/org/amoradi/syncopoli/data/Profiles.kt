@@ -46,8 +46,9 @@ data class RunRecord(
 )
 
 /** Profiles and run history, kept as JSON files in app storage. */
-class ProfileStore(context: Context) {
-    private val dir = context.filesDir
+class ProfileStore(private val dir: File) {
+    constructor(context: Context) : this(context.filesDir)
+
     private val profilesFile = File(dir, "profiles.json")
     private val historyFile = File(dir, "history.json")
     private val json = Json { ignoreUnknownKeys = true; prettyPrint = true }

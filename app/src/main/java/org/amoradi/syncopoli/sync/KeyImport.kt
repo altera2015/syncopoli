@@ -25,16 +25,11 @@ class KeyImport(context: Context) {
         val raw = File(tools.sshDir, "import.tmp")
         val out = File(tools.sshDir, "import.converted")
         try {
-            input.use { i -> raw.outputStream().use { i.copyTo(it) } }
+            // At most one byte over the limit, so a huge file is rejected without reading it all.
+            input.use { i -> raw.outputStream().use { o -> copyAtMost(i, o, MAX_KEY_CHARS + 1) } }
             raw.restrictToOwner()
             val text = raw.readText(Charsets.ISO_8859_1)
-            if ("PUBLIC KEY" in text || text.trimStart().startsWith("ssh-")) {
-                return@withContext Result.Error(
-                    "That's a public key",
-                    "Import the private key: the file without .pub, for example id_ed25519. The .pub file goes in ~/.ssh/authorized_keys on the server."
-                )
-            }
-            if ("ENCRYPTED" in text || "Proc-Type: 4,ENCRYPTED" in text) return@withContext passphraseError()
+            precheck(text)?.let { return@withContext it }
             // OpenSSH and PEM keys convert; a dropbear key "converts" to itself, which also checks it.
             val ok = convert("openssh", raw, out) || convert("dropbear", raw, out)
             if (!ok) {
@@ -51,10 +46,38 @@ class KeyImport(context: Context) {
         }
     }
 
-    private fun passphraseError() = Result.Error(
-        "The key has a passphrase",
-        "The app can't unlock keys with a passphrase. Make a copy without one, e.g.:\ncp ~/.ssh/id_ed25519 phone_key && ssh-keygen -p -N \"\" -f phone_key\nand import phone_key."
-    )
+    companion object {
+        /** Problems visible in the file itself, before trying to convert it; null if none. */
+        fun precheck(text: String): Result.Error? = when {
+            "PUBLIC KEY" in text || text.trimStart().startsWith("ssh-") || text.trimStart().startsWith("ecdsa-") -> Result.Error(
+                "That's a public key",
+                "Import the private key: the file without .pub, for example id_ed25519. The .pub file goes in ~/.ssh/authorized_keys on the server."
+            )
+            "ENCRYPTED" in text -> passphraseError()
+            text.length > MAX_KEY_CHARS -> Result.Error("That file is too big to be a key", "Choose the private key file, for example id_ed25519.")
+            else -> null
+        }
+
+        /** Copies up to [limit] bytes. (InputStream.readNBytes needs API 33.) */
+        fun copyAtMost(input: java.io.InputStream, output: java.io.OutputStream, limit: Int) {
+            val buf = ByteArray(8192)
+            var left = limit
+            while (left > 0) {
+                val n = input.read(buf, 0, minOf(buf.size, left))
+                if (n < 0) break
+                output.write(buf, 0, n)
+                left -= n
+            }
+        }
+
+        /** Generous: an RSA-16384 key in PEM is about 13 KB. */
+        const val MAX_KEY_CHARS = 64 * 1024
+
+        fun passphraseError() = Result.Error(
+            "The key has a passphrase",
+            "The app can't unlock keys with a passphrase. Make a copy without one, e.g.:\ncp ~/.ssh/id_ed25519 phone_key && ssh-keygen -p -N \"\" -f phone_key\nand import phone_key."
+        )
+    }
 
     private fun convert(from: String, input: File, output: File): Boolean {
         output.delete()

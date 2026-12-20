@@ -34,9 +34,17 @@ data class Settings(
     }
 }
 
-class SettingsStore(context: Context) {
-    private val prefs: SharedPreferences =
-        context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+/**
+ * Settings in SharedPreferences. The SSH and rsync passwords are stored encrypted with [cipher];
+ * plain-text passwords left by older versions (or the original app) are encrypted on first start.
+ */
+class SettingsStore(private val prefs: SharedPreferences, private val cipher: SecretCipher) {
+    constructor(context: Context) : this(context.getSharedPreferences("settings", Context.MODE_PRIVATE), KeystoreCipher())
+
+    init {
+        migratePlainSecrets()
+    }
+
     private val _settings = MutableStateFlow(read())
     val settings: StateFlow<Settings> = _settings.asStateFlow()
 
@@ -54,9 +62,9 @@ class SettingsStore(context: Context) {
             serverAddress = getString(KEY_SERVER_ADDRESS, "")!!,
             port = getString(KEY_PORT, "22")!!.toIntOrNull() ?: 22,
             username = getString(KEY_USERNAME, "")!!,
-            sshPassword = getString(KEY_SSH_PASSWORD, "")!!,
+            sshPassword = secret(KEY_SSH_PASSWORD),
             privateKeyPath = getString(KEY_PRIVATE_KEY, "")!!,
-            rsyncPassword = getString(KEY_RSYNC_PASSWORD, "")!!,
+            rsyncPassword = secret(KEY_RSYNC_PASSWORD),
             rsyncOptions = getString(KEY_OPTIONS, Settings.DEFAULT_RSYNC_OPTIONS)!!,
             frequencyHours = getString(KEY_FREQUENCY, "8")!!.toIntOrNull() ?: 0,
             wifiOnly = getBoolean(KEY_WIFI_ONLY, false),
@@ -72,9 +80,9 @@ class SettingsStore(context: Context) {
             .putString(KEY_SERVER_ADDRESS, s.serverAddress)
             .putString(KEY_PORT, s.port.toString())
             .putString(KEY_USERNAME, s.username)
-            .putString(KEY_SSH_PASSWORD, s.sshPassword)
+            .putString(KEY_SSH_PASSWORD, seal(s.sshPassword))
             .putString(KEY_PRIVATE_KEY, s.privateKeyPath)
-            .putString(KEY_RSYNC_PASSWORD, s.rsyncPassword)
+            .putString(KEY_RSYNC_PASSWORD, seal(s.rsyncPassword))
             .putString(KEY_OPTIONS, s.rsyncOptions)
             .putString(KEY_FREQUENCY, s.frequencyHours.toString())
             .putBoolean(KEY_WIFI_ONLY, s.wifiOnly)
@@ -102,12 +110,37 @@ class SettingsStore(context: Context) {
                 // A file can't switch on running as root; that stays a choice made in Settings.
                 if (k == KEY_AS_ROOT && on && !prefs.getBoolean(k, false)) continue
                 e.putBoolean(k, on)
+            } else if (k in SECRET_KEYS) {
+                // Exports from the original app carry passwords in plain text.
+                if (v is String) e.putString(k, seal(v))
             } else if (v is String || v is Number) {
                 e.putString(k, v.toString())
             }
         }
         e.apply()
         _settings.value = read()
+    }
+
+    private fun seal(plain: String) = if (plain.isEmpty()) "" else cipher.encrypt(plain)
+
+    /** A stored password: decrypted, or a legacy plain-text value as is. Unreadable ones read as empty. */
+    private fun secret(key: String): String {
+        val stored = prefs.getString(key, "") ?: ""
+        return when {
+            stored.isEmpty() -> ""
+            SecretCipher.isEncrypted(stored) -> cipher.decrypt(stored) ?: ""
+            else -> stored
+        }
+    }
+
+    private fun migratePlainSecrets() {
+        val plain = SECRET_KEYS.mapNotNull { k ->
+            prefs.getString(k, "")?.takeIf { it.isNotEmpty() && !SecretCipher.isEncrypted(it) }?.let { k to it }
+        }
+        if (plain.isEmpty()) return
+        val e = prefs.edit()
+        for ((k, v) in plain) e.putString(k, cipher.encrypt(v))
+        e.apply()
     }
 
     companion object {

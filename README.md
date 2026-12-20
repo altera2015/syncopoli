@@ -51,6 +51,9 @@ network name and "charger only" settings.
 
 Security notes
 --------------
+* The SSH and rsync passwords are stored encrypted (AES-GCM) with a key held in the Android
+  Keystore, so the settings file alone doesn't reveal them. Passwords saved by older versions are
+  encrypted on first start. A private key is still safer than a password.
 * Settings exports leave out the SSH and rsync passwords; re-enter them after importing. Imports
   can't switch on "Run as root", and after an import the app names the server it now points to.
 * Trusting a server only saves the exact key whose fingerprint you were shown.
@@ -65,6 +68,22 @@ download itself.
 
     git submodule update --init
     ./gradlew assembleDebug
+
+Tests
+-----
+The unit tests run on the JVM in a few seconds and need neither a phone nor the NDK:
+
+    ./gradlew testDebugUnitTest            # unit tests
+    ./gradlew testDebugUnitTest lintDebug  # what CI checks on every pull request
+
+They cover rsync output parsing, command building and argument safety, error explanations,
+host key checks, password encryption and migration, settings import/export, profile storage,
+progress tracking, the server folder browser's path handling and formatting. Reports are in
+`app/build/reports/tests/`.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the tests and lint on every pull request and
+push to master, and in parallel builds the debug APK (with the native tools) and attaches it to
+the run. The release workflow runs the same tests and lint before building a release APK.
 
 Releases
 --------

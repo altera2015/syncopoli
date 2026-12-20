@@ -27,43 +27,8 @@ import java.util.Date
 class RsyncRunner(private val context: Context) {
     private val tools = Tools(context)
 
-    fun buildCommand(profile: Profile, s: Settings): List<String> {
-        requireSafeServer(s)
-        val args = mutableListOf(tools.rsync.path)
-        args += tokenize(s.rsyncOptions)
-        args += tokenize(profile.rsyncOptions)
-        // Last, so they win over the user's options: one overall progress line instead of
-        // per-file progress, the full file list up front so totals are known, unbuffered
-        // output so progress arrives live, and totals at the end.
-        args += listOf("--info=progress2", "--no-inc-recursive", "--outbuf=N", "--stats")
-
-        val remote: (String) -> String
-        when (s.protocol) {
-            Protocol.SSH -> {
-                args += "-e"
-                args += sshCommand(tools.ssh.path, s)
-                // Keeps the server's shell from splitting paths with spaces ("my album").
-                args += "--protect-args"
-                remote = { "${s.username}@${s.serverAddress}:${homeRelative(it)}" }
-            }
-            Protocol.Rsync -> {
-                args += "--port=${s.port}"
-                remote = { "${s.username}@${s.serverAddress}::$it" }
-            }
-        }
-        // End of options, so a folder whose name starts with "-" can't be read as an rsync option.
-        args += "--"
-        if (profile.direction == Direction.OUTGOING) {
-            args += profile.sources
-            args += remote(profile.destination)
-        } else {
-            args += profile.sources.map(remote)
-            args += profile.destination
-        }
-        // su hands the command to a shell: quote every argument so paths and options with spaces
-        // or shell characters ("; $( ` ...) stay data instead of running as root.
-        return if (s.asRoot) listOf("su", "--preserve-environment", "--command", args.joinToString(" ", transform = ::shellQuote)) else args
-    }
+    fun buildCommand(profile: Profile, s: Settings): List<String> =
+        buildCommand(tools.rsync.path, tools.ssh.path, profile, s)
 
     suspend fun run(profile: Profile, s: Settings, trigger: Trigger, index: Int, count: Int): RunRecord =
         withContext(Dispatchers.IO) {
@@ -173,64 +138,46 @@ class RsyncRunner(private val context: Context) {
         }
 
     /** Folds parsed output into [LiveStatus], at most a few times a second. */
-    private class ProgressTracker {
-        private var lastPublish = 0L
-        private var smoothedRate: Double? = null
-        private var currentFile: String? = null
-
-        fun onLine(line: String) {
-            if (looksLikeFileName(line)) {
-                currentFile = line
-                LiveStatus.update { it.copy(currentFile = line, phase = Phase.TRANSFERRING) }
-            }
-        }
-
-        private var transferred = 0
-
-        fun onProgress(p: ProgressLine) {
-            p.transferred?.let { transferred = maxOf(transferred, it) }
-            val now = System.currentTimeMillis()
-            val rate = p.bytesPerSecond
-            smoothedRate = smoothedRate?.let { it * 0.7 + rate * 0.3 } ?: rate
-            if (now - lastPublish < 250 && p.percent < 100) return
-            lastPublish = now
-            // rsync reports whole percents, so below 5% the estimated total is too rough to show.
-            val total = if (p.percent >= 5) p.bytes * 100 / p.percent else null
-            val remaining = total?.let { (it - p.bytes).coerceAtLeast(0) }
-            val r = smoothedRate ?: 0.0
-            val eta = if (remaining != null && r > 1024) (remaining / r).toLong() else null
-            LiveStatus.update {
-                it.copy(
-                    phase = Phase.TRANSFERRING,
-                    percent = p.percent,
-                    bytesDone = p.bytes,
-                    bytesTotal = total,
-                    bytesPerSecond = r,
-                    etaSeconds = eta,
-                    filesTransferred = transferred,
-                    filesTotal = if (p.listComplete) p.totalFiles ?: it.filesTotal else it.filesTotal,
-                    filesChecked = if (p.toCheck != null && p.totalFiles != null) p.totalFiles - p.toCheck else it.filesChecked,
-                )
-            }
-        }
-
-        private fun looksLikeFileName(line: String): Boolean {
-            if (line.endsWith("/")) return false
-            if (line.startsWith(" ")) return false
-            return NOT_FILES.none { line.startsWith(it) }
-        }
-
-        companion object {
-            val NOT_FILES = listOf(
-                "building file list", "receiving file list", "sending incremental", "receiving incremental",
-                "sent ", "total size", "Number of", "Total ", "Literal data", "Matched data", "File list",
-                "rsync", "@ERROR", "deleting ", "created directory", "skipping", "Host ", "Fingerprint",
-                "ssh:", "dbclient", "Exited", "WARNING", "ERROR", "Stopped.",
-            )
-        }
-    }
-
     companion object {
+        /** The rsync command line for [profile]: options, progress flags, transport, then paths. */
+        fun buildCommand(rsyncPath: String, sshPath: String, profile: Profile, s: Settings): List<String> {
+            requireSafeServer(s)
+            val args = mutableListOf(rsyncPath)
+            args += tokenize(s.rsyncOptions)
+            args += tokenize(profile.rsyncOptions)
+            // Last, so they win over the user's options: one overall progress line instead of
+            // per-file progress, the full file list up front so totals are known, unbuffered
+            // output so progress arrives live, and totals at the end.
+            args += listOf("--info=progress2", "--no-inc-recursive", "--outbuf=N", "--stats")
+
+            val remote: (String) -> String
+            when (s.protocol) {
+                Protocol.SSH -> {
+                    args += "-e"
+                    args += sshCommand(sshPath, s)
+                    // Keeps the server's shell from splitting paths with spaces ("my album").
+                    args += "--protect-args"
+                    remote = { "${s.username}@${s.serverAddress}:${homeRelative(it)}" }
+                }
+                Protocol.Rsync -> {
+                    args += "--port=${s.port}"
+                    remote = { "${s.username}@${s.serverAddress}::$it" }
+                }
+            }
+            // End of options, so a folder whose name starts with "-" can't be read as an rsync option.
+            args += "--"
+            if (profile.direction == Direction.OUTGOING) {
+                args += profile.sources
+                args += remote(profile.destination)
+            } else {
+                args += profile.sources.map(remote)
+                args += profile.destination
+            }
+            // su hands the command to a shell: quote every argument so paths and options with spaces
+            // or shell characters ("; $( ` ...) stay data instead of running as root.
+            return if (s.asRoot) listOf("su", "--preserve-environment", "--command", args.joinToString(" ", transform = ::shellQuote)) else args
+        }
+
         /** With --protect-args the server's shell no longer expands "~", so give rsync a home-relative path. */
         fun homeRelative(path: String): String = when {
             path == "~" -> "."
@@ -306,5 +253,63 @@ fun File.tailText(maxBytes: Int = 256 * 1024): String {
     return inputStream().use {
         it.skip(len - maxBytes)
         "…\n" + it.readBytes().toString(Charsets.UTF_8).substringAfter('\n')
+    }
+}
+
+/** Turns rsync output into [LiveStatus] updates, publishing progress at most every 250 ms. */
+internal class ProgressTracker(private val clock: () -> Long = System::currentTimeMillis) {
+    private var lastPublish = 0L
+    private var smoothedRate: Double? = null
+    private var currentFile: String? = null
+
+    fun onLine(line: String) {
+        if (looksLikeFileName(line)) {
+            currentFile = line
+            LiveStatus.update { it.copy(currentFile = line, phase = Phase.TRANSFERRING) }
+        }
+    }
+
+    private var transferred = 0
+
+    fun onProgress(p: ProgressLine) {
+        p.transferred?.let { transferred = maxOf(transferred, it) }
+        val now = clock()
+        val rate = p.bytesPerSecond
+        smoothedRate = smoothedRate?.let { it * 0.7 + rate * 0.3 } ?: rate
+        if (now - lastPublish < 250 && p.percent < 100) return
+        lastPublish = now
+        // rsync reports whole percents, so below 5% the estimated total is too rough to show.
+        val total = if (p.percent >= 5) p.bytes * 100 / p.percent else null
+        val remaining = total?.let { (it - p.bytes).coerceAtLeast(0) }
+        val r = smoothedRate ?: 0.0
+        val eta = if (remaining != null && r > 1024) (remaining / r).toLong() else null
+        LiveStatus.update {
+            it.copy(
+                phase = Phase.TRANSFERRING,
+                percent = p.percent,
+                bytesDone = p.bytes,
+                bytesTotal = total,
+                bytesPerSecond = r,
+                etaSeconds = eta,
+                filesTransferred = transferred,
+                filesTotal = if (p.listComplete) p.totalFiles ?: it.filesTotal else it.filesTotal,
+                filesChecked = if (p.toCheck != null && p.totalFiles != null) p.totalFiles - p.toCheck else it.filesChecked,
+            )
+        }
+    }
+
+    private fun looksLikeFileName(line: String): Boolean {
+        if (line.endsWith("/")) return false
+        if (line.startsWith(" ")) return false
+        return NOT_FILES.none { line.startsWith(it) }
+    }
+
+    companion object {
+        val NOT_FILES = listOf(
+            "building file list", "receiving file list", "sending incremental", "receiving incremental",
+            "sent ", "total size", "Number of", "Total ", "Literal data", "Matched data", "File list",
+            "rsync", "@ERROR", "deleting ", "created directory", "skipping", "Host ", "Fingerprint",
+            "ssh:", "dbclient", "Exited", "WARNING", "ERROR", "Stopped.",
+        )
     }
 }
