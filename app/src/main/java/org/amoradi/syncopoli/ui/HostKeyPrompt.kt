@@ -213,7 +213,7 @@ private fun Fingerprint(fp: String, struck: Boolean = false) {
 @Composable
 private fun CheckHint() {
     Text(
-        "To compare, run this on the server:\nssh-keygen -l -E sha1 -f /etc/ssh/ssh_host_ed25519_key.pub",
+        "To compare, run this on the server:\nssh-keygen -l -f /etc/ssh/ssh_host_ed25519_key.pub",
         style = MaterialTheme.typography.bodySmall,
         modifier = Modifier.padding(bottom = 8.dp),
     )

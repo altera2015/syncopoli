@@ -51,7 +51,7 @@ Getting started
 3. **Confirm the server.** The first time, the app shows the server's fingerprint. Compare it on the
    server with:
 
-       ssh-keygen -l -E sha1 -f /etc/ssh/ssh_host_ed25519_key.pub
+       ssh-keygen -l -f /etc/ssh/ssh_host_ed25519_key.pub
 
    If they match, tap *Trust*.
 4. **Add a profile** with **+**: choose the folders on the phone, then *Browse server* to pick
@@ -80,10 +80,10 @@ Security
 
 Development
 -----------
-Needs the Android SDK, NDK 29 and JDK 21. The bundled rsync 3.1.1 and Dropbear SSH client are
-built from the submodules.
+Needs the Android SDK, NDK 29 and JDK 21. The bundled rsync 3.5.2 and Dropbear 2026.95 are
+downloaded from their official releases, checked and cross-compiled during the build (see
+[`native/`](native/README.md)).
 
-    git submodule update --init
     ./gradlew assembleDebug                # build app/build/outputs/apk/debug/app-debug.apk
     ./gradlew testDebugUnitTest lintDebug  # unit tests and lint; a few seconds, no phone needed
 

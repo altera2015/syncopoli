@@ -8,6 +8,11 @@ v1.0.0 (Syncopoli++)
 - Host key checks: confirm a new server's fingerprint; a red warning when a server's key changed
 - Import keys made with ssh-keygen (OpenSSH/PEM), converted with a bundled dropbearconvert
 - Server paths with spaces work over SSH (--protect-args)
+- rsync 3.5.2 (was 3.1.1) and Dropbear 2026.95 (was 2020.80), built from the official
+  releases; fixes many security issues, including ones a malicious server could exploit
+- Server fingerprints are shown as SHA-256, matching "ssh-keygen -l"; servers already trusted
+  stay trusted
+- A wrong SSH password is tried once instead of until the server blocks the phone
 - New adaptive app icon (with a themed version for Android 13+) and a header with the logo
 - The notifications and background cards on the home screen can be dismissed
 - Passwords are stored encrypted with an Android Keystore key; older plain-text ones are migrated

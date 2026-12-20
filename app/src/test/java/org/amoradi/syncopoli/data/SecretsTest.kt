@@ -34,8 +34,12 @@ class SecretsTest {
     @Test
     fun tamperedOrForeignDataFailsInsteadOfDecryptingWrongly() {
         val enc = cipher.encrypt("hunter2")
-        val flipped = enc.dropLast(2) + (if (enc[enc.length - 2] == 'A') "B" else "A") + enc.last()
-        assertNull(cipher.decrypt(flipped))
+        // Flip one bit of the ciphertext (editing the base64 text could hit ignored padding bits).
+        val bytes = java.util.Base64.getDecoder().decode(enc.removePrefix(SecretCipher.PREFIX))
+        for (i in listOf(0, 12, bytes.size - 1)) { // IV, ciphertext, tag
+            val t = bytes.copyOf().also { it[i] = (it[i].toInt() xor 1).toByte() }
+            assertNull(cipher.decrypt(SecretCipher.PREFIX + java.util.Base64.getEncoder().encodeToString(t)))
+        }
         assertNull(cipher.decrypt("enc1:not base64!"))
         val otherKey = KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
         assertNull(AesGcmCipher { otherKey }.decrypt(enc))

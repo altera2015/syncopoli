@@ -5,6 +5,8 @@ plugins {
 }
 
 val abis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+val minSdkVersion = 26
+val nativeToolsDir = layout.buildDirectory.dir("generated/nativeTools")
 
 android {
     namespace = "org.amoradi.syncopoli"
@@ -14,7 +16,7 @@ android {
     defaultConfig {
         // A separate id so this fork installs next to the original Syncopoli.
         applicationId = "org.amoradi.syncopoli.fork"
-        minSdk = 26
+        minSdk = minSdkVersion
         targetSdk = 36
         versionCode = 100
         versionName = "1.0.0"
@@ -57,7 +59,7 @@ android {
 
     sourceSets {
         getByName("main") {
-            jniLibs.directories.add(layout.buildDirectory.dir("generated/nativeTools").get().asFile.path)
+            jniLibs.directories.add(nativeToolsDir.get().asFile.path)
         }
     }
 
@@ -71,36 +73,28 @@ kotlin {
     jvmToolchain(21)
 }
 
-// rsync and dropbear's ssh client are built with ndk-build as plain executables, then renamed
-// to lib<name>.so so the APK packages them as native libraries.
-val ndkBuildDir = layout.buildDirectory.dir("ndk")
-val buildNativeTools by tasks.registering(Exec::class) {
+// rsync, Dropbear's ssh client and dropbearconvert are cross-compiled from pinned upstream
+// releases by native/build.sh, as plain executables named lib<name>.so so the APK installs them
+// where the app may run them.
+val packageNativeTools by tasks.registering(Exec::class) {
     val ndkDir = androidComponents.sdkComponents.ndkDirectory
-    val jniDir = file("src/main/jni")
-    inputs.dir(jniDir)
-    outputs.dir(ndkBuildDir)
+    val nativeDir = rootProject.file("native")
+    val workDir = layout.buildDirectory.dir("native")
+    inputs.dir(nativeDir)
+    inputs.property("abis", abis)
+    outputs.dir(nativeToolsDir)
+    executable = "bash"
     doFirst {
-        executable = ndkDir.get().file("ndk-build").asFile.path
+        nativeToolsDir.get().asFile.deleteRecursively()
+        args(
+            nativeDir.resolve("build.sh").path,
+            ndkDir.get().asFile.path,
+            workDir.get().asFile.path,
+            nativeToolsDir.get().asFile.path,
+            minSdkVersion.toString(),
+            *abis.toTypedArray(),
+        )
     }
-    args(
-        "-C", jniDir.path,
-        "NDK_PROJECT_PATH=.",
-        "APP_BUILD_SCRIPT=Android.mk",
-        "NDK_APPLICATION_MK=Application.mk",
-        "APP_ABI=${abis.joinToString(" ")}",
-        "NDK_OUT=${ndkBuildDir.get().dir("obj").asFile.path}",
-        "NDK_LIBS_OUT=${ndkBuildDir.get().dir("libs").asFile.path}",
-        "-j${Runtime.getRuntime().availableProcessors()}",
-    )
-}
-
-val packageNativeTools by tasks.registering(Sync::class) {
-    dependsOn(buildNativeTools)
-    from(ndkBuildDir.map { it.dir("libs") }) {
-        include("*/rsync", "*/ssh", "*/dropbearconvert")
-        rename { "lib$it.so" }
-    }
-    into(layout.buildDirectory.dir("generated/nativeTools"))
 }
 
 tasks.configureEach {

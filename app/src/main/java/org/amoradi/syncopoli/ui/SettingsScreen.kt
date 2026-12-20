@@ -291,7 +291,7 @@ fun SettingsScreen(nav: Navigator) {
                             else -> "••••••••"
                         },
                     ) {
-                        dialog = Dialog.Text("SSH password", s.sshPassword, "Stored on this phone in plain text. A key is safer.", password = true) { v -> update { it.copy(sshPassword = v) } }
+                        dialog = Dialog.Text("SSH password", s.sshPassword, "Stored encrypted on this phone. A key is still safer.", password = true) { v -> update { it.copy(sshPassword = v) } }
                     }
                 }
                 item {
@@ -418,7 +418,7 @@ fun SettingsScreen(nav: Navigator) {
             title = { Text("How should this phone log in?") },
             text = {
                 Text(
-                    "A private key is safer and the usual choice: create one on your computer with ssh-keygen (without a passphrase), add its .pub to ~/.ssh/authorized_keys on the server, and copy the private key file to this phone.\n\nA password works too, but is stored on the phone in plain text."
+                    "A private key is safer and the usual choice: create one on your computer with ssh-keygen (without a passphrase), add its .pub to ~/.ssh/authorized_keys on the server, and copy the private key file to this phone.\n\nA password works too. It is stored encrypted, but a key is still safer."
                 )
             },
             confirmButton = {
@@ -429,7 +429,7 @@ fun SettingsScreen(nav: Navigator) {
             },
             dismissButton = {
                 TextButton(onClick = {
-                    dialog = Dialog.Text("SSH password", Repo.settings.current.sshPassword, "Stored on this phone in plain text. A key is safer.", password = true) { v ->
+                    dialog = Dialog.Text("SSH password", Repo.settings.current.sshPassword, "Stored encrypted on this phone. A key is still safer.", password = true) { v ->
                         update { it.copy(sshPassword = v) }
                         hostPrompt.check()
                     }

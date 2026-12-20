@@ -1,0 +1,70 @@
+Syncopoli++: "dbclient -C host" prints the server's host key and its fingerprint, then exits
+without trusting it. The app shows the fingerprint and writes known_hosts itself once the
+user confirms.
+
+diff -ru a/src/cli-kex.c b/src/cli-kex.c
+--- a/src/cli-kex.c
++++ b/src/cli-kex.c
+@@ -138,6 +138,21 @@
+ 	keybloblen = buf_getint(ses.payload);
+ 
+ 	keyblob = buf_getptr(ses.payload, keybloblen);
++	if (cli_opts.get_fingerprint) {
++		/* Report the key without trusting it: the app shows the fingerprint to the
++		 * user and, once confirmed, writes the key to known_hosts itself. */
++		char *fp = sign_key_fingerprint(keyblob, keybloblen);
++		unsigned long b64len = keybloblen * 4 / 3 + 8;
++		unsigned char *b64 = m_malloc(b64len);
++		if (base64_encode(keyblob, keybloblen, b64, &b64len) != CRYPT_OK) {
++			dropbear_exit("base64 failed");
++		}
++		fprintf(stderr, "\nHost '%s'\nFingerprint: %s\nHostkey: %s\n",
++				cli_opts.remotehost, fp, b64);
++		m_free(fp);
++		m_free(b64);
++		dropbear_exit("Got fingerprint");
++	}
+ 	if (!ses.kexstate.donefirstkex) {
+ 		/* Only makes sense the first time */
+ 		checkhostkey(keyblob, keybloblen);
+diff -ru a/src/cli-runopts.c b/src/cli-runopts.c
+--- a/src/cli-runopts.c
++++ b/src/cli-runopts.c
+@@ -65,6 +65,7 @@
+ 					"-f    Run in background after auth\n"
+ 					"-q    quiet, don't show remote banner\n"
+ 					"-y    Always accept remote host key if unknown\n"
++					"-C    Print the server's host key and fingerprint, then exit\n"
+ 					"-y -y Don't perform any remote host key checking (caution)\n"
+ 					"-s    Request a subsystem (use by external sftp)\n"
+ 					"-o option     Set option in OpenSSH-like format ('-o help' to list options)\n"
+@@ -155,6 +156,7 @@
+ 	cli_opts.backgrounded = 0;
+ 	cli_opts.wantpty = 9; /* 9 means "it hasn't been touched", gets set later */
+ 	cli_opts.always_accept_key = 0;
++	cli_opts.get_fingerprint = 0;
+ 	cli_opts.ask_hostkey = 1;
+ 	cli_opts.no_hostkey_check = 0;
+ 	cli_opts.is_subsystem = 0;
+@@ -239,6 +241,9 @@
+ 					}
+ 					cli_opts.always_accept_key = 1;
+ 					break;
++				case 'C':
++					cli_opts.get_fingerprint = 1;
++					break;
+ 				case 'q': /* quiet */
+ 					cli_opts.quiet = 1;
+ 					break;
+diff -ru a/src/runopts.h b/src/runopts.h
+--- a/src/runopts.h
++++ b/src/runopts.h
+@@ -152,6 +152,8 @@
+ 	char *cmd;
+ 	int wantpty;
+ 	int always_accept_key;
++	/* -C: print the server's host key and fingerprint, then exit (Syncopoli++) */
++	int get_fingerprint;
+ 	int no_hostkey_check;
+ 	int ask_hostkey;
+ 	int no_cmd;
