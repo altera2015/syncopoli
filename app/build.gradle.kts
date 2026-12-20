@@ -82,7 +82,7 @@ kotlin {
 // rsync, Dropbear's ssh client and dropbearconvert are cross-compiled from pinned upstream
 // releases by native/build.sh, as plain executables named lib<name>.so so the APK installs them
 // where the app may run them.
-val packageNativeTools by tasks.registering(Exec::class) {
+val packageNativeTools = tasks.register<Exec>("packageNativeTools") {
     val ndkDir = androidComponents.sdkComponents.ndkDirectory
     val nativeDir = rootProject.file("native")
     val workDir = layout.buildDirectory.dir("native")

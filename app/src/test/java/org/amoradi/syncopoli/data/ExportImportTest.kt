@@ -25,7 +25,7 @@ class ExportImportTest {
         assertEquals("nas.local", imp.globals!![SettingsStore.KEY_SERVER_ADDRESS])
 
         val other = SettingsStore(FakePrefs(), FakeCipher())
-        other.importValues(imp.globals!!)
+        other.importValues(imp.globals)
         assertEquals("nas.local", other.current.serverAddress)
         assertEquals(2222, other.current.port)
     }
