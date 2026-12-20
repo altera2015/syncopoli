@@ -99,12 +99,12 @@
     <string name="settings_frequency_off">Uit</string>
     <!-- Shown under "Frequency", short form. %d is a number of hours. -->
     <plurals name="settings_frequency_every_short">
-        <item quantity="one">Om de %d u</item>
+        <item quantity="one">Elk uur</item>
         <item quantity="other">Om de %d u</item>
     </plurals>
     <!-- Option in the frequency dialog. %d is a number of hours. -->
     <plurals name="settings_frequency_every">
-        <item quantity="one">Om de %d uur</item>
+        <item quantity="one">Elk uur</item>
         <item quantity="other">Om de %d uur</item>
     </plurals>
     <string name="settings_frequency_dialog_title">Automatisch synchroniseren</string>

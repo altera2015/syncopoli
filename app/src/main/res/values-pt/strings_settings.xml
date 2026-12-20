@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation (Claude). Needs human review by a native speaker. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Settings screen: top bar and shared buttons -->
     <string name="settings_title">Configurações</string>
@@ -99,14 +99,16 @@
     <!-- Automatic sync is turned off; shown under "Frequency" and as an option -->
     <string name="settings_frequency_off">Desativada</string>
     <!-- Shown under "Frequency", short form. %d is a number of hours. -->
-    <plurals name="settings_frequency_every_short">
-        <item quantity="one">A cada %d h</item>
+    <!-- "one" also covers 0 here, but 0 hours shows "Off" instead of this text -->
+    <plurals name="settings_frequency_every_short" tools:ignore="ImpliedQuantity">
+        <item quantity="one">A cada hora</item>
         <item quantity="many">A cada %d h</item>
         <item quantity="other">A cada %d h</item>
     </plurals>
     <!-- Option in the frequency dialog. %d is a number of hours. -->
-    <plurals name="settings_frequency_every">
-        <item quantity="one">A cada %d hora</item>
+    <!-- "one" also covers 0 here, but 0 hours shows "Off" instead of this text -->
+    <plurals name="settings_frequency_every" tools:ignore="ImpliedQuantity">
+        <item quantity="one">A cada hora</item>
         <item quantity="many">A cada %d de horas</item>
         <item quantity="other">A cada %d horas</item>
     </plurals>

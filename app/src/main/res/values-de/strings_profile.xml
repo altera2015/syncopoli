@@ -25,9 +25,9 @@
     <!-- Label above the two direction buttons -->
     <string name="edit_direction">Richtung</string>
     <!-- Segmented button: copy files from the phone to the server. Half the screen width. -->
-    <string name="edit_direction_outgoing">Handy → Server</string>
+    <string name="edit_direction_outgoing">Zum Server</string>
     <!-- Segmented button: copy files from the server to the phone. Half the screen width. -->
-    <string name="edit_direction_incoming">Server → Handy</string>
+    <string name="edit_direction_incoming">Vom Server</string>
     <!-- Label above the list of folders to copy, when copying from the phone -->
     <string name="edit_sources_local">Ordner auf diesem Smartphone</string>
     <!-- Label above the list of folders to copy, when copying from the server -->
@@ -161,7 +161,7 @@
     <!-- The safe choice, the main (red) button -->
     <string name="prompt_dont_trust">Nicht vertrauen</string>
     <!-- The risky choice, a red text button -->
-    <string name="prompt_trust_anyway">Ich habe das erwartet: vertrauen</string>
+    <string name="prompt_trust_anyway">Erwartet – Server vertrauen</string>
     <!-- How to see the fingerprint on the server. %1$s: a shell command (prompt_check_command), on its own line -->
     <string name="prompt_check_hint">Führe zum Vergleich auf dem Server Folgendes aus:\n%1$s</string>
 </resources>

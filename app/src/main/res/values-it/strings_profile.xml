@@ -145,9 +145,9 @@
     <!-- Followed by the fingerprint on its own line. %1$s: the server address -->
     <string name="prompt_new_text">Questo telefono non si è mai connesso a %1$s. Prima della prima sincronizzazione, conferma che è il tuo server. Si identifica con questa impronta digitale:</string>
     <!-- "Trust" is the button name; must match prompt_trust -->
-    <string name="prompt_new_footer">Se corrispondono, tocca Fidati. Devi farlo solo una volta.</string>
+    <string name="prompt_new_footer">Se corrispondono, tocca Considera attendibile. Devi farlo solo una volta.</string>
     <!-- Short dialog button; little room -->
-    <string name="prompt_trust">Fidati</string>
+    <string name="prompt_trust">Considera attendibile</string>
     <string name="prompt_not_now">Non ora</string>
     <!-- Red warning dialog when the server's key differs from the one trusted before -->
     <string name="prompt_changed_title">Attenzione: l\'identità del server è cambiata</string>
@@ -159,9 +159,9 @@
     <string name="prompt_trusted_before">Attendibile in precedenza:</string>
     <string name="prompt_changed_explain">È normale se hai reinstallato o sostituito il server, o ne hai rigenerato le chiavi SSH. Se non l\'hai fatto, qualcuno potrebbe intercettare la connessione: non fidarti.</string>
     <!-- The safe choice, the main (red) button -->
-    <string name="prompt_dont_trust">Non fidarti</string>
+    <string name="prompt_dont_trust">Rifiuta</string>
     <!-- The risky choice, a red text button -->
-    <string name="prompt_trust_anyway">Me lo aspettavo, fidati</string>
+    <string name="prompt_trust_anyway">Me lo aspettavo: considera attendibile</string>
     <!-- How to see the fingerprint on the server. %1$s: a shell command (prompt_check_command), on its own line -->
     <string name="prompt_check_hint">Per confrontare, esegui questo comando sul server:\n%1$s</string>
 </resources>

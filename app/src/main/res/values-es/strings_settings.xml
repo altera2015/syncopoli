@@ -3,7 +3,7 @@
 <resources>
 
     <!-- Settings screen: top bar and shared buttons -->
-    <string name="settings_title">Ajustes</string>
+    <string name="settings_title">Configuración</string>
     <!-- Content description of the back arrow in the top bar -->
     <string name="settings_back">Atrás</string>
     <!-- Dialog button. Keep short. -->
@@ -86,7 +86,7 @@
 
     <!-- Guided setup: choosing how to log in over SSH -->
     <string name="settings_login_choice_title">¿Cómo debe iniciar sesión este teléfono?</string>
-    <string name="settings_login_choice_text">Una clave privada es más segura y es lo habitual: crea una en tu ordenador con ssh-keygen (sin frase de contraseña), añade su .pub a ~/.ssh/authorized_keys en el servidor y copia el archivo de la clave privada a este teléfono.\n\nTambién puedes usar una contraseña. Se guarda cifrada, pero una clave sigue siendo más segura.</string>
+    <string name="settings_login_choice_text">Una clave privada es más segura y es lo habitual: crea una en tu equipo con ssh-keygen (sin frase de contraseña), añade su .pub a ~/.ssh/authorized_keys en el servidor y copia el archivo de la clave privada a este teléfono.\n\nTambién puedes usar una contraseña. Se guarda cifrada, pero una clave sigue siendo más segura.</string>
     <!-- Button. Keep short. -->
     <string name="settings_login_choice_key">Importar clave</string>
     <!-- Button. Keep short. -->
@@ -100,13 +100,13 @@
     <string name="settings_frequency_off">Desactivada</string>
     <!-- Shown under "Frequency", short form. %d is a number of hours. -->
     <plurals name="settings_frequency_every_short">
-        <item quantity="one">Cada %d h</item>
+        <item quantity="one">Cada hora</item>
         <item quantity="many">Cada %d h</item>
         <item quantity="other">Cada %d h</item>
     </plurals>
     <!-- Option in the frequency dialog. %d is a number of hours. -->
     <plurals name="settings_frequency_every">
-        <item quantity="one">Cada %d hora</item>
+        <item quantity="one">Cada hora</item>
         <item quantity="many">Cada %d horas</item>
         <item quantity="other">Cada %d horas</item>
     </plurals>
@@ -123,7 +123,7 @@
     <string name="settings_location_text">Android solo muestra el nombre de la red a las aplicaciones con acceso a la ubicación</string>
     <string name="settings_location_always_title">Permitir ubicación todo el tiempo</string>
     <!-- "Allow all the time" is the label of Android's own permission option; use the system's translation. -->
-    <string name="settings_location_always_text">Necesario para leer el nombre de la red durante las sincronizaciones automáticas. Elige «Permitir todo el tiempo»</string>
+    <string name="settings_location_always_text">Necesario para leer el nombre de la red durante las sincronizaciones automáticas. Elige «Permitir siempre» («Permitir todo el tiempo» en algunos teléfonos)</string>
     <string name="settings_charging_only_title">Solo mientras se carga</string>
     <string name="settings_charging_only_text">Las sincronizaciones automáticas esperan a que el teléfono se esté cargando</string>
 
@@ -146,12 +146,12 @@
     <string name="settings_root_text">Requiere un teléfono rooteado; puede leer cualquier archivo</string>
 
     <!-- Backup section -->
-    <string name="settings_export_title">Exportar ajustes</string>
-    <string name="settings_export_text">Ajustes del servidor y perfiles, en un archivo JSON. No se incluyen las contraseñas</string>
+    <string name="settings_export_title">Exportar configuración</string>
+    <string name="settings_export_text">Configuración del servidor y perfiles, en un archivo JSON. No se incluyen las contraseñas</string>
     <!-- Toast -->
-    <string name="settings_export_done">Ajustes exportados</string>
+    <string name="settings_export_done">Configuración exportada</string>
     <string name="settings_export_failed">Error al exportar</string>
-    <string name="settings_import_title">Importar ajustes</string>
+    <string name="settings_import_title">Importar configuración</string>
     <string name="settings_import_text">También lee exportaciones del Syncopoli original</string>
     <string name="settings_import_done_title">Importación completada</string>
     <!-- Import result when the file had only profiles. %d is the number of profiles imported. -->
