@@ -1,5 +1,7 @@
 package org.amoradi.syncopoli.sync
 
+import org.amoradi.syncopoli.R
+import org.amoradi.syncopoli.Msg
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,7 +19,7 @@ class HostKeys(context: Context) {
     sealed interface Result {
         /** [key] is the server's public key in base64, as known_hosts stores it. */
         data class Fingerprint(val value: String, val key: String? = null) : Result
-        data class Error(val message: String) : Result
+        data class Error(val message: Msg) : Result
     }
 
     /** How the key the server presents now compares with what this phone trusts. */
@@ -27,7 +29,7 @@ class HostKeys(context: Context) {
         data class New(val fingerprint: String) : Status
         /** This phone trusts a different key for this address. */
         data class Changed(val fingerprint: String, val previous: List<String>) : Status
-        data class Unreachable(val message: String) : Status
+        data class Unreachable(val message: Msg) : Status
     }
 
     /** Whether known_hosts has any key for the server, without connecting. */
@@ -43,16 +45,16 @@ class HostKeys(context: Context) {
 
     /** Trusts [fingerprint] for the server, first dropping any older key stored for its address. */
     suspend fun trust(s: Settings, fingerprint: String): Result {
-        if (!validAddress(s)) return Result.Error("The server address isn't valid")
+        if (!validAddress(s)) return Result.Error(Msg.of(R.string.hostkey_bad_address))
         // Fetch the key again: save it only if it is the one whose fingerprint the user was shown.
         val r = fetchFingerprint(s)
         if (r is Result.Error) return r
         val key = (r as Result.Fingerprint).key
         if (r.value != fingerprint || key == null || fingerprintOf(key) != fingerprint) {
-            return Result.Error("The server presented a different key from the one you were shown, so nothing was saved. Someone may be intercepting the connection.")
+            return Result.Error(Msg.of(R.string.hostkey_mismatch))
         }
         val line = knownHostsLine(s.serverAddress, key)
-            ?: return Result.Error("The server's key couldn't be read, so nothing was saved.")
+            ?: return Result.Error(Msg.of(R.string.hostkey_unreadable))
         return withContext(Dispatchers.IO) {
             forget(s.serverAddress)
             tools.ensureSshDir()
@@ -80,7 +82,7 @@ class HostKeys(context: Context) {
         if (tools.knownHosts.exists()) tools.knownHosts.readLines().map { it.trim() }.filter { it.isNotEmpty() } else emptyList()
 
     suspend fun fetchFingerprint(s: Settings): Result {
-        if (!validAddress(s)) return Result.Error("The server address isn't valid")
+        if (!validAddress(s)) return Result.Error(Msg.of(R.string.hostkey_bad_address))
         return runSsh(listOf("-p", s.port.toString(), "-C", s.serverAddress), parse = ::parseKeyReport)
     }
 
@@ -105,16 +107,16 @@ class HostKeys(context: Context) {
                 reader.start()
                 if (!proc.waitFor(20, TimeUnit.SECONDS)) {
                     proc.destroy()
-                    return@withContext Result.Error("The server didn't answer in time")
+                    return@withContext Result.Error(Msg.of(R.string.err_no_answer))
                 }
                 reader.join(2000)
                 val out = output.toString()
                 parse(out) ?: Result.Error(
                     out.lines().map { it.trim() }.lastOrNull { it.isNotEmpty() }?.removePrefix("Exited:")?.trim()
-                        ?: "ssh exited with code ${proc.exitValue()}"
+                        ?.let { Msg.Raw(it) } ?: Msg.of(R.string.err_exit_ssh, proc.exitValue())
                 )
             } catch (e: Exception) {
-                Result.Error(e.message ?: e.toString())
+                Result.Error(Msg.Raw(e.message ?: e.toString()))
             }
         }
 

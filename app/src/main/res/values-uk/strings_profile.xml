@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- ===== Edit profile screen: create or change a sync profile ===== -->
+    <!-- Screen title when creating a profile -->
+    <string name="edit_title_new">Новий профіль</string>
+    <!-- Screen title when changing an existing profile -->
+    <string name="edit_title_edit">Редагувати профіль</string>
+    <!-- Content description of the back arrow in the top bar -->
+    <string name="edit_back">Назад</string>
+    <!-- Short button in the top bar; little room -->
+    <string name="edit_save">Зберегти</string>
+    <!-- Full-width button at the bottom of the form -->
+    <string name="edit_save_profile">Зберегти профіль</string>
+    <!-- Label of the profile name field -->
+    <string name="edit_name">Назва</string>
+    <!-- Example profile name shown greyed out in the empty name field -->
+    <string name="edit_name_placeholder">Фото з камери</string>
+    <!-- Validation errors shown under the fields -->
+    <string name="edit_error_name_missing">Дайте профілю назву</string>
+    <string name="edit_error_name_taken">Профіль із такою назвою вже існує</string>
+    <string name="edit_error_no_sources">Додайте хоча б одну папку</string>
+    <string name="edit_error_no_destination">Куди копіювати файли?</string>
+    <!-- Label above the two direction buttons -->
+    <string name="edit_direction">Напрямок</string>
+    <!-- Segmented button: copy files from the phone to the server. Half the screen width. -->
+    <string name="edit_direction_outgoing">Телефон → сервер</string>
+    <!-- Segmented button: copy files from the server to the phone. Half the screen width. -->
+    <string name="edit_direction_incoming">Сервер → телефон</string>
+    <!-- Label above the list of folders to copy, when copying from the phone -->
+    <string name="edit_sources_local">Папки на цьому телефоні</string>
+    <!-- Label above the list of folders to copy, when copying from the server -->
+    <string name="edit_sources_remote">Папки на сервері</string>
+    <!-- Button (and icon description) that opens the system folder picker on the phone -->
+    <string name="edit_choose_folder">Вибрати папку</string>
+    <!-- Button (and icon description) that opens a list of the server's folders -->
+    <string name="edit_browse_server">Огляд сервера</string>
+    <!-- Button that adds an empty field to type a folder path into -->
+    <string name="edit_type_path">Ввести шлях</string>
+    <!-- Help text under the source folders. "/" is the path separator character. -->
+    <string name="edit_sources_help">Якщо шлях закінчується на /, копіюється вміст папки. Без / у місце призначення копіюється сама папка.</string>
+    <!-- Label above the destination folder field, when copying to the server -->
+    <string name="edit_destination_remote">Призначення на сервері</string>
+    <!-- Label above the destination folder field, when copying to the phone -->
+    <string name="edit_destination_local">Призначення на цьому телефоні</string>
+    <!-- Shown under the destination field when no server is configured yet -->
+    <string name="edit_server_not_set_up">Вкажіть сервер у налаштуваннях, щоб переглядати його папки</string>
+    <!-- Content description of the icon button that removes one source folder -->
+    <string name="edit_remove">Видалити</string>
+    <!-- Label of the field for additional rsync command-line options -->
+    <string name="edit_rsync_options">Додаткові параметри rsync (необов\'язково)</string>
+    <!-- Under the rsync options field. %1$s: the global rsync options from Settings, e.g. "-rltv" -->
+    <string name="edit_rsync_options_help">Додаються після параметрів із налаштувань: %1$s</string>
+
+    <!-- ===== Profile screen: one sync profile, its route and its history ===== -->
+    <!-- Content descriptions of the top bar icons -->
+    <string name="profile_back">Назад</string>
+    <string name="profile_edit">Редагувати</string>
+    <string name="profile_more">Більше</string>
+    <!-- Overflow menu items -->
+    <string name="profile_duplicate">Дублювати</string>
+    <string name="profile_delete">Видалити</string>
+    <!-- Main button. Shown instead of "Sync now" while another sync runs. -->
+    <string name="profile_sync_busy">Триває інша синхронізація</string>
+    <string name="profile_sync_now">Синхронізувати</string>
+    <!-- Short button next to "Sync now" that opens the sync log; little room -->
+    <string name="profile_log">Журнал</string>
+    <!-- Section header above the list of past syncs -->
+    <string name="profile_history">Історія</string>
+    <string name="profile_no_syncs">Синхронізацій ще не було.</string>
+    <!-- Delete confirmation dialog. %1$s: the profile name -->
+    <string name="profile_delete_title">Видалити «%1$s»?</string>
+    <string name="profile_delete_text">Профіль і його історію буде видалено. Файли не видаляються.</string>
+    <!-- Delete confirmation dialog buttons -->
+    <string name="profile_delete_confirm">Видалити</string>
+    <string name="profile_delete_keep">Залишити</string>
+    <!-- Labels above the source and destination paths in the route card -->
+    <string name="profile_from_phone">З цього телефона</string>
+    <string name="profile_to_phone">На цей телефон</string>
+    <!-- %1$s: the server address, e.g. "nas.local" -->
+    <string name="profile_from_server">З %1$s</string>
+    <!-- %1$s: the server address, e.g. "nas.local" -->
+    <string name="profile_to_server">На %1$s</string>
+    <!-- Used when no server address is set yet -->
+    <string name="profile_from_server_unnamed">Із сервера</string>
+    <string name="profile_to_server_unnamed">На сервер</string>
+    <string name="profile_extra_options">Додаткові параметри rsync</string>
+    <!-- Buttons on the card about the last failed sync -->
+    <string name="profile_show_log">Відкрити журнал</string>
+    <!-- Must match the button name used in err_host_key_unknown_hint -->
+    <string name="profile_check_server">Перевірити сервер</string>
+    <!-- Tags in a history row, joined with the date and duration by " · ". How the sync was started. -->
+    <string name="profile_trigger_scheduled">автоматично</string>
+    <string name="profile_trigger_external">з іншого застосунку</string>
+
+    <!-- ===== Remote folder picker: browse the server's folders ===== -->
+    <!-- Dialog title. %1$s: the server address -->
+    <string name="browse_title">Папка на %1$s</string>
+    <!-- Subtitle before the user picked where to start browsing -->
+    <string name="browse_choose_start">Виберіть, звідки почати</string>
+    <!-- Subtitle on the list of rsync daemon modules (shares) -->
+    <string name="browse_modules">Модулі</string>
+    <!-- Subtitle in the user's home folder on the server. "~" is the Unix sign for the home folder; keep it. -->
+    <string name="browse_home_path">~  (домашня папка)</string>
+    <!-- Content descriptions of the top bar icons -->
+    <string name="browse_close">Закрити</string>
+    <string name="browse_new_folder">Нова папка</string>
+    <!-- Bottom buttons; each gets half the screen width -->
+    <string name="browse_cancel">Скасувати</string>
+    <string name="browse_use_folder">Вибрати</string>
+    <!-- Starting point choices -->
+    <string name="browse_home">Домашня папка</string>
+    <!-- %1$s: the username used to log in to the server -->
+    <string name="browse_home_text">Домашня папка користувача %1$s</string>
+    <!-- "/" is the root of the server's filesystem; keep it -->
+    <string name="browse_root">Увесь сервер  ( / )</string>
+    <!-- /srv and /mnt are folder names; keep them -->
+    <string name="browse_root_text">Почати з кореня, наприклад для /srv або /mnt</string>
+    <!-- List item that goes to the parent folder -->
+    <string name="browse_up">Вгору</string>
+    <!-- Must match the button name used in err_host_key_unknown_hint -->
+    <string name="browse_check_server">Перевірити сервер</string>
+    <string name="browse_try_again">Повторити</string>
+    <string name="browse_no_modules">Демон rsync не має доступних вам модулів.</string>
+    <string name="browse_no_folders">Тут немає папок.</string>
+    <!-- Dialog to type the name of a new folder -->
+    <string name="browse_new_folder_title">Нова папка</string>
+    <string name="browse_new_folder_text">rsync створить її під час першої синхронізації.</string>
+    <string name="browse_new_folder_name">Назва</string>
+    <!-- Short dialog button; little room -->
+    <string name="browse_new_folder_use">Вибрати</string>
+    <string name="browse_new_folder_cancel">Скасувати</string>
+
+    <!-- ===== Trusting a server's SSH key (host key). Security-critical: keep the meaning exact. ===== -->
+    <!-- Dialog titles while waiting -->
+    <string name="prompt_contacting">Зв\'язок із сервером…</string>
+    <string name="prompt_saving">Збереження…</string>
+    <string name="prompt_ok">OK</string>
+    <string name="prompt_already_trusted">Сервер уже серед довірених</string>
+    <!-- Followed by the fingerprint on its own line. %1$s: the server address -->
+    <string name="prompt_already_trusted_text">%1$s досі має той ключ, якому довіряє цей телефон:</string>
+    <!-- Dialog title when connecting to a server for the first time -->
+    <string name="prompt_new_title">Новий сервер</string>
+    <!-- Followed by the fingerprint on its own line. %1$s: the server address -->
+    <string name="prompt_new_text">Цей телефон ще не підключався до %1$s. Перед першою синхронізацією переконайтеся, що це ваш сервер. Він надає такий відбиток:</string>
+    <!-- "Trust" is the button name; must match prompt_trust -->
+    <string name="prompt_new_footer">Якщо відбитки збігаються, натисніть «Довіряти». Це потрібно зробити лише один раз.</string>
+    <!-- Short dialog button; little room -->
+    <string name="prompt_trust">Довіряти</string>
+    <string name="prompt_not_now">Не зараз</string>
+    <!-- Red warning dialog when the server's key differs from the one trusted before -->
+    <string name="prompt_changed_title">Увага: ключ сервера змінився</string>
+    <!-- %1$s: the server address -->
+    <string name="prompt_changed_text">%1$s надає інший ключ, не той, якому довіряв цей телефон. Синхронізацію заблоковано, доки ви не ухвалите рішення.</string>
+    <!-- Label above the new fingerprint -->
+    <string name="prompt_presented_now">Надано зараз:</string>
+    <!-- Label above the old fingerprint(s), shown struck through -->
+    <string name="prompt_trusted_before">Довірений раніше:</string>
+    <string name="prompt_changed_explain">Це очікувано, якщо ви перевстановили чи замінили сервер або заново згенерували його SSH-ключі. Якщо ні, можливо, хтось перехоплює з\'єднання: не довіряйте йому.</string>
+    <!-- The safe choice, the main (red) button -->
+    <string name="prompt_dont_trust">Не довіряти</string>
+    <!-- The risky choice, a red text button -->
+    <string name="prompt_trust_anyway">Це очікувано, довіряти</string>
+    <!-- How to see the fingerprint on the server. %1$s: a shell command (prompt_check_command), on its own line -->
+    <string name="prompt_check_hint">Для порівняння виконайте на сервері:\n%1$s</string>
+</resources>

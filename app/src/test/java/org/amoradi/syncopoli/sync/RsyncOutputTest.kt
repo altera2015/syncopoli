@@ -1,5 +1,7 @@
 package org.amoradi.syncopoli.sync
 
+import org.amoradi.syncopoli.Msg
+import org.amoradi.syncopoli.R
 import org.amoradi.syncopoli.data.Outcome
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -68,9 +70,9 @@ class RsyncOutputTest {
     @Test
     fun explainsCommonFailures() {
         assertEquals(Outcome.SUCCESS, ErrorExplainer.explain(0, listOf("Connection refused.jpg"), false).outcome)
-        assertEquals("The server refused the login",
+        assertEquals(Msg.of(R.string.err_login_refused),
             ErrorExplainer.explain(255, listOf("ssh: Exited: Disconnect received", "Permission denied (publickey)."), false).title)
-        assertEquals("The server's identity isn't trusted yet",
+        assertEquals(Msg.of(R.string.err_host_key_unknown),
             ErrorExplainer.explain(255, listOf("ssh: Exited: Didn't validate host key"), false).title)
         assertEquals(Outcome.WARNING, ErrorExplainer.explain(24, emptyList(), false).outcome)
         assertEquals(Outcome.CANCELLED, ErrorExplainer.explain(20, emptyList(), true).outcome)

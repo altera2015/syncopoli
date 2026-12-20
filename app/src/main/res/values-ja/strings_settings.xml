@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- Settings screen: top bar and shared buttons -->
+    <string name="settings_title">設定</string>
+    <!-- Content description of the back arrow in the top bar -->
+    <string name="settings_back">戻る</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_ok">OK</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_save">保存</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_cancel">キャンセル</string>
+    <!-- Shown under a setting that has no value yet -->
+    <string name="settings_not_set">未設定</string>
+
+    <!-- Section headers -->
+    <string name="settings_section_server">サーバー</string>
+    <string name="settings_section_login">ログイン</string>
+    <string name="settings_section_auto_sync">自動同期</string>
+    <!-- Section about this phone's permissions -->
+    <string name="settings_section_phone">スマートフォン</string>
+    <string name="settings_section_advanced">詳細設定</string>
+    <string name="settings_section_backup">バックアップ</string>
+    <string name="settings_section_about">アプリについて</string>
+
+    <!-- Server section -->
+    <string name="settings_protocol_title">プロトコル</string>
+    <!-- Current protocol, shown under "Protocol" -->
+    <string name="settings_protocol_ssh">SSH 経由の rsync</string>
+    <!-- Current protocol, shown under "Protocol"; also an option in the protocol dialog -->
+    <string name="settings_protocol_daemon">rsync デーモン（rsync://）</string>
+    <!-- Title of the dialog that picks the protocol -->
+    <string name="settings_protocol_dialog_title">サーバーでの rsync の実行方法</string>
+    <!-- Option in the protocol dialog -->
+    <string name="settings_protocol_ssh_option">SSH 経由の rsync（最も一般的）</string>
+    <string name="settings_address_title">アドレス</string>
+    <!-- Title of the dialog that edits the server address -->
+    <string name="settings_address_dialog_title">サーバーアドレス</string>
+    <string name="settings_address_hint">ホスト名または IP（例: 192.168.1.10）</string>
+    <!-- Error under the address field during guided setup when it is empty -->
+    <string name="settings_address_required">サーバー名または IP アドレスを入力してください</string>
+    <string name="settings_port_title">ポート</string>
+    <!-- Hint in the port dialog during guided setup, for SSH -->
+    <string name="settings_port_hint_ssh">SSH の場合は通常 22 です。サーバーが別のポートを使用している場合のみ変更してください。</string>
+    <!-- Hint in the port dialog during guided setup, for the rsync daemon -->
+    <string name="settings_port_hint_daemon">rsync デーモンの場合は通常 873 です。サーバーが別のポートを使用している場合のみ変更してください。</string>
+    <string name="settings_port_invalid">1～65535 の数値を入力してください</string>
+    <string name="settings_username_title">ユーザー名</string>
+    <!-- Hint in the username dialog, for SSH -->
+    <string name="settings_username_hint_ssh">サーバーでのログイン名</string>
+    <!-- Hint in the username dialog, for the rsync daemon -->
+    <string name="settings_username_hint_daemon">rsync モジュールで許可されているユーザー</string>
+    <!-- Error under the username field during guided setup when it is empty -->
+    <string name="settings_username_required">ログインに必要です</string>
+
+    <!-- Login section -->
+    <string name="settings_private_key_title">秘密鍵</string>
+    <string name="settings_private_key_set">インポート済み。タップして置き換え</string>
+    <string name="settings_private_key_none">なし。タップしてインポート（推奨）</string>
+    <string name="settings_key_imported">鍵をインポートしました</string>
+    <string name="settings_remove_key_title">秘密鍵を削除</string>
+    <string name="settings_remove_key_text">代わりにパスワードでログインします</string>
+    <string name="settings_ssh_password_title">SSH パスワード</string>
+    <!-- Shown under "SSH password" when a private key is imported -->
+    <string name="settings_ssh_password_unused">鍵が設定されている間は使用されません</string>
+    <string name="settings_ssh_password_hint">このスマートフォンに暗号化して保存されます。それでも鍵のほうが安全です。</string>
+    <string name="settings_trust_server_title">サーバーを信頼</string>
+    <string name="settings_trust_server_needed">初回の同期の前に一度だけ必要です</string>
+    <!-- Shown under "Trust server". %d is the number of trusted servers. -->
+    <plurals name="settings_trust_server_count">
+        <item quantity="other">信頼済みサーバー %d 台。タップして追加</item>
+    </plurals>
+    <string name="settings_no_server_title">サーバーなし</string>
+    <string name="settings_no_server_text">先にサーバーアドレスを入力してください。</string>
+    <string name="settings_forget_servers_title">信頼済みサーバーを削除</string>
+    <string name="settings_forget_servers_text">サーバーを再インストールした場合に使用します</string>
+    <string name="settings_rsync_password_title">rsync パスワード</string>
+    <string name="settings_rsync_password_hint">モジュールで不要な場合は空欄のままにします</string>
+    <!-- Shown at the end of guided setup for the rsync daemon -->
+    <string name="settings_setup_done_title">サーバーを設定しました</string>
+    <string name="settings_setup_done_text">次に、ホーム画面でプロファイルを追加して、同期する内容を選択してください。</string>
+
+    <!-- Guided setup: choosing how to log in over SSH -->
+    <string name="settings_login_choice_title">このスマートフォンのログイン方法</string>
+    <string name="settings_login_choice_text">秘密鍵のほうが安全で、一般的な方法です。パソコンで ssh-keygen を使って（パスフレーズなしで）鍵を作成し、その .pub をサーバーの ~/.ssh/authorized_keys に追加して、秘密鍵のファイルをこのスマートフォンにコピーします。\n\nパスワードも使用できます。暗号化して保存されますが、鍵のほうが安全です。</string>
+    <!-- Button. Keep short. -->
+    <string name="settings_login_choice_key">鍵をインポート</string>
+    <!-- Button. Keep short. -->
+    <string name="settings_login_choice_password">パスワードを使用</string>
+    <!-- Title of a progress dialog. %1$s is the server address. -->
+    <string name="settings_contacting">%1$s に接続しています…</string>
+
+    <!-- Automatic sync section -->
+    <string name="settings_frequency_title">頻度</string>
+    <!-- Automatic sync is turned off; shown under "Frequency" and as an option -->
+    <string name="settings_frequency_off">オフ</string>
+    <!-- Shown under "Frequency", short form. %d is a number of hours. -->
+    <plurals name="settings_frequency_every_short">
+        <item quantity="other">%d 時間ごと</item>
+    </plurals>
+    <!-- Option in the frequency dialog. %d is a number of hours. -->
+    <plurals name="settings_frequency_every">
+        <item quantity="other">%d 時間ごと</item>
+    </plurals>
+    <string name="settings_frequency_dialog_title">自動的に同期</string>
+    <string name="settings_wifi_only_title">Wi-Fi 接続時のみ</string>
+    <string name="settings_wifi_only_text">モバイルデータでは自動同期をスキップします</string>
+    <string name="settings_wifi_names_title">これらのネットワークのみ</string>
+    <!-- Shown under "Only on these networks" when no names are given -->
+    <string name="settings_wifi_names_any">すべての Wi-Fi ネットワーク</string>
+    <string name="settings_wifi_names_dialog_title">Wi-Fi ネットワーク名</string>
+    <!-- Hint in the Wi-Fi names dialog. The ; is the separator the user types; keep it. -->
+    <string name="settings_wifi_names_hint">名前は ; で区切ります。空欄にするとすべてのネットワークが対象です。</string>
+    <string name="settings_location_title">位置情報へのアクセスを許可</string>
+    <string name="settings_location_text">Android では、位置情報へのアクセス権を持つアプリにのみネットワーク名が表示されます</string>
+    <string name="settings_location_always_title">位置情報を常に許可</string>
+    <!-- "Allow all the time" is the label of Android's own permission option; use the system's translation. -->
+    <string name="settings_location_always_text">自動同期中にネットワーク名を取得するために必要です。「常に許可」を選択してください</string>
+    <string name="settings_charging_only_title">充電中のみ</string>
+    <string name="settings_charging_only_text">自動同期は充電器に接続されるまで待機します</string>
+
+    <!-- Phone section: permissions -->
+    <!-- A permission is granted -->
+    <string name="settings_permission_allowed">許可済み</string>
+    <string name="settings_file_access_title">ファイルへのアクセス</string>
+    <string name="settings_file_access_denied">許可されていません: 同期でフォルダを読み取れません</string>
+    <string name="settings_notifications_title">通知</string>
+    <string name="settings_notifications_denied">オフ: 進行状況やエラーが表示されません</string>
+    <string name="settings_battery_title">バックグラウンドでの同期</string>
+    <!-- Battery optimisation is off for the app -->
+    <string name="settings_battery_unrestricted">制限なし</string>
+    <string name="settings_battery_restricted">制限あり: 長時間の自動同期が停止されることがあります</string>
+
+    <!-- Advanced section -->
+    <string name="settings_rsync_options_title">rsync オプション</string>
+    <string name="settings_rsync_options_hint">すべてのプロファイルで使用されます。進行状況のオプションは自動的に追加されます。</string>
+    <string name="settings_root_title">root として実行</string>
+    <string name="settings_root_text">root 化したスマートフォンが必要です。すべてのファイルを読み取れます</string>
+
+    <!-- Backup section -->
+    <string name="settings_export_title">設定をエクスポート</string>
+    <string name="settings_export_text">サーバー設定とプロファイルを JSON ファイルとして保存します。パスワードは含まれません</string>
+    <!-- Toast -->
+    <string name="settings_export_done">設定をエクスポートしました</string>
+    <string name="settings_export_failed">エクスポートに失敗しました</string>
+    <string name="settings_import_title">設定をインポート</string>
+    <string name="settings_import_text">元の Syncopoli のエクスポートも読み込めます</string>
+    <string name="settings_import_done_title">インポート完了</string>
+    <!-- Import result when the file had only profiles. %d is the number of profiles imported. -->
+    <plurals name="settings_import_done_text">
+        <item quantity="other">%d 個のプロファイルをインポートしました。</item>
+    </plurals>
+    <!-- Import result when the file also replaced the server settings. %1$d is the number of profiles imported, %2$s the new server address (or the "not set" text below). -->
+    <plurals name="settings_import_done_server_text">
+        <item quantity="other">%1$d 個のプロファイルをインポートしました。現在のサーバーは %2$s です。同期する前に、自分のサーバーであることを確認してください。</item>
+    </plurals>
+    <!-- Used in place of the server address in the import result: "The server is now not set" -->
+    <string name="settings_import_server_not_set">未設定</string>
+    <string name="settings_import_failed">インポートに失敗しました</string>
+    <!-- %1$s is the technical error message -->
+    <string name="settings_import_failed_text">Syncopoli または Syncopoli++ のエクスポートではないようです。（%1$s）</string>
+
+    <!-- About section -->
+    <!-- %1$s is the version number, e.g. 2.1.0. Syncopoli++ is the app name. -->
+    <string name="settings_about_version">Syncopoli++ %1$s</string>
+    <string name="settings_about_text">Ashkan Moradi 氏による Syncopoli をモダン化したフォークです。GPLv3。rsync 3.1.1 と Dropbear SSH クライアントを同梱しています。</string>
+</resources>

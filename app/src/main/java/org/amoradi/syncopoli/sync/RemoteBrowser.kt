@@ -1,5 +1,7 @@
 package org.amoradi.syncopoli.sync
 
+import org.amoradi.syncopoli.R
+import org.amoradi.syncopoli.Msg
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -20,7 +22,8 @@ class RemoteBrowser(context: Context) {
     sealed interface Result {
         /** [modules] is true when listing the daemon's modules rather than a folder. */
         data class Folders(val names: List<String>, val modules: Boolean = false) : Result
-        data class Error(val title: String, val hint: String?) : Result
+        /** [detail] is the server's own words, when they add something. */
+        data class Error(val title: Msg, val hint: Msg?, val detail: String? = null, val hostKeyProblem: Boolean = false) : Result
     }
 
     suspend fun list(s: Settings, path: String): Result = withContext(Dispatchers.IO) {
@@ -36,7 +39,7 @@ class RemoteBrowser(context: Context) {
             reader.start()
             if (!proc.waitFor(30, TimeUnit.SECONDS)) {
                 proc.destroy()
-                return@withContext Result.Error("The server didn't answer in time", "Check the address and that you're on the right network.")
+                return@withContext Result.Error(Msg.of(R.string.err_no_answer), Msg.of(R.string.err_no_answer_hint))
             }
             reader.join(2000)
             val lines = out.lines()
@@ -47,12 +50,12 @@ class RemoteBrowser(context: Context) {
                 val detail = lines.lastOrNull {
                     it.startsWith("@ERROR") || (it.startsWith("rsync:") && "connection unexpectedly closed" !in it)
                 }
-                return@withContext Result.Error(ex.title, listOfNotNull(ex.hint, detail).joinToString("\n\n").ifEmpty { null })
+                return@withContext Result.Error(ex.title, ex.hint, detail, ex.hostKeyProblem)
             }
             val isModuleList = s.protocol == Protocol.Rsync && path.isBlank()
             Result.Folders(if (isModuleList) parseModules(lines) else parseFolders(lines), isModuleList)
         } catch (e: Exception) {
-            Result.Error("Couldn't list the server's folders", e.message)
+            Result.Error(Msg.of(R.string.err_list_failed), e.message?.let { Msg.Raw(it) })
         }
     }
 

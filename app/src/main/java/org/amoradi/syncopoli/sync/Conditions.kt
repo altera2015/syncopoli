@@ -1,5 +1,6 @@
 package org.amoradi.syncopoli.sync
 
+import org.amoradi.syncopoli.R
 import android.annotation.SuppressLint
 import android.content.Context
 import android.net.ConnectivityManager
@@ -23,24 +24,24 @@ import kotlin.coroutines.resume
 object Conditions {
     /** Returns why an automatic sync should not run now, or null if it should. */
     suspend fun blocker(context: Context, s: Settings, external: Boolean = false): String? {
-        if (!s.isServerConfigured) return "No server set up"
+        if (!s.isServerConfigured) return context.getString(R.string.skip_no_server)
         // Scheduled syncs have Wi-Fi and charging enforced by WorkManager constraints. Syncs asked
         // for by other apps ([external]) have no constraints, so the same rules are checked here.
         if (external) {
             if (s.wifiOnly && context.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered) {
-                return "Not on Wi-Fi"
+                return context.getString(R.string.skip_not_wifi)
             }
             if (s.chargerOnly && !context.getSystemService(BatteryManager::class.java).isCharging) {
-                return "Not charging"
+                return context.getString(R.string.skip_not_charging)
             }
         }
         if (s.wifiOnly && s.wifiNameList.isNotEmpty()) {
             val ssid = currentSsid(context)
-                ?: return "Can't read the Wi-Fi network name: allow location access in Settings"
-            if (ssid !in s.wifiNameList) return "Connected to \"$ssid\", not a listed network"
+                ?: return context.getString(R.string.skip_no_wifi_name)
+            if (ssid !in s.wifiNameList) return context.getString(R.string.skip_other_wifi, ssid)
         }
         // An external sync goes ahead and reports an unreachable server as a failure, as it always has.
-        if (!external && !reachable(s.serverAddress, s.port)) return "Server ${s.serverAddress} isn't reachable"
+        if (!external && !reachable(s.serverAddress, s.port)) return context.getString(R.string.skip_unreachable, s.serverAddress)
         return null
     }
 

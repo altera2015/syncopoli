@@ -9,6 +9,12 @@ val minSdkVersion = 26
 val nativeToolsDir = layout.buildDirectory.dir("generated/nativeTools")
 
 android {
+    androidResources {
+        // Lets people pick the app's language in Android's settings (Android 13+).
+        generateLocaleConfig = true
+        // Only languages the app itself is translated to, so library screens don't switch alone.
+        localeFilters += listOf("en", "cs", "de", "es", "fr", "it", "ja", "nl", "pt", "ru", "uk")
+    }
     namespace = "org.amoradi.syncopoli"
     compileSdk = 37
     ndkVersion = "29.0.14206865"

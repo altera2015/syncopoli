@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Review: pending, by the maintainer. -->
+<resources>
+
+    <!-- Sync results and errors. A title is a short line; a hint says what to do. -->
+    <string name="run_up_to_date">Aktuell</string>
+    <plurals name="run_synced">
+        <item quantity="one">%d Datei synchronisiert</item>
+        <item quantity="other">%d Dateien synchronisiert</item>
+    </plurals>
+    <string name="run_cancelled">Abgebrochen</string>
+    <string name="run_stopped">Gestoppt</string>
+    <string name="err_host_key_changed">Die Identität des Servers hat sich geändert</string>
+    <string name="err_host_key_changed_hint">Der Server hat einen anderen Schlüssel vorgelegt als den, dem dieses Smartphone vertraut. Öffne die App, um die Fingerabdrücke zu vergleichen und zu entscheiden, ob du ihm vertraust.</string>
+    <string name="err_host_key_unknown">Der Server ist noch nicht vertrauenswürdig</string>
+    <string name="err_host_key_unknown_hint">Dieses Smartphone muss dem Server einmal vertrauen. Tippe auf „Server prüfen“, um seinen Fingerabdruck zu sehen und ihm zu vertrauen.</string>
+    <string name="err_login_refused">Der Server hat die Anmeldung abgelehnt</string>
+    <string name="err_login_refused_hint">Prüfe den Benutzernamen, das SSH-Passwort oder den privaten Schlüssel in den Einstellungen und ob der Schlüssel auf dem Server in ~/.ssh/authorized_keys steht.</string>
+    <string name="err_connection_refused">Der Server hat die Verbindung abgelehnt</string>
+    <string name="err_connection_refused_hint">Prüfe den Port in den Einstellungen und ob sshd bzw. der rsync-Daemon läuft.</string>
+    <string name="err_unreachable">Server nicht erreichbar</string>
+    <string name="err_unreachable_hint">Prüfe, ob du im richtigen Netzwerk bist bzw. dein VPN aktiv ist, und die Serveradresse.</string>
+    <string name="err_unknown_host">Servername nicht gefunden</string>
+    <string name="err_unknown_host_hint">Prüfe die Serveradresse in den Einstellungen oder verwende die IP-Adresse.</string>
+    <string name="err_no_remote_rsync">rsync ist auf dem Server nicht installiert</string>
+    <string name="err_no_remote_rsync_hint">Installiere es dort, z. B. mit „sudo apt install rsync“.</string>
+    <string name="err_bad_key">Der private Schlüssel konnte nicht gelesen werden</string>
+    <string name="err_bad_key_hint">Importiere den Schlüssel in den Einstellungen erneut. Er muss unverschlüsselt im OpenSSH- oder Dropbear-Format sein.</string>
+    <string name="err_daemon_auth">Der rsync-Daemon hat die Anmeldung abgelehnt</string>
+    <string name="err_daemon_auth_hint">Prüfe den Benutzernamen und das rsync-Passwort in den Einstellungen.</string>
+    <string name="err_daemon_module">Der rsync-Daemon hat dieses Modul nicht</string>
+    <string name="err_daemon_module_hint">Prüfe das Ziel: Beim rsync-Protokoll beginnt es mit einem Modulnamen aus rsyncd.conf.</string>
+    <string name="err_no_space">Am Ziel ist kein Speicherplatz mehr frei</string>
+    <string name="err_vanished">Fertig; einige Dateien sind während der Synchronisierung verschwunden</string>
+    <string name="err_vanished_hint">Dateien wurden während der Synchronisierung gelöscht oder umbenannt. Kein Handlungsbedarf.</string>
+    <string name="err_partial">Fertig, einige Dateien übersprungen</string>
+    <string name="err_partial_denied_hint">Einige Dateien konnten nicht gelesen oder geschrieben werden (Zugriff verweigert). Welche, steht im Protokoll.</string>
+    <string name="err_partial_hint">Einige Dateien konnten nicht übertragen werden. Welche, steht im Protokoll.</string>
+    <string name="err_options">rsync hat die Optionen abgelehnt</string>
+    <string name="err_options_hint">Prüfe die rsync-Optionen in den Einstellungen und in diesem Profil.</string>
+    <string name="err_protocol">Das rsync des Servers ist nicht kompatibel</string>
+    <string name="err_paths">Ein Quell- oder Zielordner konnte nicht verwendet werden</string>
+    <string name="err_paths_hint">Prüfe, ob die Pfade existieren und die App Zugriff auf alle Dateien hat.</string>
+    <string name="err_not_daemon">Der Server hat nicht als rsync-Daemon geantwortet</string>
+    <string name="err_not_daemon_hint">Prüfe Adresse und Port und ob der rsync-Daemon läuft. Wenn auf dem Server nur SSH läuft, ändere das Protokoll in den Einstellungen.</string>
+    <string name="err_network">Die Netzwerkverbindung ist fehlgeschlagen</string>
+    <string name="err_network_hint">Prüfe Serveradresse und Port.</string>
+    <string name="err_file_io">Eine Datei konnte nicht gelesen oder geschrieben werden</string>
+    <string name="err_file_io_hint">Prüfe Berechtigungen und freien Speicher auf beiden Seiten.</string>
+    <string name="err_dropped">Die Verbindung wurde unterbrochen</string>
+    <string name="err_dropped_hint">Das Netzwerk oder das rsync des Servers ist mitten in der Synchronisierung abgebrochen. Ein neuer Durchlauf macht dort weiter, wo er aufgehört hat.</string>
+    <string name="err_timeout">Der Server antwortet nicht mehr</string>
+    <string name="err_ssh">SSH konnte keine Verbindung herstellen</string>
+    <string name="err_ssh_hint">Den SSH-Fehler findest du im Protokoll.</string>
+    <string name="err_no_rsync">rsync konnte nicht gestartet werden</string>
+    <string name="err_no_rsync_hint">Installiere die App neu; das mitgelieferte rsync fehlt.</string>
+    <string name="err_exit_code">rsync ist fehlgeschlagen (Code %1$d)</string>
+    <string name="err_unknown_hint">Details findest du im Protokoll.</string>
+    <string name="err_exit_ssh">ssh wurde mit Code %1$d beendet</string>
+    <string name="err_no_answer">Der Server hat nicht rechtzeitig geantwortet</string>
+    <string name="err_no_answer_hint">Prüfe die Adresse und ob du im richtigen Netzwerk bist.</string>
+    <string name="err_list_failed">Die Ordner des Servers konnten nicht aufgelistet werden</string>
+
+    <!-- Why an automatic sync was skipped. Shown after "Automatic sync skipped 5 min ago:" -->
+    <string name="skip_no_server">Kein Server eingerichtet</string>
+    <string name="skip_not_wifi">Nicht im WLAN</string>
+    <string name="skip_not_charging">Wird nicht geladen</string>
+    <string name="skip_no_wifi_name">WLAN-Name nicht lesbar: Standortzugriff in den Einstellungen erlauben</string>
+    <string name="skip_other_wifi">Mit „%1$s“ verbunden, kein eingetragenes Netzwerk</string>
+    <string name="skip_unreachable">Server %1$s nicht erreichbar</string>
+
+    <!-- Live progress, in the app and the notification -->
+    <string name="live_time_left">Noch %1$s</string>
+    <string name="live_bytes_of">%1$s von %2$s</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_progress">Synchronisierungsfortschritt</string>
+    <string name="notif_channel_progress_desc">Wird während einer Synchronisierung angezeigt</string>
+    <string name="notif_channel_problems">Synchronisierungsprobleme</string>
+    <string name="notif_channel_problems_desc">Eine Synchronisierung ist fehlgeschlagen oder hat Dateien übersprungen</string>
+    <string name="notif_cancel">Abbrechen</string>
+    <string name="notif_starting">Synchronisierung wird gestartet</string>
+    <string name="notif_batch">%1$s (%2$d von %3$d)</string>
+    <string name="notif_connecting">Verbindung wird hergestellt…</string>
+    <string name="notif_comparing">Dateien werden verglichen…</string>
+    <string name="notif_problem_title">%1$s: %2$s</string>
+    <string name="notif_tap_for_log">Tippen, um das Protokoll zu sehen</string>
+
+    <!-- Importing an SSH private key -->
+    <string name="key_not_a_key">Schlüssel nicht lesbar</string>
+    <string name="key_not_a_key_text">Das sieht nicht nach einem privaten Schlüssel aus. Unterstützt werden ed25519-, ECDSA- und RSA-Schlüssel aus ssh-keygen ohne Passphrase.</string>
+    <string name="key_import_failed">Schlüssel konnte nicht importiert werden</string>
+    <string name="key_open_failed">Datei konnte nicht geöffnet werden</string>
+    <string name="key_public">Das ist ein öffentlicher Schlüssel</string>
+    <string name="key_public_text">Importiere den privaten Schlüssel: die Datei ohne .pub, z. B. id_ed25519. Die .pub-Datei gehört auf dem Server in ~/.ssh/authorized_keys.</string>
+    <string name="key_too_big">Die Datei ist zu groß für einen Schlüssel</string>
+    <string name="key_too_big_text">Wähle die Datei mit dem privaten Schlüssel, z. B. id_ed25519.</string>
+    <string name="key_passphrase">Der Schlüssel hat eine Passphrase</string>
+    <string name="key_passphrase_text">Die App kann keine Schlüssel mit Passphrase entsperren. Erstelle eine Kopie ohne, z. B.:\ncp ~/.ssh/id_ed25519 phone_key &amp;&amp; ssh-keygen -p -N \"\" -f phone_key\nund importiere phone_key.</string>
+
+    <!-- Trusting a server's key -->
+    <string name="hostkey_unreachable">%1$s nicht erreichbar</string>
+    <string name="hostkey_trusted">Server ist vertrauenswürdig</string>
+    <string name="hostkey_trusted_text">Dieses Smartphone verbindet sich jetzt mit %1$s und warnt dich, falls sich dessen Identität jemals ändert.</string>
+    <string name="hostkey_save_failed">Schlüssel des Servers konnte nicht gespeichert werden</string>
+    <string name="hostkey_bad_address">Die Serveradresse ist ungültig</string>
+    <string name="hostkey_mismatch">Der Server hat einen anderen Schlüssel vorgelegt als den, der dir angezeigt wurde, daher wurde nichts gespeichert. Möglicherweise fängt jemand die Verbindung ab.</string>
+    <string name="hostkey_unreadable">Der Schlüssel des Servers konnte nicht gelesen werden, daher wurde nichts gespeichert.</string>
+
+    <!-- Sizes, speeds and durations. %1$s is a number formatted for the language. -->
+    <string name="size_bytes">%1$s B</string>
+    <string name="size_kb">%1$s KB</string>
+    <string name="size_mb">%1$s MB</string>
+    <string name="size_gb">%1$s GB</string>
+    <string name="size_tb">%1$s TB</string>
+    <string name="rate_per_second">%1$s/s</string>
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="time_just_now">gerade eben</string>
+</resources>

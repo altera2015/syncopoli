@@ -1,5 +1,7 @@
 package org.amoradi.syncopoli.sync
 
+import org.amoradi.syncopoli.R
+import org.amoradi.syncopoli.Msg
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,7 +19,7 @@ class KeyImport(context: Context) {
 
     sealed interface Result {
         data object Ok : Result
-        data class Error(val title: String, val text: String) : Result
+        data class Error(val title: Msg, val text: Msg) : Result
     }
 
     suspend fun import(input: InputStream): Result = withContext(Dispatchers.IO) {
@@ -34,13 +36,13 @@ class KeyImport(context: Context) {
             val ok = convert("openssh", raw, out) || convert("dropbear", raw, out)
             if (!ok) {
                 return@withContext if ("BEGIN OPENSSH PRIVATE KEY" in text) passphraseError()
-                else Result.Error("Couldn't read the key", "This doesn't look like a private key. Supported: ed25519, ECDSA and RSA keys from ssh-keygen, without a passphrase.")
+                else Result.Error(Msg.of(R.string.key_not_a_key), Msg.of(R.string.key_not_a_key_text))
             }
             out.copyTo(tools.importedKey, overwrite = true)
             tools.importedKey.restrictToOwner()
             Result.Ok
         } catch (e: Exception) {
-            Result.Error("Couldn't import the key", e.message ?: e.toString())
+            Result.Error(Msg.of(R.string.key_import_failed), Msg.Raw(e.message ?: e.toString()))
         } finally {
             raw.delete(); out.delete()
         }
@@ -49,12 +51,9 @@ class KeyImport(context: Context) {
     companion object {
         /** Problems visible in the file itself, before trying to convert it; null if none. */
         fun precheck(text: String): Result.Error? = when {
-            "PUBLIC KEY" in text || text.trimStart().startsWith("ssh-") || text.trimStart().startsWith("ecdsa-") -> Result.Error(
-                "That's a public key",
-                "Import the private key: the file without .pub, for example id_ed25519. The .pub file goes in ~/.ssh/authorized_keys on the server."
-            )
+            "PUBLIC KEY" in text || text.trimStart().startsWith("ssh-") || text.trimStart().startsWith("ecdsa-") -> Result.Error(Msg.of(R.string.key_public), Msg.of(R.string.key_public_text))
             "ENCRYPTED" in text -> passphraseError()
-            text.length > MAX_KEY_CHARS -> Result.Error("That file is too big to be a key", "Choose the private key file, for example id_ed25519.")
+            text.length > MAX_KEY_CHARS -> Result.Error(Msg.of(R.string.key_too_big), Msg.of(R.string.key_too_big_text))
             else -> null
         }
 
@@ -73,10 +72,7 @@ class KeyImport(context: Context) {
         /** Generous: an RSA-16384 key in PEM is about 13 KB. */
         const val MAX_KEY_CHARS = 64 * 1024
 
-        fun passphraseError() = Result.Error(
-            "The key has a passphrase",
-            "The app can't unlock keys with a passphrase. Make a copy without one, e.g.:\ncp ~/.ssh/id_ed25519 phone_key && ssh-keygen -p -N \"\" -f phone_key\nand import phone_key."
-        )
+        fun passphraseError() = Result.Error(Msg.of(R.string.key_passphrase), Msg.of(R.string.key_passphrase_text))
     }
 
     private fun convert(from: String, input: File, output: File): Boolean {

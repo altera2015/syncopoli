@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- Settings screen: top bar and shared buttons -->
+    <string name="settings_title">Nastavení</string>
+    <!-- Content description of the back arrow in the top bar -->
+    <string name="settings_back">Zpět</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_ok">OK</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_save">Uložit</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_cancel">Zrušit</string>
+    <!-- Shown under a setting that has no value yet -->
+    <string name="settings_not_set">Nenastaveno</string>
+
+    <!-- Section headers -->
+    <string name="settings_section_server">Server</string>
+    <string name="settings_section_login">Přihlášení</string>
+    <string name="settings_section_auto_sync">Automatická synchronizace</string>
+    <!-- Section about this phone's permissions -->
+    <string name="settings_section_phone">Telefon</string>
+    <string name="settings_section_advanced">Pokročilé</string>
+    <string name="settings_section_backup">Záloha</string>
+    <string name="settings_section_about">O aplikaci</string>
+
+    <!-- Server section -->
+    <string name="settings_protocol_title">Protokol</string>
+    <!-- Current protocol, shown under "Protocol" -->
+    <string name="settings_protocol_ssh">rsync přes SSH</string>
+    <!-- Current protocol, shown under "Protocol"; also an option in the protocol dialog -->
+    <string name="settings_protocol_daemon">Démon rsync (rsync://)</string>
+    <!-- Title of the dialog that picks the protocol -->
+    <string name="settings_protocol_dialog_title">Jak server spouští rsync?</string>
+    <!-- Option in the protocol dialog -->
+    <string name="settings_protocol_ssh_option">rsync přes SSH (nejběžnější)</string>
+    <string name="settings_address_title">Adresa</string>
+    <!-- Title of the dialog that edits the server address -->
+    <string name="settings_address_dialog_title">Adresa serveru</string>
+    <string name="settings_address_hint">Název hostitele nebo IP, např. 192.168.1.10</string>
+    <!-- Error under the address field during guided setup when it is empty -->
+    <string name="settings_address_required">Zadejte název nebo IP adresu serveru</string>
+    <string name="settings_port_title">Port</string>
+    <!-- Hint in the port dialog during guided setup, for SSH -->
+    <string name="settings_port_hint_ssh">Pro SSH obvykle 22. Změňte ho, jen pokud váš server používá jiný.</string>
+    <!-- Hint in the port dialog during guided setup, for the rsync daemon -->
+    <string name="settings_port_hint_daemon">Pro démona rsync obvykle 873. Změňte ho, jen pokud váš server používá jiný.</string>
+    <string name="settings_port_invalid">Zadejte číslo od 1 do 65535</string>
+    <string name="settings_username_title">Uživatelské jméno</string>
+    <!-- Hint in the username dialog, for SSH -->
+    <string name="settings_username_hint_ssh">Vaše přihlašovací jméno na serveru</string>
+    <!-- Hint in the username dialog, for the rsync daemon -->
+    <string name="settings_username_hint_daemon">Uživatel, kterého modul rsync povoluje</string>
+    <!-- Error under the username field during guided setup when it is empty -->
+    <string name="settings_username_required">Nutné pro přihlášení</string>
+
+    <!-- Login section -->
+    <string name="settings_private_key_title">Soukromý klíč</string>
+    <string name="settings_private_key_set">Importován. Klepnutím nahradíte</string>
+    <string name="settings_private_key_none">Žádný. Klepnutím importujete (doporučeno)</string>
+    <string name="settings_key_imported">Klíč importován</string>
+    <string name="settings_remove_key_title">Odebrat soukromý klíč</string>
+    <string name="settings_remove_key_text">Přihlašovat se místo toho heslem</string>
+    <string name="settings_ssh_password_title">Heslo SSH</string>
+    <!-- Shown under "SSH password" when a private key is imported -->
+    <string name="settings_ssh_password_unused">Nepoužívá se, dokud je nastaven klíč</string>
+    <string name="settings_ssh_password_hint">Uloženo v tomto telefonu šifrovaně. Klíč je přesto bezpečnější.</string>
+    <string name="settings_trust_server_title">Důvěřovat serveru</string>
+    <string name="settings_trust_server_needed">Nutné jednou před první synchronizací</string>
+    <!-- Shown under "Trust server". %d is the number of trusted servers. -->
+    <plurals name="settings_trust_server_count">
+        <item quantity="one">%d důvěryhodný server. Klepnutím přidáte</item>
+        <item quantity="few">%d důvěryhodné servery. Klepnutím přidáte</item>
+        <item quantity="many">%d důvěryhodného serveru. Klepnutím přidáte</item>
+        <item quantity="other">%d důvěryhodných serverů. Klepnutím přidáte</item>
+    </plurals>
+    <string name="settings_no_server_title">Žádný server</string>
+    <string name="settings_no_server_text">Nejprve zadejte adresu serveru.</string>
+    <string name="settings_forget_servers_title">Zapomenout důvěryhodné servery</string>
+    <string name="settings_forget_servers_text">Použijte, pokud byl server přeinstalován</string>
+    <string name="settings_rsync_password_title">Heslo rsync</string>
+    <string name="settings_rsync_password_hint">Nechte prázdné, pokud ho modul nevyžaduje</string>
+    <!-- Shown at the end of guided setup for the rsync daemon -->
+    <string name="settings_setup_done_title">Server nastaven</string>
+    <string name="settings_setup_done_text">Dále na domovské obrazovce přidejte profil a vyberte, co se má synchronizovat.</string>
+
+    <!-- Guided setup: choosing how to log in over SSH -->
+    <string name="settings_login_choice_title">Jak se má tento telefon přihlašovat?</string>
+    <string name="settings_login_choice_text">Soukromý klíč je bezpečnější a obvyklá volba: vytvořte ho na počítači pomocí ssh-keygen (bez přístupové fráze), jeho soubor .pub přidejte na serveru do ~/.ssh/authorized_keys a soubor se soukromým klíčem zkopírujte do tohoto telefonu.\n\nFunguje i heslo. Ukládá se šifrovaně, ale klíč je přesto bezpečnější.</string>
+    <!-- Button. Keep short. -->
+    <string name="settings_login_choice_key">Importovat klíč</string>
+    <!-- Button. Keep short. -->
+    <string name="settings_login_choice_password">Použít heslo</string>
+    <!-- Title of a progress dialog. %1$s is the server address. -->
+    <string name="settings_contacting">Kontaktování %1$s…</string>
+
+    <!-- Automatic sync section -->
+    <string name="settings_frequency_title">Frekvence</string>
+    <!-- Automatic sync is turned off; shown under "Frequency" and as an option -->
+    <string name="settings_frequency_off">Vypnuto</string>
+    <!-- Shown under "Frequency", short form. %d is a number of hours. -->
+    <plurals name="settings_frequency_every_short">
+        <item quantity="one">Každou %d h</item>
+        <item quantity="few">Každé %d h</item>
+        <item quantity="many">Každých %d h</item>
+        <item quantity="other">Každých %d h</item>
+    </plurals>
+    <!-- Option in the frequency dialog. %d is a number of hours. -->
+    <plurals name="settings_frequency_every">
+        <item quantity="one">Každou %d hodinu</item>
+        <item quantity="few">Každé %d hodiny</item>
+        <item quantity="many">Každých %d hodiny</item>
+        <item quantity="other">Každých %d hodin</item>
+    </plurals>
+    <string name="settings_frequency_dialog_title">Synchronizovat automaticky</string>
+    <string name="settings_wifi_only_title">Pouze přes Wi-Fi</string>
+    <string name="settings_wifi_only_text">Na mobilních datech automatickou synchronizaci přeskočit</string>
+    <string name="settings_wifi_names_title">Pouze v těchto sítích</string>
+    <!-- Shown under "Only on these networks" when no names are given -->
+    <string name="settings_wifi_names_any">Jakákoli síť Wi-Fi</string>
+    <string name="settings_wifi_names_dialog_title">Názvy sítí Wi-Fi</string>
+    <!-- Hint in the Wi-Fi names dialog. The ; is the separator the user types; keep it. -->
+    <string name="settings_wifi_names_hint">Názvy oddělte znakem ;  Ponechte prázdné pro jakoukoli síť.</string>
+    <string name="settings_location_title">Povolit přístup k poloze</string>
+    <string name="settings_location_text">Android zobrazuje název sítě jen aplikacím s přístupem k poloze</string>
+    <string name="settings_location_always_title">Povolit polohu vždy</string>
+    <!-- "Allow all the time" is the label of Android's own permission option; use the system's translation. -->
+    <string name="settings_location_always_text">Nutné ke zjištění názvu sítě při automatické synchronizaci. Zvolte „Povolit vždy“</string>
+    <string name="settings_charging_only_title">Pouze při nabíjení</string>
+    <string name="settings_charging_only_text">Automatická synchronizace počká na nabíječku</string>
+
+    <!-- Phone section: permissions -->
+    <!-- A permission is granted -->
+    <string name="settings_permission_allowed">Povoleno</string>
+    <string name="settings_file_access_title">Přístup k souborům</string>
+    <string name="settings_file_access_denied">Nepovoleno: synchronizace nemůže číst vaše složky</string>
+    <string name="settings_notifications_title">Oznámení</string>
+    <string name="settings_notifications_denied">Vypnuto: neuvidíte průběh ani chyby</string>
+    <string name="settings_battery_title">Synchronizace na pozadí</string>
+    <!-- Battery optimisation is off for the app -->
+    <string name="settings_battery_unrestricted">Neomezeno</string>
+    <string name="settings_battery_restricted">Omezeno: dlouhá automatická synchronizace může být zastavena</string>
+
+    <!-- Advanced section -->
+    <string name="settings_rsync_options_title">Parametry rsync</string>
+    <string name="settings_rsync_options_hint">Používají je všechny profily. Parametry průběhu se přidávají automaticky.</string>
+    <string name="settings_root_title">Spustit jako root</string>
+    <string name="settings_root_text">Vyžaduje rootovaný telefon; čte jakýkoli soubor</string>
+
+    <!-- Backup section -->
+    <string name="settings_export_title">Exportovat nastavení</string>
+    <string name="settings_export_text">Nastavení serveru a profily jako soubor JSON. Hesla se neexportují</string>
+    <!-- Toast -->
+    <string name="settings_export_done">Nastavení exportováno</string>
+    <string name="settings_export_failed">Export se nezdařil</string>
+    <string name="settings_import_title">Importovat nastavení</string>
+    <string name="settings_import_text">Načte i exporty z původní aplikace Syncopoli</string>
+    <string name="settings_import_done_title">Import dokončen</string>
+    <!-- Import result when the file had only profiles. %d is the number of profiles imported. -->
+    <plurals name="settings_import_done_text">
+        <item quantity="one">Importován %d profil.</item>
+        <item quantity="few">Importovány %d profily.</item>
+        <item quantity="many">Importováno %d profilu.</item>
+        <item quantity="other">Importováno %d profilů.</item>
+    </plurals>
+    <!-- Import result when the file also replaced the server settings. %1$d is the number of profiles imported, %2$s the new server address (or the "not set" text below). -->
+    <plurals name="settings_import_done_server_text">
+        <item quantity="one">Importován %1$d profil. Server je nyní %2$s: před synchronizací ověřte, že je váš.</item>
+        <item quantity="few">Importovány %1$d profily. Server je nyní %2$s: před synchronizací ověřte, že je váš.</item>
+        <item quantity="many">Importováno %1$d profilu. Server je nyní %2$s: před synchronizací ověřte, že je váš.</item>
+        <item quantity="other">Importováno %1$d profilů. Server je nyní %2$s: před synchronizací ověřte, že je váš.</item>
+    </plurals>
+    <!-- Used in place of the server address in the import result: "The server is now not set" -->
+    <string name="settings_import_server_not_set">nenastaven</string>
+    <string name="settings_import_failed">Import se nezdařil</string>
+    <!-- %1$s is the technical error message -->
+    <string name="settings_import_failed_text">Nevypadá to jako export ze Syncopoli nebo Syncopoli++. (%1$s)</string>
+
+    <!-- About section -->
+    <!-- %1$s is the version number, e.g. 2.1.0. Syncopoli++ is the app name. -->
+    <string name="settings_about_version">Syncopoli++ %1$s</string>
+    <string name="settings_about_text">Modernizovaný fork aplikace Syncopoli od Ashkana Moradiho. GPLv3. Obsahuje rsync 3.1.1 a klienta SSH Dropbear.</string>
+</resources>

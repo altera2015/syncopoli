@@ -29,7 +29,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import org.amoradi.syncopoli.R
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -44,6 +47,7 @@ import org.amoradi.syncopoli.sync.tailText
 @Composable
 fun LogScreen(nav: Navigator, name: String) {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val file = remember(name) { LogFiles.file(ctx.filesDir, name) }
     val live by LiveStatus.live.collectAsStateWithLifecycle()
     val running = live?.profile == name
@@ -63,15 +67,15 @@ fun LogScreen(nav: Navigator, name: String) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Log: $name") },
-                navigationIcon = { IconButton(onClick = nav::pop) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
+                title = { Text(stringResource(R.string.log_title, name)) },
+                navigationIcon = { IconButton(onClick = nav::pop) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.log_back_desc)) } },
                 actions = {
                     IconButton(onClick = {
                         val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                            .putExtra(Intent.EXTRA_SUBJECT, "Syncopoli++ log: $name")
+                            .putExtra(Intent.EXTRA_SUBJECT, res.getString(R.string.log_share_subject, name))
                             .putExtra(Intent.EXTRA_TEXT, lines?.joinToString("\n").orEmpty())
-                        ctx.startActivity(Intent.createChooser(send, "Share log"))
-                    }, enabled = !lines.isNullOrEmpty()) { Icon(Icons.Rounded.Share, "Share") }
+                        ctx.startActivity(Intent.createChooser(send, res.getString(R.string.log_share_chooser)))
+                    }, enabled = !lines.isNullOrEmpty()) { Icon(Icons.Rounded.Share, stringResource(R.string.log_share_desc)) }
                 },
             )
         },
@@ -80,7 +84,7 @@ fun LogScreen(nav: Navigator, name: String) {
         when {
             l == null -> {}
             l.all { it.isBlank() } -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                Text("No log yet. It appears after the first sync.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.log_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             else -> SelectionContainer(Modifier.padding(padding)) {
                 LazyColumn(

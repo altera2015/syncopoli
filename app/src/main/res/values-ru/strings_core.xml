@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- Sync results and errors. A title is a short line; a hint says what to do. -->
+    <string name="run_up_to_date">Всё актуально</string>
+    <plurals name="run_synced">
+        <item quantity="one">Синхронизирован %d файл</item>
+        <item quantity="few">Синхронизировано %d файла</item>
+        <item quantity="many">Синхронизировано %d файлов</item>
+        <item quantity="other">Синхронизировано %d файла</item>
+    </plurals>
+    <string name="run_cancelled">Отменено</string>
+    <string name="run_stopped">Остановлено</string>
+    <string name="err_host_key_changed">Ключ сервера изменился</string>
+    <string name="err_host_key_changed_hint">Сервер предъявил другой ключ, не тот, которому доверяет этот телефон. Откройте приложение, сравните отпечатки и решите, доверять ли ему.</string>
+    <string name="err_host_key_unknown">Сервер ещё не добавлен в доверенные</string>
+    <string name="err_host_key_unknown_hint">Этот телефон должен один раз подтвердить доверие к серверу. Нажмите «Проверить сервер», чтобы увидеть его отпечаток и доверять ему.</string>
+    <string name="err_login_refused">Сервер отклонил вход</string>
+    <string name="err_login_refused_hint">Проверьте в настройках имя пользователя, пароль SSH или приватный ключ, а также что ключ есть в ~/.ssh/authorized_keys на сервере.</string>
+    <string name="err_connection_refused">Сервер отклонил подключение</string>
+    <string name="err_connection_refused_hint">Проверьте порт в настройках и что sshd или демон rsync запущен.</string>
+    <string name="err_unreachable">Не удалось связаться с сервером</string>
+    <string name="err_unreachable_hint">Проверьте, что вы в нужной сети или подключены к VPN, и адрес сервера.</string>
+    <string name="err_unknown_host">Не удалось найти сервер по имени</string>
+    <string name="err_unknown_host_hint">Проверьте адрес сервера в настройках или укажите его IP-адрес.</string>
+    <string name="err_no_remote_rsync">На сервере не установлен rsync</string>
+    <string name="err_no_remote_rsync_hint">Установите его там, например командой «sudo apt install rsync».</string>
+    <string name="err_bad_key">Не удалось прочитать приватный ключ</string>
+    <string name="err_bad_key_hint">Импортируйте ключ заново в настройках. Он должен быть без шифрования, в формате OpenSSH или Dropbear.</string>
+    <string name="err_daemon_auth">Демон rsync отклонил вход</string>
+    <string name="err_daemon_auth_hint">Проверьте имя пользователя и пароль rsync в настройках.</string>
+    <string name="err_daemon_module">У демона rsync нет такого модуля</string>
+    <string name="err_daemon_module_hint">Проверьте папку назначения: для протокола rsync она начинается с имени модуля из rsyncd.conf.</string>
+    <string name="err_no_space">В месте назначения закончилось место</string>
+    <string name="err_vanished">Готово; часть файлов исчезла во время синхронизации</string>
+    <string name="err_vanished_hint">Файлы были удалены или переименованы во время синхронизации. Исправлять ничего не нужно.</string>
+    <string name="err_partial">Готово, но часть файлов пропущена</string>
+    <string name="err_partial_denied_hint">Некоторые файлы не удалось прочитать или записать (доступ запрещён). Какие именно, смотрите в журнале.</string>
+    <string name="err_partial_hint">Некоторые файлы не удалось передать. Какие именно, смотрите в журнале.</string>
+    <string name="err_options">rsync отклонил параметры</string>
+    <string name="err_options_hint">Проверьте параметры rsync в настройках и в этом профиле.</string>
+    <string name="err_protocol">rsync на сервере несовместим</string>
+    <string name="err_paths">Не удалось использовать папку источника или назначения</string>
+    <string name="err_paths_hint">Проверьте, что пути существуют и у приложения есть доступ ко всем файлам.</string>
+    <string name="err_not_daemon">Сервер ответил не как демон rsync</string>
+    <string name="err_not_daemon_hint">Проверьте адрес и порт, а также что демон rsync запущен. Если на сервере работает только SSH, смените протокол в настройках.</string>
+    <string name="err_network">Сбой сетевого подключения</string>
+    <string name="err_network_hint">Проверьте адрес и порт сервера.</string>
+    <string name="err_file_io">Не удалось прочитать или записать файл</string>
+    <string name="err_file_io_hint">Проверьте права доступа и свободное место на обеих сторонах.</string>
+    <string name="err_dropped">Соединение прервалось</string>
+    <string name="err_dropped_hint">Сеть или rsync на сервере остановились посреди синхронизации. Повторный запуск продолжит с того же места.</string>
+    <string name="err_timeout">Сервер перестал отвечать</string>
+    <string name="err_ssh">Не удалось подключиться по SSH</string>
+    <string name="err_ssh_hint">Текст ошибки SSH смотрите в журнале.</string>
+    <string name="err_no_rsync">Не удалось запустить rsync</string>
+    <string name="err_no_rsync_hint">Переустановите приложение: встроенный rsync отсутствует.</string>
+    <string name="err_exit_code">Ошибка rsync (код %1$d)</string>
+    <string name="err_unknown_hint">Подробности смотрите в журнале.</string>
+    <string name="err_exit_ssh">ssh завершился с кодом %1$d</string>
+    <string name="err_no_answer">Сервер не ответил вовремя</string>
+    <string name="err_no_answer_hint">Проверьте адрес и что вы в нужной сети.</string>
+    <string name="err_list_failed">Не удалось получить список папок сервера</string>
+
+    <!-- Why an automatic sync was skipped. Shown after "Automatic sync skipped 5 min ago:" -->
+    <string name="skip_no_server">Сервер не настроен</string>
+    <string name="skip_not_wifi">Нет подключения к Wi-Fi</string>
+    <string name="skip_not_charging">Телефон не заряжается</string>
+    <string name="skip_no_wifi_name">Не удаётся узнать имя сети Wi-Fi: разрешите доступ к местоположению в настройках</string>
+    <string name="skip_other_wifi">Подключено к «%1$s», этой сети нет в списке</string>
+    <string name="skip_unreachable">Сервер %1$s недоступен</string>
+
+    <!-- Live progress, in the app and the notification -->
+    <string name="live_time_left">Осталось %1$s</string>
+    <string name="live_bytes_of">%1$s из %2$s</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_progress">Ход синхронизации</string>
+    <string name="notif_channel_progress_desc">Показывается во время синхронизации</string>
+    <string name="notif_channel_problems">Проблемы синхронизации</string>
+    <string name="notif_channel_problems_desc">Синхронизация не удалась или пропустила файлы</string>
+    <string name="notif_cancel">Отмена</string>
+    <string name="notif_starting">Запуск синхронизации</string>
+    <string name="notif_batch">%1$s (%2$d из %3$d)</string>
+    <string name="notif_connecting">Подключение…</string>
+    <string name="notif_comparing">Сравнение файлов…</string>
+    <string name="notif_problem_title">%1$s: %2$s</string>
+    <string name="notif_tap_for_log">Нажмите, чтобы открыть журнал</string>
+
+    <!-- Importing an SSH private key -->
+    <string name="key_not_a_key">Не удалось прочитать ключ</string>
+    <string name="key_not_a_key_text">Это не похоже на приватный ключ. Поддерживаются ключи ed25519, ECDSA и RSA из ssh-keygen без парольной фразы.</string>
+    <string name="key_import_failed">Не удалось импортировать ключ</string>
+    <string name="key_open_failed">Не удалось открыть файл</string>
+    <string name="key_public">Это публичный ключ</string>
+    <string name="key_public_text">Импортируйте приватный ключ: файл без .pub, например id_ed25519. Файл .pub добавляется в ~/.ssh/authorized_keys на сервере.</string>
+    <string name="key_too_big">Файл слишком большой для ключа</string>
+    <string name="key_too_big_text">Выберите файл приватного ключа, например id_ed25519.</string>
+    <string name="key_passphrase">Ключ защищён парольной фразой</string>
+    <string name="key_passphrase_text">Приложение не умеет разблокировать ключи с парольной фразой. Сделайте копию без неё, например:\ncp ~/.ssh/id_ed25519 phone_key &amp;&amp; ssh-keygen -p -N \"\" -f phone_key\nи импортируйте phone_key.</string>
+
+    <!-- Trusting a server's key -->
+    <string name="hostkey_unreachable">Не удалось связаться с %1$s</string>
+    <string name="hostkey_trusted">Сервер добавлен в доверенные</string>
+    <string name="hostkey_trusted_text">Теперь этот телефон будет подключаться к %1$s и предупредит вас, если ключ сервера когда-либо изменится.</string>
+    <string name="hostkey_save_failed">Не удалось сохранить ключ сервера</string>
+    <string name="hostkey_bad_address">Недопустимый адрес сервера</string>
+    <string name="hostkey_mismatch">Сервер предъявил не тот ключ, который вам показали, поэтому ничего не сохранено. Возможно, кто-то перехватывает соединение.</string>
+    <string name="hostkey_unreadable">Не удалось прочитать ключ сервера, поэтому ничего не сохранено.</string>
+
+    <!-- Sizes, speeds and durations. %1$s is a number formatted for the language. -->
+    <string name="size_bytes">%1$s Б</string>
+    <string name="size_kb">%1$s КБ</string>
+    <string name="size_mb">%1$s МБ</string>
+    <string name="size_gb">%1$s ГБ</string>
+    <string name="size_tb">%1$s ТБ</string>
+    <string name="rate_per_second">%1$s/с</string>
+    <string name="duration_seconds">%1$d с</string>
+    <string name="duration_minutes">%1$d мин</string>
+    <string name="duration_hours">%1$d ч</string>
+    <string name="duration_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="time_just_now">только что</string>
+</resources>

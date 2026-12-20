@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- ===== Edit profile screen: create or change a sync profile ===== -->
+    <!-- Screen title when creating a profile -->
+    <string name="edit_title_new">新しいプロファイル</string>
+    <!-- Screen title when changing an existing profile -->
+    <string name="edit_title_edit">プロファイルを編集</string>
+    <!-- Content description of the back arrow in the top bar -->
+    <string name="edit_back">戻る</string>
+    <!-- Short button in the top bar; little room -->
+    <string name="edit_save">保存</string>
+    <!-- Full-width button at the bottom of the form -->
+    <string name="edit_save_profile">プロファイルを保存</string>
+    <!-- Label of the profile name field -->
+    <string name="edit_name">名前</string>
+    <!-- Example profile name shown greyed out in the empty name field -->
+    <string name="edit_name_placeholder">カメラロール</string>
+    <!-- Validation errors shown under the fields -->
+    <string name="edit_error_name_missing">プロファイルに名前を付けてください</string>
+    <string name="edit_error_name_taken">この名前は別のプロファイルで使用されています</string>
+    <string name="edit_error_no_sources">フォルダを 1 つ以上追加してください</string>
+    <string name="edit_error_no_destination">ファイルの保存先を指定してください</string>
+    <!-- Label above the two direction buttons -->
+    <string name="edit_direction">方向</string>
+    <!-- Segmented button: copy files from the phone to the server. Half the screen width. -->
+    <string name="edit_direction_outgoing">スマホ → サーバー</string>
+    <!-- Segmented button: copy files from the server to the phone. Half the screen width. -->
+    <string name="edit_direction_incoming">サーバー → スマホ</string>
+    <!-- Label above the list of folders to copy, when copying from the phone -->
+    <string name="edit_sources_local">このスマートフォンのフォルダ</string>
+    <!-- Label above the list of folders to copy, when copying from the server -->
+    <string name="edit_sources_remote">サーバー上のフォルダ</string>
+    <!-- Button (and icon description) that opens the system folder picker on the phone -->
+    <string name="edit_choose_folder">フォルダを選択</string>
+    <!-- Button (and icon description) that opens a list of the server's folders -->
+    <string name="edit_browse_server">サーバーを参照</string>
+    <!-- Button that adds an empty field to type a folder path into -->
+    <string name="edit_type_path">パスを入力</string>
+    <!-- Help text under the source folders. "/" is the path separator character. -->
+    <string name="edit_sources_help">パスの末尾が / の場合はフォルダの中身がコピーされます。/ がない場合は、フォルダ自体が同期先にコピーされます。</string>
+    <!-- Label above the destination folder field, when copying to the server -->
+    <string name="edit_destination_remote">サーバー上の同期先</string>
+    <!-- Label above the destination folder field, when copying to the phone -->
+    <string name="edit_destination_local">このスマートフォン上の同期先</string>
+    <!-- Shown under the destination field when no server is configured yet -->
+    <string name="edit_server_not_set_up">サーバーのフォルダを参照するには、設定でサーバーを設定してください</string>
+    <!-- Content description of the icon button that removes one source folder -->
+    <string name="edit_remove">削除</string>
+    <!-- Label of the field for additional rsync command-line options -->
+    <string name="edit_rsync_options">追加の rsync オプション（任意）</string>
+    <!-- Under the rsync options field. %1$s: the global rsync options from Settings, e.g. "-rltv" -->
+    <string name="edit_rsync_options_help">設定のオプションの後に追加されます: %1$s</string>
+
+    <!-- ===== Profile screen: one sync profile, its route and its history ===== -->
+    <!-- Content descriptions of the top bar icons -->
+    <string name="profile_back">戻る</string>
+    <string name="profile_edit">編集</string>
+    <string name="profile_more">その他</string>
+    <!-- Overflow menu items -->
+    <string name="profile_duplicate">複製</string>
+    <string name="profile_delete">削除</string>
+    <!-- Main button. Shown instead of "Sync now" while another sync runs. -->
+    <string name="profile_sync_busy">別の同期を実行中</string>
+    <string name="profile_sync_now">今すぐ同期</string>
+    <!-- Short button next to "Sync now" that opens the sync log; little room -->
+    <string name="profile_log">ログ</string>
+    <!-- Section header above the list of past syncs -->
+    <string name="profile_history">履歴</string>
+    <string name="profile_no_syncs">同期の履歴はまだありません。</string>
+    <!-- Delete confirmation dialog. %1$s: the profile name -->
+    <string name="profile_delete_title">「%1$s」を削除しますか？</string>
+    <string name="profile_delete_text">プロファイルとその履歴が削除されます。ファイルは削除されません。</string>
+    <!-- Delete confirmation dialog buttons -->
+    <string name="profile_delete_confirm">削除</string>
+    <string name="profile_delete_keep">残す</string>
+    <!-- Labels above the source and destination paths in the route card -->
+    <string name="profile_from_phone">このスマートフォンから</string>
+    <string name="profile_to_phone">このスマートフォンへ</string>
+    <!-- %1$s: the server address, e.g. "nas.local" -->
+    <string name="profile_from_server">%1$s から</string>
+    <!-- %1$s: the server address, e.g. "nas.local" -->
+    <string name="profile_to_server">%1$s へ</string>
+    <!-- Used when no server address is set yet -->
+    <string name="profile_from_server_unnamed">サーバーから</string>
+    <string name="profile_to_server_unnamed">サーバーへ</string>
+    <string name="profile_extra_options">追加の rsync オプション</string>
+    <!-- Buttons on the card about the last failed sync -->
+    <string name="profile_show_log">ログを表示</string>
+    <!-- Must match the button name used in err_host_key_unknown_hint -->
+    <string name="profile_check_server">サーバーを確認</string>
+    <!-- Tags in a history row, joined with the date and duration by " · ". How the sync was started. -->
+    <string name="profile_trigger_scheduled">自動</string>
+    <string name="profile_trigger_external">他のアプリから</string>
+
+    <!-- ===== Remote folder picker: browse the server's folders ===== -->
+    <!-- Dialog title. %1$s: the server address -->
+    <string name="browse_title">%1$s のフォルダ</string>
+    <!-- Subtitle before the user picked where to start browsing -->
+    <string name="browse_choose_start">開始場所を選択</string>
+    <!-- Subtitle on the list of rsync daemon modules (shares) -->
+    <string name="browse_modules">モジュール</string>
+    <!-- Subtitle in the user's home folder on the server. "~" is the Unix sign for the home folder; keep it. -->
+    <string name="browse_home_path">~  （ホームフォルダ）</string>
+    <!-- Content descriptions of the top bar icons -->
+    <string name="browse_close">閉じる</string>
+    <string name="browse_new_folder">新しいフォルダ</string>
+    <!-- Bottom buttons; each gets half the screen width -->
+    <string name="browse_cancel">キャンセル</string>
+    <string name="browse_use_folder">このフォルダを使用</string>
+    <!-- Starting point choices -->
+    <string name="browse_home">ホームフォルダ</string>
+    <!-- %1$s: the username used to log in to the server -->
+    <string name="browse_home_text">%1$s のホームフォルダ</string>
+    <!-- "/" is the root of the server's filesystem; keep it -->
+    <string name="browse_root">サーバー全体  ( / )</string>
+    <!-- /srv and /mnt are folder names; keep them -->
+    <string name="browse_root_text">最上位から開始（例: /srv や /mnt）</string>
+    <!-- List item that goes to the parent folder -->
+    <string name="browse_up">上へ</string>
+    <!-- Must match the button name used in err_host_key_unknown_hint -->
+    <string name="browse_check_server">サーバーを確認</string>
+    <string name="browse_try_again">再試行</string>
+    <string name="browse_no_modules">rsync デーモンに表示可能なモジュールがありません。</string>
+    <string name="browse_no_folders">フォルダがありません。</string>
+    <!-- Dialog to type the name of a new folder -->
+    <string name="browse_new_folder_title">新しいフォルダ</string>
+    <string name="browse_new_folder_text">最初の同期時に rsync が作成します。</string>
+    <string name="browse_new_folder_name">名前</string>
+    <!-- Short dialog button; little room -->
+    <string name="browse_new_folder_use">使用</string>
+    <string name="browse_new_folder_cancel">キャンセル</string>
+
+    <!-- ===== Trusting a server's SSH key (host key). Security-critical: keep the meaning exact. ===== -->
+    <!-- Dialog titles while waiting -->
+    <string name="prompt_contacting">サーバーに接続しています…</string>
+    <string name="prompt_saving">保存しています…</string>
+    <string name="prompt_ok">OK</string>
+    <string name="prompt_already_trusted">信頼済みのサーバーです</string>
+    <!-- Followed by the fingerprint on its own line. %1$s: the server address -->
+    <string name="prompt_already_trusted_text">%1$s の識別情報は、このスマートフォンが信頼したものから変わっていません:</string>
+    <!-- Dialog title when connecting to a server for the first time -->
+    <string name="prompt_new_title">新しいサーバー</string>
+    <!-- Followed by the fingerprint on its own line. %1$s: the server address -->
+    <string name="prompt_new_text">このスマートフォンはまだ %1$s に接続したことがありません。最初の同期の前に、ご自身のサーバーであることを確認してください。このサーバーは次のフィンガープリントで自身を識別しています:</string>
+    <!-- "Trust" is the button name; must match prompt_trust -->
+    <string name="prompt_new_footer">一致する場合は「信頼する」をタップしてください。この操作は一度だけ必要です。</string>
+    <!-- Short dialog button; little room -->
+    <string name="prompt_trust">信頼する</string>
+    <string name="prompt_not_now">後で</string>
+    <!-- Red warning dialog when the server's key differs from the one trusted before -->
+    <string name="prompt_changed_title">警告: サーバーの識別情報が変わりました</string>
+    <!-- %1$s: the server address -->
+    <string name="prompt_changed_text">%1$s が、このスマートフォンが信頼していた鍵とは異なる鍵を提示しています。判断するまで同期はブロックされます。</string>
+    <!-- Label above the new fingerprint -->
+    <string name="prompt_presented_now">現在提示されているもの:</string>
+    <!-- Label above the old fingerprint(s), shown struck through -->
+    <string name="prompt_trusted_before">以前に信頼したもの:</string>
+    <string name="prompt_changed_explain">サーバーを再インストールした、交換した、または SSH 鍵を再生成した場合は想定どおりです。そうでない場合は、接続が第三者に傍受されている可能性があります。信頼しないでください。</string>
+    <!-- The safe choice, the main (red) button -->
+    <string name="prompt_dont_trust">信頼しない</string>
+    <!-- The risky choice, a red text button -->
+    <string name="prompt_trust_anyway">想定どおりなので信頼する</string>
+    <!-- How to see the fingerprint on the server. %1$s: a shell command (prompt_check_command), on its own line -->
+    <string name="prompt_check_hint">比較するには、サーバーで次のコマンドを実行してください:\n%1$s</string>
+</resources>

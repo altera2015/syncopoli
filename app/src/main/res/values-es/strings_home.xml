@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- ===== Home screen: top bar and main button ===== -->
+    <!-- Content description of the "+" icon in the top bar (screen readers) -->
+    <string name="home_add_profile_desc">Añadir perfil</string>
+    <!-- Content description of the gear icon in the top bar (screen readers) -->
+    <string name="home_settings_desc">Ajustes</string>
+    <!-- Floating button label when there is only one profile. Short. -->
+    <string name="home_sync_now">Sincronizar</string>
+    <!-- Floating button label when there are several profiles. Short. -->
+    <string name="home_sync_all">Sincronizar todo</string>
+    <!-- Header above the list of sync profiles -->
+    <string name="home_profiles_header">Perfiles</string>
+
+    <!-- ===== Home screen: status summary card (shown when no sync is running) ===== -->
+    <string name="home_status_nothing_to_sync">Aún no hay nada que sincronizar</string>
+    <string name="home_status_not_synced">Aún no se ha sincronizado</string>
+    <!-- Headline when the latest sync of some profiles failed or skipped files. %d is the number of profiles. -->
+    <plurals name="home_status_need_attention">
+        <item quantity="one">%d perfil necesita atención</item>
+        <item quantity="many">%d de perfiles necesitan atención</item>
+        <item quantity="other">%d perfiles necesitan atención</item>
+    </plurals>
+    <string name="home_status_last_cancelled">Se canceló la última sincronización</string>
+    <string name="home_status_some_never_synced">Algunos perfiles aún no se han sincronizado</string>
+    <string name="home_status_all_synced">Todo está sincronizado</string>
+    <!-- %1$s is a relative time, e.g. "5 min. ago" or "just now" -->
+    <string name="home_last_successful_sync">Última sincronización correcta: %1$s</string>
+    <string name="home_auto_sync_off">La sincronización automática está desactivada</string>
+    <!-- %1$s is a relative time in the future, e.g. "in 7 hr." -->
+    <string name="home_next_auto_sync">Próxima sincronización automática: %1$s</string>
+    <string name="home_auto_sync_due">Sincronización automática pendiente</string>
+    <!-- %d is a number of hours; "h" is the abbreviation for hours -->
+    <plurals name="home_auto_sync_every_hours">
+        <item quantity="one">Se sincroniza automáticamente cada %d h</item>
+        <item quantity="many">Se sincroniza automáticamente cada %d h</item>
+        <item quantity="other">Se sincroniza automáticamente cada %d h</item>
+    </plurals>
+    <!-- %1$s is a relative time, e.g. "5 min. ago"; %2$s is the reason, e.g. "Not on Wi-Fi" -->
+    <string name="home_auto_sync_skipped">Sincronización automática omitida %1$s: %2$s</string>
+
+    <!-- ===== Home screen: one row per profile ===== -->
+    <!-- Status line of a profile while it syncs. %1$d is the percentage done. -->
+    <string name="home_row_syncing_percent">Sincronizando · %1$d %%</string>
+    <!-- Status line of a profile while it syncs, before the percentage is known -->
+    <string name="home_row_syncing">Sincronizando…</string>
+    <!-- Status line of a profile that has never been synced -->
+    <string name="home_row_never_synced">Nunca sincronizado</string>
+    <!-- Content description of the play button on a profile row. %1$s is the profile name. -->
+    <string name="home_row_sync_profile_desc">Sincronizar %1$s</string>
+    <!-- Where an outgoing profile copies to, below its name. %1$s is the phone folder(s), %2$s the folder on the server. Keep "server:" short; the arrow shows the direction. -->
+    <string name="home_route_to_server">%1$s → servidor:%2$s</string>
+    <!-- Where an incoming profile copies from. %1$s is the server folder(s), %2$s the phone folder. -->
+    <string name="home_route_from_server">servidor:%1$s → %2$s</string>
+
+    <!-- ===== Home screen: setup cards at the top ===== -->
+    <string name="home_setup_server_title">Configura tu servidor</string>
+    <string name="home_setup_server_text">Introduce la dirección y el inicio de sesión del ordenador con el que quieres sincronizar.</string>
+    <!-- Button on the server setup card. Short. -->
+    <string name="home_setup_server_action">Configurar</string>
+    <string name="home_setup_files_title">Permite el acceso a los archivos</string>
+    <string name="home_setup_files_text">rsync lee y escribe directamente en tus carpetas, así que necesita acceso a todos los archivos.</string>
+    <!-- Button on the file access and background cards. Short. -->
+    <string name="home_setup_allow">Permitir</string>
+    <string name="home_setup_notifications_title">Activa las notificaciones</string>
+    <string name="home_setup_notifications_text">Consulta el progreso mientras se sincroniza y entérate de los fallos.</string>
+    <!-- Button on the notifications card. Short. -->
+    <string name="home_setup_notifications_action">Activar</string>
+    <string name="home_setup_background_title">Permite sincronizar en segundo plano</string>
+    <string name="home_setup_background_text">Si no, Android puede detener las sincronizaciones automáticas largas al cabo de unos minutos.</string>
+    <!-- Button to hide a setup card. Short. -->
+    <string name="home_setup_not_now">Ahora no</string>
+    <!-- Toast after hiding a setup card -->
+    <string name="home_setup_later_in_settings">Puedes activarlo más tarde en Ajustes</string>
+
+    <!-- ===== Home screen: no profiles yet ===== -->
+    <string name="home_empty_title">Aún no hay perfiles</string>
+    <string name="home_empty_text">Un perfil es un conjunto de carpetas que sincronizar, como las fotos de la cámara con una carpeta del servidor.</string>
+    <string name="home_empty_add">Añadir un perfil</string>
+
+    <!-- ===== Welcome dialog, shown on first start ===== -->
+    <string name="home_welcome_title">Te damos la bienvenida a Syncopoli++</string>
+    <string name="home_welcome_intro">Syncopoli++ copia carpetas entre este teléfono y un ordenador que administras, como un servidor doméstico o un NAS, usando rsync.</string>
+    <string name="home_welcome_needs_header">Para empezar, necesitas:</string>
+    <!-- A bulleted list, one item per line. Keep the "•  " bullets and line breaks. -->
+    <string name="home_welcome_needs_list">•  La dirección del ordenador, como 192.168.1.10 o nas.local\n•  rsync instalado en él\n•  Una forma de acceder: un inicio de sesión SSH (con clave o contraseña) o un módulo del daemon de rsync</string>
+    <string name="home_welcome_outro">La configuración te los pide de uno en uno y tarda aproximadamente un minuto. Después, añades un perfil para elegir qué carpetas sincronizar.</string>
+    <string name="home_welcome_set_up">Configurar servidor</string>
+    <string name="home_welcome_later">Más tarde</string>
+
+    <!-- ===== Live progress card (home and profile screens) ===== -->
+    <string name="common_live_starting">Iniciando sincronización…</string>
+    <!-- Card title. %1$s is the profile name. -->
+    <string name="common_live_syncing_profile">Sincronizando %1$s</string>
+    <!-- Card title when several profiles sync in a row. %1$s is the profile name, %2$d the position, %3$d the number of profiles. -->
+    <string name="common_live_syncing_profile_batch">Sincronizando %1$s  ·  %2$d de %3$d</string>
+    <!-- Card title on a profile's own screen, where the name is already shown -->
+    <string name="common_live_syncing">Sincronizando</string>
+    <string name="common_live_connecting">Conectando con el servidor…</string>
+    <string name="common_live_comparing">Comparando archivos con el otro lado…</string>
+    <!-- %1$d is the percentage done -->
+    <string name="common_live_percent_done">%1$d %% completado</string>
+    <string name="common_live_transferring">Transfiriendo…</string>
+    <!-- Small label above a value; three sit side by side, so keep them short -->
+    <string name="common_live_speed">Velocidad</string>
+    <string name="common_live_time_left">Restante</string>
+    <string name="common_live_files_sent">Enviados</string>
+    <!-- Button to stop the running sync -->
+    <string name="common_cancel">Cancelar</string>
+
+    <!-- Outcome of a sync, shown next to an icon in history and on the profile screen -->
+    <string name="common_outcome_synced">Sincronizado</string>
+    <string name="common_outcome_partly_synced">Sincronizado en parte</string>
+    <string name="common_outcome_failed">Fallido</string>
+    <string name="common_outcome_cancelled">Cancelado</string>
+
+    <!-- ===== Log screen ===== -->
+    <!-- Title of the log screen. %1$s is the profile name. -->
+    <string name="log_title">Registro: %1$s</string>
+    <!-- Content description of the back arrow (screen readers) -->
+    <string name="log_back_desc">Atrás</string>
+    <!-- Content description of the share icon (screen readers) -->
+    <string name="log_share_desc">Compartir</string>
+    <!-- Title of the system share sheet -->
+    <string name="log_share_chooser">Compartir registro</string>
+    <!-- Subject of the shared log, e.g. in an email. %1$s is the profile name. -->
+    <string name="log_share_subject">Registro de Syncopoli++: %1$s</string>
+    <string name="log_empty">Aún no hay registro. Aparecerá después de la primera sincronización.</string>
+</resources>

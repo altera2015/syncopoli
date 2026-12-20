@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- Settings screen: top bar and shared buttons -->
+    <string name="settings_title">Налаштування</string>
+    <!-- Content description of the back arrow in the top bar -->
+    <string name="settings_back">Назад</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_ok">OK</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_save">Зберегти</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_cancel">Скасувати</string>
+    <!-- Shown under a setting that has no value yet -->
+    <string name="settings_not_set">Не задано</string>
+
+    <!-- Section headers -->
+    <string name="settings_section_server">Сервер</string>
+    <string name="settings_section_login">Вхід</string>
+    <string name="settings_section_auto_sync">Автосинхронізація</string>
+    <!-- Section about this phone's permissions -->
+    <string name="settings_section_phone">Телефон</string>
+    <string name="settings_section_advanced">Додатково</string>
+    <string name="settings_section_backup">Резервна копія</string>
+    <string name="settings_section_about">Про застосунок</string>
+
+    <!-- Server section -->
+    <string name="settings_protocol_title">Протокол</string>
+    <!-- Current protocol, shown under "Protocol" -->
+    <string name="settings_protocol_ssh">rsync через SSH</string>
+    <!-- Current protocol, shown under "Protocol"; also an option in the protocol dialog -->
+    <string name="settings_protocol_daemon">Демон rsync (rsync://)</string>
+    <!-- Title of the dialog that picks the protocol -->
+    <string name="settings_protocol_dialog_title">Як сервер запускає rsync?</string>
+    <!-- Option in the protocol dialog -->
+    <string name="settings_protocol_ssh_option">rsync через SSH (найпоширеніше)</string>
+    <string name="settings_address_title">Адреса</string>
+    <!-- Title of the dialog that edits the server address -->
+    <string name="settings_address_dialog_title">Адреса сервера</string>
+    <string name="settings_address_hint">Ім\'я хоста або IP, наприклад 192.168.1.10</string>
+    <!-- Error under the address field during guided setup when it is empty -->
+    <string name="settings_address_required">Введіть ім\'я або IP-адресу сервера</string>
+    <string name="settings_port_title">Порт</string>
+    <!-- Hint in the port dialog during guided setup, for SSH -->
+    <string name="settings_port_hint_ssh">Зазвичай 22 для SSH. Змінюйте, лише якщо ваш сервер використовує інший.</string>
+    <!-- Hint in the port dialog during guided setup, for the rsync daemon -->
+    <string name="settings_port_hint_daemon">Зазвичай 873 для демона rsync. Змінюйте, лише якщо ваш сервер використовує інший.</string>
+    <string name="settings_port_invalid">Введіть число від 1 до 65535</string>
+    <string name="settings_username_title">Ім\'я користувача</string>
+    <!-- Hint in the username dialog, for SSH -->
+    <string name="settings_username_hint_ssh">Ваш логін на сервері</string>
+    <!-- Hint in the username dialog, for the rsync daemon -->
+    <string name="settings_username_hint_daemon">Користувач, якому модуль rsync дозволяє доступ</string>
+    <!-- Error under the username field during guided setup when it is empty -->
+    <string name="settings_username_required">Потрібно для входу</string>
+
+    <!-- Login section -->
+    <string name="settings_private_key_title">Приватний ключ</string>
+    <string name="settings_private_key_set">Імпортовано. Натисніть, щоб замінити</string>
+    <string name="settings_private_key_none">Немає. Натисніть, щоб імпортувати (рекомендовано)</string>
+    <string name="settings_key_imported">Ключ імпортовано</string>
+    <string name="settings_remove_key_title">Видалити приватний ключ</string>
+    <string name="settings_remove_key_text">Натомість входити з паролем</string>
+    <string name="settings_ssh_password_title">Пароль SSH</string>
+    <!-- Shown under "SSH password" when a private key is imported -->
+    <string name="settings_ssh_password_unused">Не використовується, поки задано ключ</string>
+    <string name="settings_ssh_password_hint">Зберігається на цьому телефоні в зашифрованому вигляді. Ключ усе одно безпечніший.</string>
+    <string name="settings_trust_server_title">Довіряти серверу</string>
+    <string name="settings_trust_server_needed">Потрібно один раз перед першою синхронізацією</string>
+    <!-- Shown under "Trust server". %d is the number of trusted servers. -->
+    <plurals name="settings_trust_server_count">
+        <item quantity="one">%d довірений сервер. Натисніть, щоб додати</item>
+        <item quantity="few">%d довірені сервери. Натисніть, щоб додати</item>
+        <item quantity="many">%d довірених серверів. Натисніть, щоб додати</item>
+        <item quantity="other">%d довіреного сервера. Натисніть, щоб додати</item>
+    </plurals>
+    <string name="settings_no_server_title">Немає сервера</string>
+    <string name="settings_no_server_text">Спершу введіть адресу сервера.</string>
+    <string name="settings_forget_servers_title">Забути довірені сервери</string>
+    <string name="settings_forget_servers_text">Використовуйте, якщо сервер було перевстановлено</string>
+    <string name="settings_rsync_password_title">Пароль rsync</string>
+    <string name="settings_rsync_password_hint">Залиште порожнім, якщо модулю він не потрібен</string>
+    <!-- Shown at the end of guided setup for the rsync daemon -->
+    <string name="settings_setup_done_title">Сервер налаштовано</string>
+    <string name="settings_setup_done_text">Тепер додайте профіль на головному екрані, щоб вибрати, що синхронізувати.</string>
+
+    <!-- Guided setup: choosing how to log in over SSH -->
+    <string name="settings_login_choice_title">Як цей телефон входитиме?</string>
+    <string name="settings_login_choice_text">Приватний ключ безпечніший, і зазвичай обирають саме його: створіть ключ на комп\'ютері за допомогою ssh-keygen (без парольної фрази), додайте його .pub до ~/.ssh/authorized_keys на сервері й скопіюйте файл приватного ключа на цей телефон.\n\nПароль теж підійде. Він зберігається в зашифрованому вигляді, але ключ усе одно безпечніший.</string>
+    <!-- Button. Keep short. -->
+    <string name="settings_login_choice_key">Імпорт ключа</string>
+    <!-- Button. Keep short. -->
+    <string name="settings_login_choice_password">Ввести пароль</string>
+    <!-- Title of a progress dialog. %1$s is the server address. -->
+    <string name="settings_contacting">Зв\'язок із %1$s…</string>
+
+    <!-- Automatic sync section -->
+    <string name="settings_frequency_title">Частота</string>
+    <!-- Automatic sync is turned off; shown under "Frequency" and as an option -->
+    <string name="settings_frequency_off">Вимкнено</string>
+    <!-- Shown under "Frequency", short form. %d is a number of hours. -->
+    <plurals name="settings_frequency_every_short">
+        <item quantity="one">Раз на %d год</item>
+        <item quantity="few">Раз на %d год</item>
+        <item quantity="many">Раз на %d год</item>
+        <item quantity="other">Раз на %d год</item>
+    </plurals>
+    <!-- Option in the frequency dialog. %d is a number of hours. -->
+    <plurals name="settings_frequency_every">
+        <item quantity="one">Раз на %d годину</item>
+        <item quantity="few">Раз на %d години</item>
+        <item quantity="many">Раз на %d годин</item>
+        <item quantity="other">Раз на %d години</item>
+    </plurals>
+    <string name="settings_frequency_dialog_title">Синхронізувати автоматично</string>
+    <string name="settings_wifi_only_title">Лише через Wi-Fi</string>
+    <string name="settings_wifi_only_text">Пропускати автосинхронізацію в мобільній мережі</string>
+    <string name="settings_wifi_names_title">Лише в цих мережах</string>
+    <!-- Shown under "Only on these networks" when no names are given -->
+    <string name="settings_wifi_names_any">Будь-яка мережа Wi-Fi</string>
+    <string name="settings_wifi_names_dialog_title">Назви мереж Wi-Fi</string>
+    <!-- Hint in the Wi-Fi names dialog. The ; is the separator the user types; keep it. -->
+    <string name="settings_wifi_names_hint">Розділяйте назви знаком ;  Залиште порожнім для будь-якої мережі.</string>
+    <string name="settings_location_title">Дозволити доступ до геоданих</string>
+    <string name="settings_location_text">Android показує назву мережі лише застосункам із доступом до геоданих</string>
+    <string name="settings_location_always_title">Дозволити геодані завжди</string>
+    <!-- "Allow all the time" is the label of Android's own permission option; use the system's translation. -->
+    <string name="settings_location_always_text">Потрібно, щоб дізнаватися назву мережі під час автосинхронізації. Виберіть «Дозволяти завжди»</string>
+    <string name="settings_charging_only_title">Лише під час заряджання</string>
+    <string name="settings_charging_only_text">Автосинхронізація чекає на підключення зарядного пристрою</string>
+
+    <!-- Phone section: permissions -->
+    <!-- A permission is granted -->
+    <string name="settings_permission_allowed">Дозволено</string>
+    <string name="settings_file_access_title">Доступ до файлів</string>
+    <string name="settings_file_access_denied">Не дозволено: синхронізація не зможе читати ваші папки</string>
+    <string name="settings_notifications_title">Сповіщення</string>
+    <string name="settings_notifications_denied">Вимкнено: ви не бачитимете перебігу синхронізації та збоїв</string>
+    <string name="settings_battery_title">Синхронізація у фоні</string>
+    <!-- Battery optimisation is off for the app -->
+    <string name="settings_battery_unrestricted">Без обмежень</string>
+    <string name="settings_battery_restricted">Обмежено: довгу автосинхронізацію може бути зупинено</string>
+
+    <!-- Advanced section -->
+    <string name="settings_rsync_options_title">Параметри rsync</string>
+    <string name="settings_rsync_options_hint">Використовуються всіма профілями. Параметри показу прогресу додаються автоматично.</string>
+    <string name="settings_root_title">Запускати як root</string>
+    <string name="settings_root_text">Потрібен телефон із root-доступом; читає будь-які файли</string>
+
+    <!-- Backup section -->
+    <string name="settings_export_title">Експорт налаштувань</string>
+    <string name="settings_export_text">Налаштування сервера й профілі у файлі JSON. Паролі не зберігаються</string>
+    <!-- Toast -->
+    <string name="settings_export_done">Налаштування експортовано</string>
+    <string name="settings_export_failed">Помилка експорту</string>
+    <string name="settings_import_title">Імпорт налаштувань</string>
+    <string name="settings_import_text">Також читає експорт з оригінального Syncopoli</string>
+    <string name="settings_import_done_title">Імпорт завершено</string>
+    <!-- Import result when the file had only profiles. %d is the number of profiles imported. -->
+    <plurals name="settings_import_done_text">
+        <item quantity="one">Імпортовано %d профіль.</item>
+        <item quantity="few">Імпортовано %d профілі.</item>
+        <item quantity="many">Імпортовано %d профілів.</item>
+        <item quantity="other">Імпортовано %d профілю.</item>
+    </plurals>
+    <!-- Import result when the file also replaced the server settings. %1$d is the number of profiles imported, %2$s the new server address (or the "not set" text below). -->
+    <plurals name="settings_import_done_server_text">
+        <item quantity="one">Імпортовано %1$d профіль. Тепер сервер: %2$s. Перш ніж синхронізувати, переконайтеся, що це ваш сервер.</item>
+        <item quantity="few">Імпортовано %1$d профілі. Тепер сервер: %2$s. Перш ніж синхронізувати, переконайтеся, що це ваш сервер.</item>
+        <item quantity="many">Імпортовано %1$d профілів. Тепер сервер: %2$s. Перш ніж синхронізувати, переконайтеся, що це ваш сервер.</item>
+        <item quantity="other">Імпортовано %1$d профілю. Тепер сервер: %2$s. Перш ніж синхронізувати, переконайтеся, що це ваш сервер.</item>
+    </plurals>
+    <!-- Used in place of the server address in the import result: "The server is now not set" -->
+    <string name="settings_import_server_not_set">не задано</string>
+    <string name="settings_import_failed">Помилка імпорту</string>
+    <!-- %1$s is the technical error message -->
+    <string name="settings_import_failed_text">Це не схоже на експорт Syncopoli або Syncopoli++. (%1$s)</string>
+
+    <!-- About section -->
+    <!-- %1$s is the version number, e.g. 2.1.0. Syncopoli++ is the app name. -->
+    <string name="settings_about_version">Syncopoli++ %1$s</string>
+    <string name="settings_about_text">Модернізований форк Syncopoli від Ashkan Moradi. GPLv3. Містить rsync 3.1.1 і SSH-клієнт Dropbear.</string>
+</resources>

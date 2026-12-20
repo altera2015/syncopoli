@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- ===== Home screen: top bar and main button ===== -->
+    <!-- Content description of the "+" icon in the top bar (screen readers) -->
+    <string name="home_add_profile_desc">Přidat profil</string>
+    <!-- Content description of the gear icon in the top bar (screen readers) -->
+    <string name="home_settings_desc">Nastavení</string>
+    <!-- Floating button label when there is only one profile. Short. -->
+    <string name="home_sync_now">Synchronizovat</string>
+    <!-- Floating button label when there are several profiles. Short. -->
+    <string name="home_sync_all">Synchronizovat vše</string>
+    <!-- Header above the list of sync profiles -->
+    <string name="home_profiles_header">Profily</string>
+
+    <!-- ===== Home screen: status summary card (shown when no sync is running) ===== -->
+    <string name="home_status_nothing_to_sync">Zatím není co synchronizovat</string>
+    <string name="home_status_not_synced">Zatím nesynchronizováno</string>
+    <!-- Headline when the latest sync of some profiles failed or skipped files. %d is the number of profiles. -->
+    <plurals name="home_status_need_attention">
+        <item quantity="one">%d profil vyžaduje pozornost</item>
+        <item quantity="few">%d profily vyžadují pozornost</item>
+        <item quantity="many">%d profilu vyžaduje pozornost</item>
+        <item quantity="other">%d profilů vyžaduje pozornost</item>
+    </plurals>
+    <string name="home_status_last_cancelled">Poslední synchronizace byla zrušena</string>
+    <string name="home_status_some_never_synced">Některé profily ještě nebyly synchronizovány</string>
+    <string name="home_status_all_synced">Vše je synchronizováno</string>
+    <!-- %1$s is a relative time, e.g. "5 min. ago" or "just now" -->
+    <string name="home_last_successful_sync">Poslední úspěšná synchronizace %1$s</string>
+    <string name="home_auto_sync_off">Automatická synchronizace je vypnutá</string>
+    <!-- %1$s is a relative time in the future, e.g. "in 7 hr." -->
+    <string name="home_next_auto_sync">Další automatická synchronizace %1$s</string>
+    <string name="home_auto_sync_due">Automatická synchronizace je na řadě</string>
+    <!-- %d is a number of hours; "h" is the abbreviation for hours -->
+    <plurals name="home_auto_sync_every_hours">
+        <item quantity="one">Automatická synchronizace každou %d h</item>
+        <item quantity="few">Automatická synchronizace každé %d h</item>
+        <item quantity="many">Automatická synchronizace každých %d h</item>
+        <item quantity="other">Automatická synchronizace každých %d h</item>
+    </plurals>
+    <!-- %1$s is a relative time, e.g. "5 min. ago"; %2$s is the reason, e.g. "Not on Wi-Fi" -->
+    <string name="home_auto_sync_skipped">Automatická synchronizace přeskočena %1$s: %2$s</string>
+
+    <!-- ===== Home screen: one row per profile ===== -->
+    <!-- Status line of a profile while it syncs. %1$d is the percentage done. -->
+    <string name="home_row_syncing_percent">Synchronizace · %1$d %%</string>
+    <!-- Status line of a profile while it syncs, before the percentage is known -->
+    <string name="home_row_syncing">Synchronizace…</string>
+    <!-- Status line of a profile that has never been synced -->
+    <string name="home_row_never_synced">Nikdy nesynchronizováno</string>
+    <!-- Content description of the play button on a profile row. %1$s is the profile name. -->
+    <string name="home_row_sync_profile_desc">Synchronizovat %1$s</string>
+    <!-- Where an outgoing profile copies to, below its name. %1$s is the phone folder(s), %2$s the folder on the server. Keep "server:" short; the arrow shows the direction. -->
+    <string name="home_route_to_server">%1$s → server:%2$s</string>
+    <!-- Where an incoming profile copies from. %1$s is the server folder(s), %2$s the phone folder. -->
+    <string name="home_route_from_server">server:%1$s → %2$s</string>
+
+    <!-- ===== Home screen: setup cards at the top ===== -->
+    <string name="home_setup_server_title">Nastavte svůj server</string>
+    <string name="home_setup_server_text">Zadejte adresu a přihlašovací údaje počítače, se kterým se má synchronizovat.</string>
+    <!-- Button on the server setup card. Short. -->
+    <string name="home_setup_server_action">Nastavit</string>
+    <string name="home_setup_files_title">Povolte přístup k souborům</string>
+    <string name="home_setup_files_text">rsync čte a zapisuje vaše složky přímo, proto potřebuje přístup ke všem souborům.</string>
+    <!-- Button on the file access and background cards. Short. -->
+    <string name="home_setup_allow">Povolit</string>
+    <string name="home_setup_notifications_title">Zapněte oznámení</string>
+    <string name="home_setup_notifications_text">Uvidíte průběh synchronizace a dozvíte se o chybách.</string>
+    <!-- Button on the notifications card. Short. -->
+    <string name="home_setup_notifications_action">Zapnout</string>
+    <string name="home_setup_background_title">Povolte synchronizaci na pozadí</string>
+    <string name="home_setup_background_text">Bez toho může Android dlouhou automatickou synchronizaci po několika minutách zastavit.</string>
+    <!-- Button to hide a setup card. Short. -->
+    <string name="home_setup_not_now">Teď ne</string>
+    <!-- Toast after hiding a setup card -->
+    <string name="home_setup_later_in_settings">Později to můžete zapnout v Nastavení</string>
+
+    <!-- ===== Home screen: no profiles yet ===== -->
+    <string name="home_empty_title">Zatím žádné profily</string>
+    <string name="home_empty_text">Profil je sada složek k synchronizaci, například fotky z fotoaparátu do složky na serveru.</string>
+    <string name="home_empty_add">Přidat profil</string>
+
+    <!-- ===== Welcome dialog, shown on first start ===== -->
+    <string name="home_welcome_title">Vítejte v Syncopoli++</string>
+    <string name="home_welcome_intro">Syncopoli++ pomocí rsync kopíruje složky mezi tímto telefonem a vaším vlastním počítačem, například domácím serverem nebo NAS.</string>
+    <string name="home_welcome_needs_header">Pro začátek potřebujete:</string>
+    <!-- A bulleted list, one item per line. Keep the "•  " bullets and line breaks. -->
+    <string name="home_welcome_needs_list">•  Adresu počítače, například 192.168.1.10 nebo nas.local\n•  Nainstalovaný rsync\n•  Způsob přístupu: přihlášení přes SSH (klíč nebo heslo), nebo modul démona rsync</string>
+    <string name="home_welcome_outro">Nastavení se na tyto údaje zeptá postupně a zabere asi minutu. Pak přidáte profil a vyberete, které složky synchronizovat.</string>
+    <string name="home_welcome_set_up">Nastavit server</string>
+    <string name="home_welcome_later">Později</string>
+
+    <!-- ===== Live progress card (home and profile screens) ===== -->
+    <string name="common_live_starting">Zahajování synchronizace…</string>
+    <!-- Card title. %1$s is the profile name. -->
+    <string name="common_live_syncing_profile">Synchronizace: %1$s</string>
+    <!-- Card title when several profiles sync in a row. %1$s is the profile name, %2$d the position, %3$d the number of profiles. -->
+    <string name="common_live_syncing_profile_batch">Synchronizace: %1$s  ·  %2$d z %3$d</string>
+    <!-- Card title on a profile's own screen, where the name is already shown -->
+    <string name="common_live_syncing">Synchronizace</string>
+    <string name="common_live_connecting">Připojování k serveru…</string>
+    <string name="common_live_comparing">Porovnávání souborů s druhou stranou…</string>
+    <!-- %1$d is the percentage done -->
+    <string name="common_live_percent_done">Hotovo %1$d %%</string>
+    <string name="common_live_transferring">Přenášení…</string>
+    <!-- Small label above a value; three sit side by side, so keep them short -->
+    <string name="common_live_speed">Rychlost</string>
+    <string name="common_live_time_left">Zbývá</string>
+    <string name="common_live_files_sent">Odesláno</string>
+    <!-- Button to stop the running sync -->
+    <string name="common_cancel">Zrušit</string>
+
+    <!-- Outcome of a sync, shown next to an icon in history and on the profile screen -->
+    <string name="common_outcome_synced">Synchronizováno</string>
+    <string name="common_outcome_partly_synced">Částečně synchronizováno</string>
+    <string name="common_outcome_failed">Selhalo</string>
+    <string name="common_outcome_cancelled">Zrušeno</string>
+
+    <!-- ===== Log screen ===== -->
+    <!-- Title of the log screen. %1$s is the profile name. -->
+    <string name="log_title">Protokol: %1$s</string>
+    <!-- Content description of the back arrow (screen readers) -->
+    <string name="log_back_desc">Zpět</string>
+    <!-- Content description of the share icon (screen readers) -->
+    <string name="log_share_desc">Sdílet</string>
+    <!-- Title of the system share sheet -->
+    <string name="log_share_chooser">Sdílet protokol</string>
+    <!-- Subject of the shared log, e.g. in an email. %1$s is the profile name. -->
+    <string name="log_share_subject">Protokol Syncopoli++: %1$s</string>
+    <string name="log_empty">Zatím žádný protokol. Zobrazí se po první synchronizaci.</string>
+</resources>

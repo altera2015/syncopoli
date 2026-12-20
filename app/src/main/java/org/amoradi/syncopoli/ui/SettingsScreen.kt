@@ -1,5 +1,7 @@
 package org.amoradi.syncopoli.ui
 
+import org.amoradi.syncopoli.R
+import org.amoradi.syncopoli.Msg
 import android.Manifest
 import android.os.Build
 import android.widget.Toast
@@ -71,6 +73,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
@@ -116,6 +121,7 @@ private val FREQUENCIES = listOf(0, 1, 3, 6, 8, 12, 24)
 @Composable
 fun SettingsScreen(nav: Navigator) {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val scope = rememberCoroutineScope()
     val s by Repo.settings.settings.collectAsStateWithLifecycle()
     var dialog by remember { mutableStateOf<Dialog?>(null) }
@@ -140,15 +146,15 @@ fun SettingsScreen(nav: Navigator) {
             val r = try {
                 keyImport.import(ctx.contentResolver.openInputStream(uri)!!)
             } catch (e: Exception) {
-                KeyImport.Result.Error("Couldn't open the file", e.message ?: e.toString())
+                KeyImport.Result.Error(Msg.of(R.string.key_open_failed), Msg.Raw(e.message ?: e.toString()))
             }
             when (r) {
                 KeyImport.Result.Ok -> {
                     update { it.copy(privateKeyPath = tools.importedKey.path) }
-                    Toast.makeText(ctx, "Key imported", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(ctx, res.getString(R.string.settings_key_imported), Toast.LENGTH_SHORT).show()
                     if (guidedKeyImport) hostPrompt.check()
                 }
-                is KeyImport.Result.Error -> dialog = Dialog.Message(r.title, r.text)
+                is KeyImport.Result.Error -> dialog = Dialog.Message(r.title.resolve(res), r.text.resolve(res))
             }
             guidedKeyImport = false
         }
@@ -159,9 +165,9 @@ fun SettingsScreen(nav: Navigator) {
             ctx.contentResolver.openOutputStream(uri, "wt")!!.use {
                 it.write(ExportImport.export(Repo.settings, Repo.profiles.profiles.value).toByteArray())
             }
-            Toast.makeText(ctx, "Settings exported", Toast.LENGTH_SHORT).show()
+            Toast.makeText(ctx, res.getString(R.string.settings_export_done), Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
-            dialog = Dialog.Message("Export failed", e.message ?: e.toString())
+            dialog = Dialog.Message(res.getString(R.string.settings_export_failed), e.message ?: e.toString())
         }
     }
     val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -176,39 +182,48 @@ fun SettingsScreen(nav: Navigator) {
                 added++
             }
             SyncScheduler.schedule(ctx)
-            dialog = Dialog.Message("Import complete", "Imported $added ${if (added == 1) "profile" else "profiles"}" +
-                if (imp.globals != null) ". The server is now ${Repo.settings.current.serverAddress.ifBlank { "not set" }}: check that it's yours before syncing." else ".")
+            val message = if (imp.globals != null) {
+                val server = Repo.settings.current.serverAddress.ifBlank { res.getString(R.string.settings_import_server_not_set) }
+                res.getQuantityString(R.plurals.settings_import_done_server_text, added, added, server)
+            } else {
+                res.getQuantityString(R.plurals.settings_import_done_text, added, added)
+            }
+            dialog = Dialog.Message(res.getString(R.string.settings_import_done_title), message)
         } catch (e: Exception) {
-            dialog = Dialog.Message("Import failed", "This doesn't look like a Syncopoli or Syncopoli++ export. (${e.message})")
+            dialog = Dialog.Message(res.getString(R.string.settings_import_failed), res.getString(R.string.settings_import_failed_text, e.message ?: e.toString()))
         }
     }
     // The server dialogs, each optionally followed by the next step of the guided setup.
     fun askUsername(next: (() -> Unit)? = null) {
         val cur = Repo.settings.current
         dialog = Dialog.Text(
-            "Username", cur.username,
-            if (cur.protocol == Protocol.SSH) "Your login on the server" else "The user the rsync module allows",
-            validate = { if (next != null && it.isBlank()) "Needed to log in" else null },
+            res.getString(R.string.settings_username_title), cur.username,
+            res.getString(if (cur.protocol == Protocol.SSH) R.string.settings_username_hint_ssh else R.string.settings_username_hint_daemon),
+            validate = { if (next != null && it.isBlank()) res.getString(R.string.settings_username_required) else null },
         ) { v -> update { it.copy(username = v.trim()) }; next?.invoke() }
     }
     fun askAddress(next: (() -> Unit)? = null) {
         dialog = Dialog.Text(
-            "Server address", Repo.settings.current.serverAddress, "Host name or IP, e.g. 192.168.1.10",
-            validate = { if (next != null && it.isBlank()) "Enter the server's name or IP address" else null },
+            res.getString(R.string.settings_address_dialog_title), Repo.settings.current.serverAddress, res.getString(R.string.settings_address_hint),
+            validate = { if (next != null && it.isBlank()) res.getString(R.string.settings_address_required) else null },
         ) { v -> update { it.copy(serverAddress = v.trim()) }; next?.invoke() }
     }
     fun askPort(next: (() -> Unit)? = null) {
         val cur = Repo.settings.current
         dialog = Dialog.Text(
-            "Port", cur.port.toString(),
-            if (next != null) "Usually ${if (cur.protocol == Protocol.SSH) "22 for SSH" else "873 for the rsync daemon"}. Change it only if your server uses another." else null,
+            res.getString(R.string.settings_port_title), cur.port.toString(),
+            if (next != null) res.getString(if (cur.protocol == Protocol.SSH) R.string.settings_port_hint_ssh else R.string.settings_port_hint_daemon) else null,
             number = true,
-            validate = { v -> if (v.trim().toIntOrNull() in 1..65535) null else "Enter a number from 1 to 65535" },
+            validate = { v -> if (v.trim().toIntOrNull() in 1..65535) null else res.getString(R.string.settings_port_invalid) },
         ) { v -> update { it.copy(port = v.trim().toInt()) }; next?.invoke() }
     }
     fun askProtocol(next: (() -> Unit)? = null) {
         val cur = Repo.settings.current
-        dialog = Dialog.Choice("How does the server run rsync?", listOf("rsync over SSH (most common)", "rsync daemon (rsync://)"), cur.protocol.ordinal) { i ->
+        dialog = Dialog.Choice(
+            res.getString(R.string.settings_protocol_dialog_title),
+            listOf(res.getString(R.string.settings_protocol_ssh_option), res.getString(R.string.settings_protocol_daemon)),
+            cur.protocol.ordinal,
+        ) { i ->
             val p = Protocol.entries[i]
             // Swap the default port along with the protocol, as the original app did.
             update {
@@ -226,9 +241,9 @@ fun SettingsScreen(nav: Navigator) {
         if (Repo.settings.current.protocol == Protocol.SSH) {
             dialog = Dialog.LoginChoice
         } else {
-            dialog = Dialog.Text("rsync password", Repo.settings.current.rsyncPassword, "Leave empty if the module doesn't need one", password = true) { v ->
+            dialog = Dialog.Text(res.getString(R.string.settings_rsync_password_title), Repo.settings.current.rsyncPassword, res.getString(R.string.settings_rsync_password_hint), password = true) { v ->
                 update { it.copy(rsyncPassword = v) }
-                dialog = Dialog.Message("Server set up", "Next, add a profile on the home screen to choose what to sync.")
+                dialog = Dialog.Message(res.getString(R.string.settings_setup_done_title), res.getString(R.string.settings_setup_done_text))
             }
         }
     }
@@ -247,157 +262,162 @@ fun SettingsScreen(nav: Navigator) {
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
             LargeTopAppBar(
-                title = { Text("Settings") },
-                navigationIcon = { IconButton(onClick = nav::pop) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
+                title = { Text(stringResource(R.string.settings_title)) },
+                navigationIcon = { IconButton(onClick = nav::pop) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.settings_back)) } },
                 scrollBehavior = scroll,
             )
         },
     ) { padding ->
         LazyColumn(contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp)) {
-            item { SectionHeader("Server") }
+            item { SectionHeader(stringResource(R.string.settings_section_server)) }
             item {
-                Row(Icons.Rounded.Lan, "Protocol", if (s.protocol == Protocol.SSH) "rsync over SSH" else "rsync daemon (rsync://)") { askProtocol() }
+                Row(Icons.Rounded.Lan, stringResource(R.string.settings_protocol_title), stringResource(if (s.protocol == Protocol.SSH) R.string.settings_protocol_ssh else R.string.settings_protocol_daemon)) { askProtocol() }
             }
             item {
-                Row(Icons.Rounded.Dns, "Address", s.serverAddress.ifBlank { "Not set" }, warn = s.serverAddress.isBlank()) { askAddress() }
+                Row(Icons.Rounded.Dns, stringResource(R.string.settings_address_title), s.serverAddress.ifBlank { stringResource(R.string.settings_not_set) }, warn = s.serverAddress.isBlank()) { askAddress() }
             }
             item {
-                Row(Icons.Rounded.Numbers, "Port", s.port.toString()) { askPort() }
+                Row(Icons.Rounded.Numbers, stringResource(R.string.settings_port_title), s.port.toString()) { askPort() }
             }
             item {
-                Row(Icons.Rounded.Person, "Username", s.username.ifBlank { "Not set" }, warn = s.username.isBlank()) { askUsername() }
+                Row(Icons.Rounded.Person, stringResource(R.string.settings_username_title), s.username.ifBlank { stringResource(R.string.settings_not_set) }, warn = s.username.isBlank()) { askUsername() }
             }
 
-            item { SectionHeader("Login") }
+            item { SectionHeader(stringResource(R.string.settings_section_login)) }
             if (s.protocol == Protocol.SSH) {
                 val hasKey = s.privateKeyPath.isNotEmpty()
                 item {
-                    Row(Icons.Rounded.Key, "Private key", if (hasKey) "Imported. Tap to replace" else "None. Tap to import (recommended)") {
+                    Row(Icons.Rounded.Key, stringResource(R.string.settings_private_key_title), stringResource(if (hasKey) R.string.settings_private_key_set else R.string.settings_private_key_none)) {
                         importKey.launch(arrayOf("*/*"))
                     }
                 }
                 if (hasKey) item {
-                    Row(Icons.Rounded.Key, "Remove private key", "Log in with the password instead") {
+                    Row(Icons.Rounded.Key, stringResource(R.string.settings_remove_key_title), stringResource(R.string.settings_remove_key_text)) {
                         tools.importedKey.delete()
                         update { it.copy(privateKeyPath = "") }
                     }
                 }
                 item {
                     Row(
-                        Icons.Rounded.Lock, "SSH password",
+                        Icons.Rounded.Lock, stringResource(R.string.settings_ssh_password_title),
                         when {
-                            hasKey -> "Not used while a key is set"
-                            s.sshPassword.isEmpty() -> "Not set"
+                            hasKey -> stringResource(R.string.settings_ssh_password_unused)
+                            s.sshPassword.isEmpty() -> stringResource(R.string.settings_not_set)
                             else -> "••••••••"
                         },
                     ) {
-                        dialog = Dialog.Text("SSH password", s.sshPassword, "Stored encrypted on this phone. A key is still safer.", password = true) { v -> update { it.copy(sshPassword = v) } }
+                        dialog = Dialog.Text(res.getString(R.string.settings_ssh_password_title), s.sshPassword, res.getString(R.string.settings_ssh_password_hint), password = true) { v -> update { it.copy(sshPassword = v) } }
                     }
                 }
                 item {
                     Row(
-                        Icons.Rounded.VerifiedUser, "Trust server",
-                        if (trusted == 0) "Needed once before the first sync" else "$trusted trusted ${if (trusted == 1) "server" else "servers"}. Tap to add",
+                        Icons.Rounded.VerifiedUser, stringResource(R.string.settings_trust_server_title),
+                        if (trusted == 0) stringResource(R.string.settings_trust_server_needed) else pluralStringResource(R.plurals.settings_trust_server_count, trusted, trusted),
                         warn = trusted == 0,
                     ) {
                         if (s.serverAddress.isBlank()) {
-                            dialog = Dialog.Message("No server", "Enter the server address first.")
+                            dialog = Dialog.Message(res.getString(R.string.settings_no_server_title), res.getString(R.string.settings_no_server_text))
                             return@Row
                         }
                         hostPrompt.check()
                     }
                 }
                 if (trusted > 0) item {
-                    Row(Icons.Rounded.Security, "Forget trusted servers", "Use this if the server was reinstalled") {
+                    Row(Icons.Rounded.Security, stringResource(R.string.settings_forget_servers_title), stringResource(R.string.settings_forget_servers_text)) {
                         hostKeys.forgetAll(); trusted = 0
                     }
                 }
             } else {
                 item {
-                    Row(Icons.Rounded.Lock, "rsync password", if (s.rsyncPassword.isEmpty()) "Not set" else "••••••••") {
-                        dialog = Dialog.Text("rsync password", s.rsyncPassword, password = true) { v -> update { it.copy(rsyncPassword = v) } }
+                    Row(Icons.Rounded.Lock, stringResource(R.string.settings_rsync_password_title), if (s.rsyncPassword.isEmpty()) stringResource(R.string.settings_not_set) else "••••••••") {
+                        dialog = Dialog.Text(res.getString(R.string.settings_rsync_password_title), s.rsyncPassword, password = true) { v -> update { it.copy(rsyncPassword = v) } }
                     }
                 }
             }
 
-            item { SectionHeader("Automatic sync") }
+            item { SectionHeader(stringResource(R.string.settings_section_auto_sync)) }
             item {
-                Row(Icons.Rounded.Schedule, "Frequency", if (s.frequencyHours <= 0) "Off" else "Every ${s.frequencyHours} h") {
+                Row(
+                    Icons.Rounded.Schedule, stringResource(R.string.settings_frequency_title),
+                    if (s.frequencyHours <= 0) stringResource(R.string.settings_frequency_off)
+                    else pluralStringResource(R.plurals.settings_frequency_every_short, s.frequencyHours, s.frequencyHours),
+                ) {
                     dialog = Dialog.Choice(
-                        "Sync automatically", FREQUENCIES.map { if (it == 0) "Off" else "Every $it ${if (it == 1) "hour" else "hours"}" },
+                        res.getString(R.string.settings_frequency_dialog_title),
+                        FREQUENCIES.map { if (it == 0) res.getString(R.string.settings_frequency_off) else res.getQuantityString(R.plurals.settings_frequency_every, it, it) },
                         FREQUENCIES.indexOf(s.frequencyHours).coerceAtLeast(0),
                     ) { i -> update(reschedule = true) { it.copy(frequencyHours = FREQUENCIES[i]) } }
                 }
             }
             item {
-                SwitchRow(Icons.Rounded.Wifi, "Only on Wi-Fi", "Skip automatic syncs on mobile data", s.wifiOnly) { v ->
+                SwitchRow(Icons.Rounded.Wifi, stringResource(R.string.settings_wifi_only_title), stringResource(R.string.settings_wifi_only_text), s.wifiOnly) { v ->
                     update(reschedule = true) { it.copy(wifiOnly = v) }
                 }
             }
             if (s.wifiOnly) {
                 item {
-                    Row(Icons.Rounded.WifiFind, "Only on these networks", s.wifiNames.ifBlank { "Any Wi-Fi network" }) {
-                        dialog = Dialog.Text("Wi-Fi network names", s.wifiNames, "Separate names with ;  Leave empty for any network.") { v -> update { it.copy(wifiNames = v.trim()) } }
+                    Row(Icons.Rounded.WifiFind, stringResource(R.string.settings_wifi_names_title), s.wifiNames.ifBlank { stringResource(R.string.settings_wifi_names_any) }) {
+                        dialog = Dialog.Text(res.getString(R.string.settings_wifi_names_dialog_title), s.wifiNames, res.getString(R.string.settings_wifi_names_hint)) { v -> update { it.copy(wifiNames = v.trim()) } }
                     }
                 }
                 if (s.wifiNameList.isNotEmpty()) item {
                     val fine = remember(tick) { Permissions.hasLocation(ctx) }
                     val bg = remember(tick) { Permissions.hasBackgroundLocation(ctx) }
                     if (!fine) {
-                        Row(Icons.Rounded.Warning, "Allow location access", "Android only shows the network name to apps with location access", warn = true) {
+                        Row(Icons.Rounded.Warning, stringResource(R.string.settings_location_title), stringResource(R.string.settings_location_text), warn = true) {
                             locationPerm.launch(Manifest.permission.ACCESS_FINE_LOCATION)
                         }
                     } else if (!bg && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        Row(Icons.Rounded.Warning, "Allow location all the time", "Needed to read the network name during automatic syncs. Choose \"Allow all the time\"", warn = true) {
+                        Row(Icons.Rounded.Warning, stringResource(R.string.settings_location_always_title), stringResource(R.string.settings_location_always_text), warn = true) {
                             locationPerm.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
                         }
                     }
                 }
             }
             item {
-                SwitchRow(Icons.Rounded.BatteryChargingFull, "Only while charging", "Automatic syncs wait for the charger", s.chargerOnly) { v ->
+                SwitchRow(Icons.Rounded.BatteryChargingFull, stringResource(R.string.settings_charging_only_title), stringResource(R.string.settings_charging_only_text), s.chargerOnly) { v ->
                     update(reschedule = true) { it.copy(chargerOnly = v) }
                 }
             }
 
-            item { SectionHeader("Phone") }
+            item { SectionHeader(stringResource(R.string.settings_section_phone)) }
             item {
                 val ok = remember(tick) { Permissions.hasFileAccess(ctx) }
-                Row(Icons.Rounded.Folder, "File access", if (ok) "Allowed" else "Not allowed: syncs can't read your folders", warn = !ok) {
+                Row(Icons.Rounded.Folder, stringResource(R.string.settings_file_access_title), stringResource(if (ok) R.string.settings_permission_allowed else R.string.settings_file_access_denied), warn = !ok) {
                     Permissions.fileAccessIntent(ctx)?.let { ctx.startActivity(it) } ?: ctx.startActivity(Permissions.appSettingsIntent(ctx))
                 }
             }
             item {
                 val ok = remember(tick) { Permissions.hasNotifications(ctx) }
-                Row(Icons.Rounded.Notifications, "Notifications", if (ok) "Allowed" else "Off: you won't see progress or failures", warn = !ok) {
+                Row(Icons.Rounded.Notifications, stringResource(R.string.settings_notifications_title), stringResource(if (ok) R.string.settings_permission_allowed else R.string.settings_notifications_denied), warn = !ok) {
                     if (!ok && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
                     else ctx.startActivity(Permissions.appSettingsIntent(ctx))
                 }
             }
             item {
                 val ok = remember(tick) { Permissions.isBatteryExempt(ctx) }
-                Row(Icons.Rounded.Power, "Background syncing", if (ok) "Unrestricted" else "Restricted: long automatic syncs may be stopped", warn = !ok) {
+                Row(Icons.Rounded.Power, stringResource(R.string.settings_battery_title), stringResource(if (ok) R.string.settings_battery_unrestricted else R.string.settings_battery_restricted), warn = !ok) {
                     if (!ok) ctx.startActivity(Permissions.batteryExemptIntent(ctx)) else ctx.startActivity(Permissions.appSettingsIntent(ctx))
                 }
             }
 
-            item { SectionHeader("Advanced") }
+            item { SectionHeader(stringResource(R.string.settings_section_advanced)) }
             item {
-                Row(Icons.Rounded.Terminal, "rsync options", s.rsyncOptions, mono = true) {
-                    dialog = Dialog.Text("rsync options", s.rsyncOptions, "Used by every profile. Progress options are added automatically.", mono = true) { v -> update { it.copy(rsyncOptions = v.trim()) } }
+                Row(Icons.Rounded.Terminal, stringResource(R.string.settings_rsync_options_title), s.rsyncOptions, mono = true) {
+                    dialog = Dialog.Text(res.getString(R.string.settings_rsync_options_title), s.rsyncOptions, res.getString(R.string.settings_rsync_options_hint), mono = true) { v -> update { it.copy(rsyncOptions = v.trim()) } }
                 }
             }
             item {
-                SwitchRow(Icons.Rounded.Security, "Run as root", "Needs a rooted phone; reads any file", s.asRoot) { v -> update { it.copy(asRoot = v) } }
+                SwitchRow(Icons.Rounded.Security, stringResource(R.string.settings_root_title), stringResource(R.string.settings_root_text), s.asRoot) { v -> update { it.copy(asRoot = v) } }
             }
 
-            item { SectionHeader("Backup") }
-            item { Row(Icons.Rounded.Upload, "Export settings", "Server settings and profiles, as a JSON file. Passwords are left out") { export.launch("syncopoli_export.json") } }
-            item { Row(Icons.Rounded.Download, "Import settings", "Also reads exports from the original Syncopoli") { import.launch(arrayOf("application/json", "text/*", "*/*")) } }
+            item { SectionHeader(stringResource(R.string.settings_section_backup)) }
+            item { Row(Icons.Rounded.Upload, stringResource(R.string.settings_export_title), stringResource(R.string.settings_export_text)) { export.launch("syncopoli_export.json") } }
+            item { Row(Icons.Rounded.Download, stringResource(R.string.settings_import_title), stringResource(R.string.settings_import_text)) { import.launch(arrayOf("application/json", "text/*", "*/*")) } }
 
-            item { SectionHeader("About") }
+            item { SectionHeader(stringResource(R.string.settings_section_about)) }
             item {
-                Row(Icons.Rounded.Info, "Syncopoli++ ${BuildConfig.VERSION_NAME}", "A modernised fork of Syncopoli by Ashkan Moradi. GPLv3. Bundles rsync 3.1.1 and the Dropbear SSH client.") {}
+                Row(Icons.Rounded.Info, stringResource(R.string.settings_about_version, BuildConfig.VERSION_NAME), stringResource(R.string.settings_about_text)) {}
             }
         }
     }
@@ -408,39 +428,37 @@ fun SettingsScreen(nav: Navigator) {
         is Dialog.Choice -> ChoiceDialog(d, onDismiss = { dialog = null })
         Dialog.Fetching -> AlertDialog(
             onDismissRequest = {},
-            title = { Text("Contacting ${s.serverAddress}…") },
+            title = { Text(stringResource(R.string.settings_contacting, s.serverAddress)) },
             text = { Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) { CircularProgressIndicator() } },
             confirmButton = {},
         )
         Dialog.LoginChoice -> AlertDialog(
             onDismissRequest = { dialog = null },
             icon = { Icon(Icons.Rounded.Key, null) },
-            title = { Text("How should this phone log in?") },
+            title = { Text(stringResource(R.string.settings_login_choice_title)) },
             text = {
-                Text(
-                    "A private key is safer and the usual choice: create one on your computer with ssh-keygen (without a passphrase), add its .pub to ~/.ssh/authorized_keys on the server, and copy the private key file to this phone.\n\nA password works too. It is stored encrypted, but a key is still safer."
-                )
+                Text(stringResource(R.string.settings_login_choice_text))
             },
             confirmButton = {
                 TextButton(onClick = {
                     dialog = null; guidedKeyImport = true
                     importKey.launch(arrayOf("*/*"))
-                }) { Text("Import key") }
+                }) { Text(stringResource(R.string.settings_login_choice_key)) }
             },
             dismissButton = {
                 TextButton(onClick = {
-                    dialog = Dialog.Text("SSH password", Repo.settings.current.sshPassword, "Stored encrypted on this phone. A key is still safer.", password = true) { v ->
+                    dialog = Dialog.Text(res.getString(R.string.settings_ssh_password_title), Repo.settings.current.sshPassword, res.getString(R.string.settings_ssh_password_hint), password = true) { v ->
                         update { it.copy(sshPassword = v) }
                         hostPrompt.check()
                     }
-                }) { Text("Use a password") }
+                }) { Text(stringResource(R.string.settings_login_choice_password)) }
             },
         )
         is Dialog.Message -> AlertDialog(
             onDismissRequest = { dialog = null },
             title = { Text(d.title) },
             text = { Text(d.text) },
-            confirmButton = { TextButton(onClick = { dialog = null }) { Text("OK") } },
+            confirmButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.settings_ok)) } },
         )
     }
 }
@@ -506,8 +524,8 @@ private fun TextDialog(d: Dialog.Text, onDismiss: () -> Unit) {
                 keyboardActions = KeyboardActions(onDone = { save() }),
             )
         },
-        confirmButton = { TextButton(onClick = ::save, enabled = error == null) { Text("Save") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = ::save, enabled = error == null) { Text(stringResource(R.string.settings_save)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.settings_cancel)) } },
     )
 }
 
@@ -528,6 +546,6 @@ private fun ChoiceDialog(d: Dialog.Choice, onDismiss: () -> Unit) {
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.settings_cancel)) } },
     )
 }
