@@ -1,5 +1,6 @@
 package org.amoradi.syncopoli.ui
 
+import org.amoradi.syncopoli.text
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,12 +52,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import org.amoradi.syncopoli.R
 import org.amoradi.syncopoli.data.Protocol
 import org.amoradi.syncopoli.data.Repo
 import org.amoradi.syncopoli.data.Settings
@@ -81,11 +84,9 @@ internal object RemotePaths {
         else -> ""
     }
 
-    fun label(path: String?, ssh: Boolean) = when {
-        path == null -> "Choose a starting point"
-        !ssh -> if (path == "") "Modules" else path
-        path == "" -> "~  (home folder)"
-        path.startsWith("/") -> path
+    /** How a server path is shown; [path] is a real folder, not the start choice or a top level. */
+    fun label(path: String, ssh: Boolean) = when {
+        !ssh || path.startsWith("/") -> path
         else -> "~/$path"
     }
 
@@ -102,6 +103,14 @@ internal object RemotePaths {
             else -> c
         }
     }
+}
+
+/** [RemotePaths.label], plus the named places (start choice, module list, home folder) in the app's language. */
+@Composable
+private fun remotePathLabel(path: String?, ssh: Boolean): String = when {
+    path == null -> stringResource(R.string.browse_choose_start)
+    path == "" -> stringResource(if (ssh) R.string.browse_home_path else R.string.browse_modules)
+    else -> RemotePaths.label(path, ssh)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -130,18 +139,18 @@ fun RemoteFolderPicker(initial: String, onPick: (String) -> Unit, onDismiss: () 
                 TopAppBar(
                     title = {
                         Column {
-                            Text("Folder on ${settings.serverAddress}", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.browse_title, settings.serverAddress), style = MaterialTheme.typography.titleMedium)
                             Text(
-                                RemotePaths.label(path, ssh), style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                                remotePathLabel(path, ssh), style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.StartEllipsis,
                             )
                         }
                     },
-                    navigationIcon = { IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, "Close") } },
+                    navigationIcon = { IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, stringResource(R.string.browse_close)) } },
                     actions = {
                         val p = path
                         if (p != null && !(p == "" && !ssh)) {
-                            IconButton(onClick = { newFolder = true }) { Icon(Icons.Rounded.CreateNewFolder, "New folder") }
+                            IconButton(onClick = { newFolder = true }) { Icon(Icons.Rounded.CreateNewFolder, stringResource(R.string.browse_new_folder)) }
                         }
                     },
                 )
@@ -153,12 +162,12 @@ fun RemoteFolderPicker(initial: String, onPick: (String) -> Unit, onDismiss: () 
                         Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
+                        OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.browse_cancel)) }
                         Button(
                             onClick = { p?.let { onPick(RemotePaths.stored(it)) } },
                             enabled = p != null && !(p == "" && !ssh) && result is RemoteBrowser.Result.Folders,
                             modifier = Modifier.weight(1f),
-                        ) { Text("Use folder") }
+                        ) { Text(stringResource(R.string.browse_use_folder)) }
                     }
                 }
             },
@@ -170,14 +179,14 @@ fun RemoteFolderPicker(initial: String, onPick: (String) -> Unit, onDismiss: () 
                     ListItem(
                         modifier = Modifier.clickable { path = "" },
                         leadingContent = { Icon(Icons.Rounded.Home, null) },
-                        headlineContent = { Text("Home folder") },
-                        supportingContent = { Text("The home folder of ${settings.username}") },
+                        headlineContent = { Text(stringResource(R.string.browse_home)) },
+                        supportingContent = { Text(stringResource(R.string.browse_home_text, settings.username)) },
                     )
                     ListItem(
                         modifier = Modifier.clickable { path = "/" },
                         leadingContent = { Icon(Icons.Rounded.Storage, null) },
-                        headlineContent = { Text("Whole server  ( / )") },
-                        supportingContent = { Text("Start from the top, e.g. for /srv or /mnt") },
+                        headlineContent = { Text(stringResource(R.string.browse_root)) },
+                        supportingContent = { Text(stringResource(R.string.browse_root_text)) },
                     )
                     return@Column
                 }
@@ -186,7 +195,7 @@ fun RemoteFolderPicker(initial: String, onPick: (String) -> Unit, onDismiss: () 
                         ListItem(
                             modifier = Modifier.clickable { path = parent },
                             leadingContent = { Icon(Icons.AutoMirrored.Rounded.ArrowBack, null) },
-                            headlineContent = { Text("Up") },
+                            headlineContent = { Text(stringResource(R.string.browse_up)) },
                         )
                         HorizontalDivider()
                     }
@@ -199,22 +208,22 @@ fun RemoteFolderPicker(initial: String, onPick: (String) -> Unit, onDismiss: () 
                     ) {
                         Icon(Icons.Rounded.SyncProblem, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.error)
                         Spacer(Modifier.height(12.dp))
-                        Text(r.title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-                        r.hint?.let {
+                        Text(r.title.text(), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+                        listOfNotNull(r.hint?.text(), r.detail).joinToString("\n\n").takeIf { it.isNotEmpty() }?.let {
                             Spacer(Modifier.height(8.dp))
                             Text(it, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Spacer(Modifier.height(16.dp))
-                        if (r.title in org.amoradi.syncopoli.sync.ErrorExplainer.HOST_KEY_TITLES) {
-                            Button(onClick = { hostPrompt.check() }) { Text("Check server") }
+                        if (r.hostKeyProblem) {
+                            Button(onClick = { hostPrompt.check() }) { Text(stringResource(R.string.browse_check_server)) }
                         } else {
-                            TextButton(onClick = { reload++ }) { Text("Try again") }
+                            TextButton(onClick = { reload++ }) { Text(stringResource(R.string.browse_try_again)) }
                         }
                     }
                     is RemoteBrowser.Result.Folders -> if (r.names.isEmpty()) {
                         Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
                             Text(
-                                if (r.modules) "The rsync daemon has no modules you can see." else "No folders here.",
+                                stringResource(if (r.modules) R.string.browse_no_modules else R.string.browse_no_folders),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                             )
                         }
@@ -246,13 +255,13 @@ fun RemoteFolderPicker(initial: String, onPick: (String) -> Unit, onDismiss: () 
         val valid = name.isNotBlank() && '/' !in name.trim()
         AlertDialog(
             onDismissRequest = { newFolder = false },
-            title = { Text("New folder") },
+            title = { Text(stringResource(R.string.browse_new_folder_title)) },
             text = {
                 Column {
-                    Text("rsync creates it on the first sync.", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.browse_new_folder_text), style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(12.dp))
                     OutlinedTextField(
-                        value = name, onValueChange = { name = it }, singleLine = true, label = { Text("Name") },
+                        value = name, onValueChange = { name = it }, singleLine = true, label = { Text(stringResource(R.string.browse_new_folder_name)) },
                         modifier = Modifier.fillMaxWidth().focusRequester(focus),
                     )
                 }
@@ -261,9 +270,9 @@ fun RemoteFolderPicker(initial: String, onPick: (String) -> Unit, onDismiss: () 
                 TextButton(enabled = valid, onClick = {
                     newFolder = false
                     path?.let { onPick(RemotePaths.stored(RemotePaths.child(it, name.trim()))) }
-                }) { Text("Use") }
+                }) { Text(stringResource(R.string.browse_new_folder_use)) }
             },
-            dismissButton = { TextButton(onClick = { newFolder = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { newFolder = false }) { Text(stringResource(R.string.browse_new_folder_cancel)) } },
         )
     }
 }

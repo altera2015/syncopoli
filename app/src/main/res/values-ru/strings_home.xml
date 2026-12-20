@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- ===== Home screen: top bar and main button ===== -->
+    <!-- Content description of the "+" icon in the top bar (screen readers) -->
+    <string name="home_add_profile_desc">Добавить профиль</string>
+    <!-- Content description of the gear icon in the top bar (screen readers) -->
+    <string name="home_settings_desc">Настройки</string>
+    <!-- Floating button label when there is only one profile. Short. -->
+    <string name="home_sync_now">Синхронизировать</string>
+    <!-- Floating button label when there are several profiles. Short. -->
+    <string name="home_sync_all">Синхронизировать все</string>
+    <!-- Header above the list of sync profiles -->
+    <string name="home_profiles_header">Профили</string>
+
+    <!-- ===== Home screen: status summary card (shown when no sync is running) ===== -->
+    <string name="home_status_nothing_to_sync">Пока нечего синхронизировать</string>
+    <string name="home_status_not_synced">Ещё не синхронизировано</string>
+    <!-- Headline when the latest sync of some profiles failed or skipped files. %d is the number of profiles. -->
+    <plurals name="home_status_need_attention">
+        <item quantity="one">%d профиль требует внимания</item>
+        <item quantity="few">%d профиля требуют внимания</item>
+        <item quantity="many">%d профилей требуют внимания</item>
+        <item quantity="other">%d профиля требуют внимания</item>
+    </plurals>
+    <string name="home_status_last_cancelled">Последняя синхронизация отменена</string>
+    <string name="home_status_some_never_synced">Некоторые профили ещё не синхронизированы</string>
+    <string name="home_status_all_synced">Всё синхронизировано</string>
+    <!-- %1$s is a relative time, e.g. "5 min. ago" or "just now" -->
+    <string name="home_last_successful_sync">Последняя успешная синхронизация %1$s</string>
+    <string name="home_auto_sync_off">Автосинхронизация выключена</string>
+    <!-- %1$s is a relative time in the future, e.g. "in 7 hr." -->
+    <string name="home_next_auto_sync">Следующая автосинхронизация %1$s</string>
+    <string name="home_auto_sync_due">Пора выполнить автосинхронизацию</string>
+    <!-- %d is a number of hours; "h" is the abbreviation for hours -->
+    <plurals name="home_auto_sync_every_hours">
+        <item quantity="one">Автосинхронизация раз в %d ч</item>
+        <item quantity="few">Автосинхронизация раз в %d ч</item>
+        <item quantity="many">Автосинхронизация раз в %d ч</item>
+        <item quantity="other">Автосинхронизация раз в %d ч</item>
+    </plurals>
+    <!-- %1$s is a relative time, e.g. "5 min. ago"; %2$s is the reason, e.g. "Not on Wi-Fi" -->
+    <string name="home_auto_sync_skipped">Автосинхронизация пропущена %1$s: %2$s</string>
+
+    <!-- ===== Home screen: one row per profile ===== -->
+    <!-- Status line of a profile while it syncs. %1$d is the percentage done. -->
+    <string name="home_row_syncing_percent">Синхронизация · %1$d%%</string>
+    <!-- Status line of a profile while it syncs, before the percentage is known -->
+    <string name="home_row_syncing">Синхронизация…</string>
+    <!-- Status line of a profile that has never been synced -->
+    <string name="home_row_never_synced">Ещё не синхронизирован</string>
+    <!-- Content description of the play button on a profile row. %1$s is the profile name. -->
+    <string name="home_row_sync_profile_desc">Синхронизировать %1$s</string>
+    <!-- Where an outgoing profile copies to, below its name. %1$s is the phone folder(s), %2$s the folder on the server. Keep "server:" short; the arrow shows the direction. -->
+    <string name="home_route_to_server">%1$s → сервер:%2$s</string>
+    <!-- Where an incoming profile copies from. %1$s is the server folder(s), %2$s the phone folder. -->
+    <string name="home_route_from_server">сервер:%1$s → %2$s</string>
+
+    <!-- ===== Home screen: setup cards at the top ===== -->
+    <string name="home_setup_server_title">Настройте сервер</string>
+    <string name="home_setup_server_text">Укажите адрес компьютера для синхронизации и данные для входа.</string>
+    <!-- Button on the server setup card. Short. -->
+    <string name="home_setup_server_action">Настроить</string>
+    <string name="home_setup_files_title">Разрешите доступ к файлам</string>
+    <string name="home_setup_files_text">rsync сам читает и записывает ваши папки, поэтому ему нужен доступ ко всем файлам.</string>
+    <!-- Button on the file access and background cards. Short. -->
+    <string name="home_setup_allow">Разрешить</string>
+    <string name="home_setup_notifications_title">Включите уведомления</string>
+    <string name="home_setup_notifications_text">Следите за ходом синхронизации и узнавайте о сбоях.</string>
+    <!-- Button on the notifications card. Short. -->
+    <string name="home_setup_notifications_action">Включить</string>
+    <string name="home_setup_background_title">Разрешите синхронизацию в фоне</string>
+    <string name="home_setup_background_text">Без этого Android может остановить долгую автосинхронизацию через несколько минут.</string>
+    <!-- Button to hide a setup card. Short. -->
+    <string name="home_setup_not_now">Не сейчас</string>
+    <!-- Toast after hiding a setup card -->
+    <string name="home_setup_later_in_settings">Это можно включить позже в настройках</string>
+
+    <!-- ===== Home screen: no profiles yet ===== -->
+    <string name="home_empty_title">Профилей пока нет</string>
+    <string name="home_empty_text">Профиль — это набор папок для синхронизации, например фото с камеры в папку на сервере.</string>
+    <string name="home_empty_add">Добавить профиль</string>
+
+    <!-- ===== Welcome dialog, shown on first start ===== -->
+    <string name="home_welcome_title">Добро пожаловать в Syncopoli++</string>
+    <string name="home_welcome_intro">Syncopoli++ копирует папки между этим телефоном и вашим собственным компьютером, например домашним сервером или NAS, с помощью rsync.</string>
+    <string name="home_welcome_needs_header">Для начала понадобятся:</string>
+    <!-- A bulleted list, one item per line. Keep the "•  " bullets and line breaks. -->
+    <string name="home_welcome_needs_list">•  Адрес компьютера, например 192.168.1.10 или nas.local\n•  Установленный на нём rsync\n•  Способ входа: логин SSH (ключ или пароль) или модуль демона rsync</string>
+    <string name="home_welcome_outro">Настройка запросит всё это по очереди и займёт около минуты. Затем вы добавите профиль и выберете папки для синхронизации.</string>
+    <string name="home_welcome_set_up">Настроить сервер</string>
+    <string name="home_welcome_later">Позже</string>
+
+    <!-- ===== Live progress card (home and profile screens) ===== -->
+    <string name="common_live_starting">Запуск синхронизации…</string>
+    <!-- Card title. %1$s is the profile name. -->
+    <string name="common_live_syncing_profile">Синхронизация: %1$s</string>
+    <!-- Card title when several profiles sync in a row. %1$s is the profile name, %2$d the position, %3$d the number of profiles. -->
+    <string name="common_live_syncing_profile_batch">Синхронизация: %1$s  ·  %2$d из %3$d</string>
+    <!-- Card title on a profile's own screen, where the name is already shown -->
+    <string name="common_live_syncing">Синхронизация</string>
+    <string name="common_live_connecting">Подключение к серверу…</string>
+    <string name="common_live_comparing">Сравнение файлов с другой стороной…</string>
+    <!-- %1$d is the percentage done -->
+    <string name="common_live_percent_done">Готово: %1$d%%</string>
+    <string name="common_live_transferring">Передача…</string>
+    <!-- Small label above a value; three sit side by side, so keep them short -->
+    <string name="common_live_speed">Скорость</string>
+    <string name="common_live_time_left">Осталось</string>
+    <string name="common_live_files_sent">Отправлено</string>
+    <!-- Button to stop the running sync -->
+    <string name="common_cancel">Отмена</string>
+
+    <!-- Outcome of a sync, shown next to an icon in history and on the profile screen -->
+    <string name="common_outcome_synced">Синхронизировано</string>
+    <string name="common_outcome_partly_synced">Частично синхронизировано</string>
+    <string name="common_outcome_failed">Ошибка</string>
+    <string name="common_outcome_cancelled">Отменено</string>
+
+    <!-- ===== Log screen ===== -->
+    <!-- Title of the log screen. %1$s is the profile name. -->
+    <string name="log_title">Журнал: %1$s</string>
+    <!-- Content description of the back arrow (screen readers) -->
+    <string name="log_back_desc">Назад</string>
+    <!-- Content description of the share icon (screen readers) -->
+    <string name="log_share_desc">Поделиться</string>
+    <!-- Title of the system share sheet -->
+    <string name="log_share_chooser">Поделиться журналом</string>
+    <!-- Subject of the shared log, e.g. in an email. %1$s is the profile name. -->
+    <string name="log_share_subject">Журнал Syncopoli++: %1$s</string>
+    <string name="log_empty">Журнал пока пуст. Он появится после первой синхронизации.</string>
+</resources>

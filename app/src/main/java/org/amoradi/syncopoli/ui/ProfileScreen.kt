@@ -47,9 +47,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.amoradi.syncopoli.R
 import org.amoradi.syncopoli.data.Direction
 import org.amoradi.syncopoli.data.Outcome
 import org.amoradi.syncopoli.data.Profile
@@ -83,17 +85,17 @@ fun ProfileScreen(nav: Navigator, name: String) {
         topBar = {
             TopAppBar(
                 title = { Text(profile.name) },
-                navigationIcon = { IconButton(onClick = nav::pop) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
+                navigationIcon = { IconButton(onClick = nav::pop) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.profile_back)) } },
                 actions = {
-                    IconButton(onClick = { nav.push(Screen.Edit(name)) }) { Icon(Icons.Rounded.Edit, "Edit") }
-                    IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, "More") }
+                    IconButton(onClick = { nav.push(Screen.Edit(name)) }) { Icon(Icons.Rounded.Edit, stringResource(R.string.profile_edit)) }
+                    IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.profile_more)) }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(
-                            text = { Text("Duplicate") }, leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) },
+                            text = { Text(stringResource(R.string.profile_duplicate)) }, leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) },
                             onClick = { menu = false; nav.push(Screen.Edit(null, copyOf = name)) },
                         )
                         DropdownMenuItem(
-                            text = { Text("Delete") }, leadingIcon = { Icon(Icons.Rounded.Delete, null) },
+                            text = { Text(stringResource(R.string.profile_delete)) }, leadingIcon = { Icon(Icons.Rounded.Delete, null) },
                             onClick = { menu = false; confirmDelete = true },
                         )
                     }
@@ -115,13 +117,13 @@ fun ProfileScreen(nav: Navigator, name: String) {
                             ) {
                                 Icon(Icons.Rounded.Sync, null)
                                 Spacer(Modifier.width(8.dp))
-                                Text(if (busy || live != null) "Another sync is running" else "Sync now")
+                                Text(stringResource(if (busy || live != null) R.string.profile_sync_busy else R.string.profile_sync_now))
                             }
                             Spacer(Modifier.width(8.dp))
                             OutlinedButton(onClick = { nav.push(Screen.Log(name)) }) {
                                 Icon(Icons.AutoMirrored.Rounded.Article, null)
                                 Spacer(Modifier.width(8.dp))
-                                Text("Log")
+                                Text(stringResource(R.string.profile_log))
                             }
                         }
                     }
@@ -130,11 +132,11 @@ fun ProfileScreen(nav: Navigator, name: String) {
             runs.firstOrNull()?.takeIf { mine == null && (it.outcome == Outcome.FAILED || it.outcome == Outcome.WARNING) }?.let { last ->
                 item { ProblemCard(last, onLog = { nav.push(Screen.Log(name)) }, onCheckServer = { hostPrompt.check() }) }
             }
-            item { SectionHeader("History") }
+            item { SectionHeader(stringResource(R.string.profile_history)) }
             if (runs.isEmpty()) {
                 item {
                     Text(
-                        "No syncs yet.", modifier = Modifier.padding(horizontal = 16.dp),
+                        stringResource(R.string.profile_no_syncs), modifier = Modifier.padding(horizontal = 16.dp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -146,12 +148,12 @@ fun ProfileScreen(nav: Navigator, name: String) {
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Delete \"$name\"?") },
-            text = { Text("The profile and its history are removed. No files are deleted.") },
+            title = { Text(stringResource(R.string.profile_delete_title, name)) },
+            text = { Text(stringResource(R.string.profile_delete_text)) },
             confirmButton = {
-                TextButton(onClick = { confirmDelete = false; Repo.profiles.delete(name); nav.pop() }) { Text("Delete") }
+                TextButton(onClick = { confirmDelete = false; Repo.profiles.delete(name); nav.pop() }) { Text(stringResource(R.string.profile_delete_confirm)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Keep") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.profile_delete_keep)) } },
         )
     }
 }
@@ -159,10 +161,15 @@ fun ProfileScreen(nav: Navigator, name: String) {
 @Composable
 private fun RouteCard(p: Profile) {
     val settings by Repo.settings.settings.collectAsStateWithLifecycle()
-    val server = settings.serverAddress.ifBlank { "server" }
+    val server = settings.serverAddress
+    val serverLabel = if (p.direction == Direction.OUTGOING) {
+        if (server.isBlank()) stringResource(R.string.profile_to_server_unnamed) else stringResource(R.string.profile_to_server, server)
+    } else {
+        if (server.isBlank()) stringResource(R.string.profile_from_server_unnamed) else stringResource(R.string.profile_from_server, server)
+    }
     val (fromLabel, from, toLabel, to) = if (p.direction == Direction.OUTGOING)
-        listOf("From this phone", p.sources.joinToString("\n"), "To $server", p.destination)
-    else listOf("From $server", p.sources.joinToString("\n"), "To this phone", p.destination)
+        listOf(stringResource(R.string.profile_from_phone), p.sources.joinToString("\n"), serverLabel, p.destination)
+    else listOf(serverLabel, p.sources.joinToString("\n"), stringResource(R.string.profile_to_phone), p.destination)
     Card(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -173,7 +180,7 @@ private fun RouteCard(p: Profile) {
             PathBlock(toLabel, to)
             if (p.rsyncOptions.isNotBlank()) {
                 Spacer(Modifier.height(12.dp))
-                PathBlock("Extra rsync options", p.rsyncOptions)
+                PathBlock(stringResource(R.string.profile_extra_options), p.rsyncOptions)
             }
         }
     }
@@ -206,10 +213,10 @@ private fun ProblemCard(run: RunRecord, onLog: () -> Unit, onCheckServer: () -> 
                 Text(it, style = MaterialTheme.typography.bodyMedium)
             }
             Row(Modifier.align(Alignment.End)) {
-                TextButton(onClick = onLog) { Text("Show log") }
-                if (run.title in org.amoradi.syncopoli.sync.ErrorExplainer.HOST_KEY_TITLES) {
+                TextButton(onClick = onLog) { Text(stringResource(R.string.profile_show_log)) }
+                if (run.isHostKeyProblem) {
                     Spacer(Modifier.width(8.dp))
-                    androidx.compose.material3.Button(onClick = onCheckServer) { Text("Check server") }
+                    androidx.compose.material3.Button(onClick = onCheckServer) { Text(stringResource(R.string.profile_check_server)) }
                 }
             }
         }
@@ -220,13 +227,15 @@ private fun ProblemCard(run: RunRecord, onLog: () -> Unit, onCheckServer: () -> 
 private fun HistoryRow(run: RunRecord) {
     val ctx = LocalContext.current
     val st = outcomeStyle(run.outcome)
+    val scheduled = stringResource(R.string.profile_trigger_scheduled)
+    val external = stringResource(R.string.profile_trigger_external)
     val details = buildList {
         add(DateUtils.formatDateTime(ctx, run.startedAt, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH))
         add(formatDuration(((run.endedAt - run.startedAt) / 1000).coerceAtLeast(1)))
         run.bytesTransferred?.takeIf { it > 0 }?.let { add(formatBytes(it)) }
         when (run.trigger) {
-            Trigger.SCHEDULED -> add("automatic")
-            Trigger.EXTERNAL -> add("by another app")
+            Trigger.SCHEDULED -> add(scheduled)
+            Trigger.EXTERNAL -> add(external)
             Trigger.MANUAL -> {}
         }
     }.joinToString(" · ")

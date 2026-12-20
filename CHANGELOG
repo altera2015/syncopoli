@@ -26,7 +26,9 @@ v1.0.0 (Syncopoli++)
 - Fix "charger only" being ignored unless "Wi-Fi only" was on
 - Ask for the location permission Android needs to read the Wi-Fi network name
 - Drop the account sync adapter and its GET_ACCOUNTS permission
-- Translations removed for now, as all screens changed
+- Translated into Czech, Dutch, French, German, Italian, Japanese, Portuguese, Russian, Spanish
+  and Ukrainian (machine translations, awaiting review); the app's language can be chosen
+  separately on Android 13+
 
 v0.7
 ----

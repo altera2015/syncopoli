@@ -35,7 +35,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import org.amoradi.syncopoli.R
 import org.amoradi.syncopoli.data.Outcome
 import org.amoradi.syncopoli.sync.LiveSync
 import org.amoradi.syncopoli.sync.Phase
@@ -49,16 +51,17 @@ fun LiveProgressCard(live: LiveSync?, onCancel: () -> Unit, modifier: Modifier =
     ) {
         Column(Modifier.padding(20.dp)) {
             val title = when {
-                live == null -> "Starting sync…"
-                showProfile -> "Syncing ${live.profile}" + if (live.count > 1) "  ·  ${live.index} of ${live.count}" else ""
-                else -> "Syncing"
+                live == null -> stringResource(R.string.common_live_starting)
+                showProfile && live.count > 1 -> stringResource(R.string.common_live_syncing_profile_batch, live.profile, live.index, live.count)
+                showProfile -> stringResource(R.string.common_live_syncing_profile, live.profile)
+                else -> stringResource(R.string.common_live_syncing)
             }
             Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
             Spacer(Modifier.height(4.dp))
             val phaseText = when (live?.phase) {
-                null, Phase.CONNECTING -> "Connecting to the server…"
-                Phase.CHECKING -> "Comparing files with the other side…"
-                Phase.TRANSFERRING -> live.percent?.let { "$it% done" } ?: "Transferring…"
+                null, Phase.CONNECTING -> stringResource(R.string.common_live_connecting)
+                Phase.CHECKING -> stringResource(R.string.common_live_comparing)
+                Phase.TRANSFERRING -> live.percent?.let { stringResource(R.string.common_live_percent_done, it) } ?: stringResource(R.string.common_live_transferring)
             }
             Text(phaseText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
             Spacer(Modifier.height(14.dp))
@@ -80,14 +83,14 @@ fun LiveProgressCard(live: LiveSync?, onCancel: () -> Unit, modifier: Modifier =
             if (live != null && live.phase == Phase.TRANSFERRING) {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    live.bytesTotal?.let { "${formatBytes(live.bytesDone)} of ${formatBytes(it)}" } ?: formatBytes(live.bytesDone),
+                    live.bytesTotal?.let { stringResource(R.string.live_bytes_of, formatBytes(live.bytesDone), formatBytes(it)) } ?: formatBytes(live.bytesDone),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
                 Spacer(Modifier.height(14.dp))
                 Row(Modifier.fillMaxWidth()) {
-                    Stat("Speed", live.bytesPerSecond?.takeIf { it > 0 }?.let { formatRate(it) } ?: "–", Modifier.weight(1f))
-                    Stat("Time left", live.etaSeconds?.let { formatDuration(it) } ?: "–", Modifier.weight(1f))
-                    Stat("Files sent", formatCount(live.filesTransferred), Modifier.weight(1f))
+                    Stat(stringResource(R.string.common_live_speed), live.bytesPerSecond?.takeIf { it > 0 }?.let { formatRate(it) } ?: "–", Modifier.weight(1f))
+                    Stat(stringResource(R.string.common_live_time_left), live.etaSeconds?.let { formatDuration(it) } ?: "–", Modifier.weight(1f))
+                    Stat(stringResource(R.string.common_live_files_sent), formatCount(live.filesTransferred), Modifier.weight(1f))
                 }
                 live.currentFile?.let {
                     Spacer(Modifier.height(10.dp))
@@ -105,7 +108,7 @@ fun LiveProgressCard(live: LiveSync?, onCancel: () -> Unit, modifier: Modifier =
             ) {
                 Icon(Icons.Rounded.Close, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Cancel")
+                Text(stringResource(R.string.common_cancel))
             }
         }
     }
@@ -123,10 +126,10 @@ data class OutcomeStyle(val icon: ImageVector, val color: Color, val label: Stri
 
 @Composable
 fun outcomeStyle(o: Outcome): OutcomeStyle = when (o) {
-    Outcome.SUCCESS -> OutcomeStyle(Icons.Rounded.CheckCircle, StatusColors.success, "Synced")
-    Outcome.WARNING -> OutcomeStyle(Icons.Rounded.Warning, StatusColors.warning, "Partly synced")
-    Outcome.FAILED -> OutcomeStyle(Icons.Rounded.Error, MaterialTheme.colorScheme.error, "Failed")
-    Outcome.CANCELLED -> OutcomeStyle(Icons.Rounded.Block, MaterialTheme.colorScheme.onSurfaceVariant, "Cancelled")
+    Outcome.SUCCESS -> OutcomeStyle(Icons.Rounded.CheckCircle, StatusColors.success, stringResource(R.string.common_outcome_synced))
+    Outcome.WARNING -> OutcomeStyle(Icons.Rounded.Warning, StatusColors.warning, stringResource(R.string.common_outcome_partly_synced))
+    Outcome.FAILED -> OutcomeStyle(Icons.Rounded.Error, MaterialTheme.colorScheme.error, stringResource(R.string.common_outcome_failed))
+    Outcome.CANCELLED -> OutcomeStyle(Icons.Rounded.Block, MaterialTheme.colorScheme.onSurfaceVariant, stringResource(R.string.common_outcome_cancelled))
 }
 
 /** A round tinted badge holding an icon, used as a list item's leading element. */

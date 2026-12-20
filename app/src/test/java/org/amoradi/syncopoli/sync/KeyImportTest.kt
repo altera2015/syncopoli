@@ -1,5 +1,7 @@
 package org.amoradi.syncopoli.sync
 
+import org.amoradi.syncopoli.Msg
+import org.amoradi.syncopoli.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -7,20 +9,20 @@ import org.junit.Test
 class KeyImportTest {
     @Test
     fun publicKeysAreRecognised() {
-        assertEquals("That's a public key", KeyImport.precheck("ssh-ed25519 AAAAC3Nz... ron@pc\n")!!.title)
-        assertEquals("That's a public key", KeyImport.precheck("ecdsa-sha2-nistp256 AAAA ron@pc")!!.title)
-        assertEquals("That's a public key", KeyImport.precheck("-----BEGIN PUBLIC KEY-----\n...")!!.title)
+        assertEquals(Msg.of(R.string.key_public), KeyImport.precheck("ssh-ed25519 AAAAC3Nz... ron@pc\n")!!.title)
+        assertEquals(Msg.of(R.string.key_public), KeyImport.precheck("ecdsa-sha2-nistp256 AAAA ron@pc")!!.title)
+        assertEquals(Msg.of(R.string.key_public), KeyImport.precheck("-----BEGIN PUBLIC KEY-----\n...")!!.title)
     }
 
     @Test
     fun encryptedPemNeedsThePassphraseRemoved() {
         val pem = "-----BEGIN RSA PRIVATE KEY-----\nProc-Type: 4,ENCRYPTED\nDEK-Info: AES-128-CBC,00\n\nabc\n"
-        assertEquals("The key has a passphrase", KeyImport.precheck(pem)!!.title)
+        assertEquals(Msg.of(R.string.key_passphrase), KeyImport.precheck(pem)!!.title)
     }
 
     @Test
     fun hugeFilesAreRejected() {
-        assertEquals("That file is too big to be a key", KeyImport.precheck("x".repeat(KeyImport.MAX_KEY_CHARS + 1))!!.title)
+        assertEquals(Msg.of(R.string.key_too_big), KeyImport.precheck("x".repeat(KeyImport.MAX_KEY_CHARS + 1))!!.title)
     }
 
     @Test

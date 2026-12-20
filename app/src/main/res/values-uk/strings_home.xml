@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- ===== Home screen: top bar and main button ===== -->
+    <!-- Content description of the "+" icon in the top bar (screen readers) -->
+    <string name="home_add_profile_desc">Додати профіль</string>
+    <!-- Content description of the gear icon in the top bar (screen readers) -->
+    <string name="home_settings_desc">Налаштування</string>
+    <!-- Floating button label when there is only one profile. Short. -->
+    <string name="home_sync_now">Синхронізувати</string>
+    <!-- Floating button label when there are several profiles. Short. -->
+    <string name="home_sync_all">Синхронізувати все</string>
+    <!-- Header above the list of sync profiles -->
+    <string name="home_profiles_header">Профілі</string>
+
+    <!-- ===== Home screen: status summary card (shown when no sync is running) ===== -->
+    <string name="home_status_nothing_to_sync">Поки що нічого синхронізувати</string>
+    <string name="home_status_not_synced">Ще не синхронізовано</string>
+    <!-- Headline when the latest sync of some profiles failed or skipped files. %d is the number of profiles. -->
+    <plurals name="home_status_need_attention">
+        <item quantity="one">%d профіль потребує уваги</item>
+        <item quantity="few">%d профілі потребують уваги</item>
+        <item quantity="many">%d профілів потребують уваги</item>
+        <item quantity="other">%d профілю потребують уваги</item>
+    </plurals>
+    <string name="home_status_last_cancelled">Останню синхронізацію скасовано</string>
+    <string name="home_status_some_never_synced">Деякі профілі ще не синхронізовано</string>
+    <string name="home_status_all_synced">Усе синхронізовано</string>
+    <!-- %1$s is a relative time, e.g. "5 min. ago" or "just now" -->
+    <string name="home_last_successful_sync">Остання успішна синхронізація %1$s</string>
+    <string name="home_auto_sync_off">Автосинхронізацію вимкнено</string>
+    <!-- %1$s is a relative time in the future, e.g. "in 7 hr." -->
+    <string name="home_next_auto_sync">Наступна автосинхронізація %1$s</string>
+    <string name="home_auto_sync_due">Час для автосинхронізації</string>
+    <!-- %d is a number of hours; "h" is the abbreviation for hours -->
+    <plurals name="home_auto_sync_every_hours">
+        <item quantity="one">Автосинхронізація раз на %d год</item>
+        <item quantity="few">Автосинхронізація раз на %d год</item>
+        <item quantity="many">Автосинхронізація раз на %d год</item>
+        <item quantity="other">Автосинхронізація раз на %d год</item>
+    </plurals>
+    <!-- %1$s is a relative time, e.g. "5 min. ago"; %2$s is the reason, e.g. "Not on Wi-Fi" -->
+    <string name="home_auto_sync_skipped">Автосинхронізацію пропущено %1$s: %2$s</string>
+
+    <!-- ===== Home screen: one row per profile ===== -->
+    <!-- Status line of a profile while it syncs. %1$d is the percentage done. -->
+    <string name="home_row_syncing_percent">Синхронізація · %1$d%%</string>
+    <!-- Status line of a profile while it syncs, before the percentage is known -->
+    <string name="home_row_syncing">Синхронізація…</string>
+    <!-- Status line of a profile that has never been synced -->
+    <string name="home_row_never_synced">Ще не синхронізовано</string>
+    <!-- Content description of the play button on a profile row. %1$s is the profile name. -->
+    <string name="home_row_sync_profile_desc">Синхронізувати %1$s</string>
+    <!-- Where an outgoing profile copies to, below its name. %1$s is the phone folder(s), %2$s the folder on the server. Keep "server:" short; the arrow shows the direction. -->
+    <string name="home_route_to_server">%1$s → сервер:%2$s</string>
+    <!-- Where an incoming profile copies from. %1$s is the server folder(s), %2$s the phone folder. -->
+    <string name="home_route_from_server">сервер:%1$s → %2$s</string>
+
+    <!-- ===== Home screen: setup cards at the top ===== -->
+    <string name="home_setup_server_title">Налаштуйте сервер</string>
+    <string name="home_setup_server_text">Введіть адресу комп\'ютера, з яким синхронізуватися, і дані для входу.</string>
+    <!-- Button on the server setup card. Short. -->
+    <string name="home_setup_server_action">Налаштувати</string>
+    <string name="home_setup_files_title">Дозвольте доступ до файлів</string>
+    <string name="home_setup_files_text">rsync сам читає й записує ваші папки, тому йому потрібен доступ до всіх файлів.</string>
+    <!-- Button on the file access and background cards. Short. -->
+    <string name="home_setup_allow">Дозволити</string>
+    <string name="home_setup_notifications_title">Увімкніть сповіщення</string>
+    <string name="home_setup_notifications_text">Бачте перебіг синхронізації й дізнавайтеся про збої.</string>
+    <!-- Button on the notifications card. Short. -->
+    <string name="home_setup_notifications_action">Увімкнути</string>
+    <string name="home_setup_background_title">Дозвольте синхронізацію у фоні</string>
+    <string name="home_setup_background_text">Без цього Android може зупиняти довгу автосинхронізацію за кілька хвилин.</string>
+    <!-- Button to hide a setup card. Short. -->
+    <string name="home_setup_not_now">Не зараз</string>
+    <!-- Toast after hiding a setup card -->
+    <string name="home_setup_later_in_settings">Це можна ввімкнути пізніше в налаштуваннях</string>
+
+    <!-- ===== Home screen: no profiles yet ===== -->
+    <string name="home_empty_title">Профілів ще немає</string>
+    <string name="home_empty_text">Профіль — це набір папок для синхронізації, наприклад фото з камери в папку на сервері.</string>
+    <string name="home_empty_add">Додати профіль</string>
+
+    <!-- ===== Welcome dialog, shown on first start ===== -->
+    <string name="home_welcome_title">Вітаємо в Syncopoli++</string>
+    <string name="home_welcome_intro">Syncopoli++ копіює папки між цим телефоном і вашим власним комп\'ютером, наприклад домашнім сервером або NAS, за допомогою rsync.</string>
+    <string name="home_welcome_needs_header">Для початку знадобиться:</string>
+    <!-- A bulleted list, one item per line. Keep the "•  " bullets and line breaks. -->
+    <string name="home_welcome_needs_list">•  Адреса комп\'ютера, наприклад 192.168.1.10 або nas.local\n•  Установлений на ньому rsync\n•  Спосіб входу: логін SSH (ключ або пароль) або модуль демона rsync</string>
+    <string name="home_welcome_outro">Налаштування запитає все це по черзі й займе близько хвилини. Потім ви додасте профіль і виберете папки для синхронізації.</string>
+    <string name="home_welcome_set_up">Налаштувати сервер</string>
+    <string name="home_welcome_later">Пізніше</string>
+
+    <!-- ===== Live progress card (home and profile screens) ===== -->
+    <string name="common_live_starting">Запуск синхронізації…</string>
+    <!-- Card title. %1$s is the profile name. -->
+    <string name="common_live_syncing_profile">Синхронізація: %1$s</string>
+    <!-- Card title when several profiles sync in a row. %1$s is the profile name, %2$d the position, %3$d the number of profiles. -->
+    <string name="common_live_syncing_profile_batch">Синхронізація: %1$s  ·  %2$d з %3$d</string>
+    <!-- Card title on a profile's own screen, where the name is already shown -->
+    <string name="common_live_syncing">Синхронізація</string>
+    <string name="common_live_connecting">Підключення до сервера…</string>
+    <string name="common_live_comparing">Порівняння файлів з іншою стороною…</string>
+    <!-- %1$d is the percentage done -->
+    <string name="common_live_percent_done">Виконано %1$d%%</string>
+    <string name="common_live_transferring">Передавання…</string>
+    <!-- Small label above a value; three sit side by side, so keep them short -->
+    <string name="common_live_speed">Швидкість</string>
+    <string name="common_live_time_left">Залишилося</string>
+    <string name="common_live_files_sent">Надіслано</string>
+    <!-- Button to stop the running sync -->
+    <string name="common_cancel">Скасувати</string>
+
+    <!-- Outcome of a sync, shown next to an icon in history and on the profile screen -->
+    <string name="common_outcome_synced">Синхронізовано</string>
+    <string name="common_outcome_partly_synced">Частково синхронізовано</string>
+    <string name="common_outcome_failed">Помилка</string>
+    <string name="common_outcome_cancelled">Скасовано</string>
+
+    <!-- ===== Log screen ===== -->
+    <!-- Title of the log screen. %1$s is the profile name. -->
+    <string name="log_title">Журнал: %1$s</string>
+    <!-- Content description of the back arrow (screen readers) -->
+    <string name="log_back_desc">Назад</string>
+    <!-- Content description of the share icon (screen readers) -->
+    <string name="log_share_desc">Поділитися</string>
+    <!-- Title of the system share sheet -->
+    <string name="log_share_chooser">Поділитися журналом</string>
+    <!-- Subject of the shared log, e.g. in an email. %1$s is the profile name. -->
+    <string name="log_share_subject">Журнал Syncopoli++: %1$s</string>
+    <string name="log_empty">Журнал поки порожній. Він з\'явиться після першої синхронізації.</string>
+</resources>

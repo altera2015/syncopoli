@@ -1,5 +1,8 @@
 package org.amoradi.syncopoli.ui
 
+import org.amoradi.syncopoli.text
+import org.amoradi.syncopoli.R
+import org.amoradi.syncopoli.Msg
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -51,7 +55,7 @@ class HostKeyPrompt internal constructor(private val hostKeys: HostKeys, private
         data object Checking : State
         data class Ask(val settings: Settings, val status: HostKeys.Status) : State
         data object Saving : State
-        data class Done(val title: String, val text: String, val ok: Boolean) : State
+        data class Done(val title: Msg, val text: Msg, val ok: Boolean) : State
     }
 
     internal var state by mutableStateOf<State?>(null)
@@ -70,7 +74,7 @@ class HostKeyPrompt internal constructor(private val hostKeys: HostKeys, private
             val status = hostKeys.check(s)
             state = when (status) {
                 is HostKeys.Status.Trusted -> if (quiet) null else State.Ask(s, status)
-                is HostKeys.Status.Unreachable -> if (quiet) null else State.Done("Couldn't reach ${s.serverAddress}", status.message, ok = false)
+                is HostKeys.Status.Unreachable -> if (quiet) null else State.Done(Msg.of(R.string.hostkey_unreachable, s.serverAddress), status.message, ok = false)
                 else -> if (quiet && dismissed == key(s, status)) null else State.Ask(s, status)
             }
         }
@@ -82,9 +86,9 @@ class HostKeyPrompt internal constructor(private val hostKeys: HostKeys, private
             state = when (val r = hostKeys.trust(s, fingerprint)) {
                 is HostKeys.Result.Fingerprint -> {
                     onTrusted()
-                    State.Done("Server trusted", "This phone will now connect to ${s.serverAddress}, and will warn you if its identity ever changes.", ok = true)
+                    State.Done(Msg.of(R.string.hostkey_trusted), Msg.of(R.string.hostkey_trusted_text, s.serverAddress), ok = true)
                 }
-                is HostKeys.Result.Error -> State.Done("Couldn't save the server's key", r.message, ok = false)
+                is HostKeys.Result.Error -> State.Done(Msg.of(R.string.hostkey_save_failed), r.message, ok = false)
             }
         }
     }
@@ -116,44 +120,44 @@ private fun HostKeyDialogs(prompt: HostKeyPrompt) {
         null -> {}
         HostKeyPrompt.State.Checking, HostKeyPrompt.State.Saving -> AlertDialog(
             onDismissRequest = {},
-            title = { Text(if (st == HostKeyPrompt.State.Checking) "Contacting the server…" else "Saving…") },
+            title = { Text(stringResource(if (st == HostKeyPrompt.State.Checking) R.string.prompt_contacting else R.string.prompt_saving)) },
             text = { Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) { CircularProgressIndicator() } },
             confirmButton = {},
         )
         is HostKeyPrompt.State.Done -> AlertDialog(
             onDismissRequest = { prompt.state = null },
             icon = { Icon(if (st.ok) Icons.Rounded.CheckCircle else Icons.Rounded.SyncProblem, null) },
-            title = { Text(st.title) },
-            text = { Text(st.text) },
-            confirmButton = { TextButton(onClick = { prompt.state = null }) { Text("OK") } },
+            title = { Text(st.title.text()) },
+            text = { Text(st.text.text()) },
+            confirmButton = { TextButton(onClick = { prompt.state = null }) { Text(stringResource(R.string.prompt_ok)) } },
         )
         is HostKeyPrompt.State.Ask -> when (val status = st.status) {
             is HostKeys.Status.Trusted -> AlertDialog(
                 onDismissRequest = { prompt.state = null },
                 icon = { Icon(Icons.Rounded.CheckCircle, null) },
-                title = { Text("Server already trusted") },
+                title = { Text(stringResource(R.string.prompt_already_trusted)) },
                 text = {
                     Column {
-                        Text("${st.settings.serverAddress} still has the identity this phone trusted:")
+                        Text(stringResource(R.string.prompt_already_trusted_text, st.settings.serverAddress))
                         Fingerprint(status.fingerprint)
                     }
                 },
-                confirmButton = { TextButton(onClick = { prompt.state = null }) { Text("OK") } },
+                confirmButton = { TextButton(onClick = { prompt.state = null }) { Text(stringResource(R.string.prompt_ok)) } },
             )
             is HostKeys.Status.New -> AlertDialog(
                 onDismissRequest = prompt::dismiss,
                 icon = { Icon(Icons.Rounded.NewReleases, null) },
-                title = { Text("New server") },
+                title = { Text(stringResource(R.string.prompt_new_title)) },
                 text = {
                     Column(Modifier.verticalScroll(rememberScrollState())) {
-                        Text("This phone hasn't connected to ${st.settings.serverAddress} before. Before the first sync, confirm it's your server. It identifies itself with this fingerprint:")
+                        Text(stringResource(R.string.prompt_new_text, st.settings.serverAddress))
                         Fingerprint(status.fingerprint)
                         CheckHint()
-                        Text("If they match, tap Trust. You only need to do this once.", style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.prompt_new_footer), style = MaterialTheme.typography.bodyMedium)
                     }
                 },
-                confirmButton = { TextButton(onClick = { prompt.trust(st.settings, status.fingerprint) }) { Text("Trust") } },
-                dismissButton = { TextButton(onClick = prompt::dismiss) { Text("Not now") } },
+                confirmButton = { TextButton(onClick = { prompt.trust(st.settings, status.fingerprint) }) { Text(stringResource(R.string.prompt_trust)) } },
+                dismissButton = { TextButton(onClick = prompt::dismiss) { Text(stringResource(R.string.prompt_not_now)) } },
             )
             is HostKeys.Status.Changed -> AlertDialog(
                 onDismissRequest = prompt::dismiss,
@@ -162,18 +166,18 @@ private fun HostKeyDialogs(prompt: HostKeyPrompt) {
                 titleContentColor = MaterialTheme.colorScheme.onErrorContainer,
                 textContentColor = MaterialTheme.colorScheme.onErrorContainer,
                 icon = { Icon(Icons.Rounded.GppMaybe, null, Modifier.size(56.dp)) },
-                title = { Text("Warning: the server's identity changed", fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(R.string.prompt_changed_title), fontWeight = FontWeight.Bold) },
                 text = {
                     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            "${st.settings.serverAddress} is presenting a different key from the one this phone trusted. Syncing is blocked until you decide.",
+                            stringResource(R.string.prompt_changed_text, st.settings.serverAddress),
                             fontWeight = FontWeight.SemiBold,
                         )
-                        Text("Presented now:", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+                        Text(stringResource(R.string.prompt_presented_now), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
                         Fingerprint(status.fingerprint)
-                        Text("Trusted before:", style = MaterialTheme.typography.labelLarge)
+                        Text(stringResource(R.string.prompt_trusted_before), style = MaterialTheme.typography.labelLarge)
                         status.previous.forEach { Fingerprint(it, struck = true) }
-                        Text("This is expected if you reinstalled the server, replaced it, or regenerated its SSH keys. If you didn't, someone may be intercepting the connection: don't trust it.")
+                        Text(stringResource(R.string.prompt_changed_explain))
                         CheckHint()
                     }
                 },
@@ -181,12 +185,12 @@ private fun HostKeyDialogs(prompt: HostKeyPrompt) {
                     Button(
                         onClick = prompt::dismiss,
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError),
-                    ) { Text("Don't trust") }
+                    ) { Text(stringResource(R.string.prompt_dont_trust)) }
                 },
                 dismissButton = {
                     TextButton(onClick = { prompt.trust(st.settings, status.fingerprint) }) {
                         Icon(Icons.Rounded.Warning, null, Modifier.padding(end = 6.dp), tint = MaterialTheme.colorScheme.error)
-                        Text("I expected this, trust it", color = MaterialTheme.colorScheme.error)
+                        Text(stringResource(R.string.prompt_trust_anyway), color = MaterialTheme.colorScheme.error)
                     }
                 },
             )
@@ -213,7 +217,7 @@ private fun Fingerprint(fp: String, struck: Boolean = false) {
 @Composable
 private fun CheckHint() {
     Text(
-        "To compare, run this on the server:\nssh-keygen -l -f /etc/ssh/ssh_host_ed25519_key.pub",
+        stringResource(R.string.prompt_check_hint, stringResource(R.string.prompt_check_command)),
         style = MaterialTheme.typography.bodySmall,
         modifier = Modifier.padding(bottom = 8.dp),
     )

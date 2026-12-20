@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Review: pending, by the maintainer. -->
+<resources>
+
+    <!-- Settings screen: top bar and shared buttons -->
+    <string name="settings_title">Instellingen</string>
+    <!-- Content description of the back arrow in the top bar -->
+    <string name="settings_back">Terug</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_ok">OK</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_save">Opslaan</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_cancel">Annuleren</string>
+    <!-- Shown under a setting that has no value yet -->
+    <string name="settings_not_set">Niet ingesteld</string>
+
+    <!-- Section headers -->
+    <string name="settings_section_server">Server</string>
+    <string name="settings_section_login">Inloggen</string>
+    <string name="settings_section_auto_sync">Automatisch synchroniseren</string>
+    <!-- Section about this phone's permissions -->
+    <string name="settings_section_phone">Telefoon</string>
+    <string name="settings_section_advanced">Geavanceerd</string>
+    <string name="settings_section_backup">Back-up</string>
+    <string name="settings_section_about">Over</string>
+
+    <!-- Server section -->
+    <string name="settings_protocol_title">Protocol</string>
+    <!-- Current protocol, shown under "Protocol" -->
+    <string name="settings_protocol_ssh">rsync via SSH</string>
+    <!-- Current protocol, shown under "Protocol"; also an option in the protocol dialog -->
+    <string name="settings_protocol_daemon">rsync-daemon (rsync://)</string>
+    <!-- Title of the dialog that picks the protocol -->
+    <string name="settings_protocol_dialog_title">Hoe draait rsync op de server?</string>
+    <!-- Option in the protocol dialog -->
+    <string name="settings_protocol_ssh_option">rsync via SSH (meest gebruikt)</string>
+    <string name="settings_address_title">Adres</string>
+    <!-- Title of the dialog that edits the server address -->
+    <string name="settings_address_dialog_title">Serveradres</string>
+    <string name="settings_address_hint">Hostnaam of IP, bijv. 192.168.1.10</string>
+    <!-- Error under the address field during guided setup when it is empty -->
+    <string name="settings_address_required">Vul de naam of het IP-adres van de server in</string>
+    <string name="settings_port_title">Poort</string>
+    <!-- Hint in the port dialog during guided setup, for SSH -->
+    <string name="settings_port_hint_ssh">Meestal 22 voor SSH. Wijzig dit alleen als je server een andere gebruikt.</string>
+    <!-- Hint in the port dialog during guided setup, for the rsync daemon -->
+    <string name="settings_port_hint_daemon">Meestal 873 voor de rsync-daemon. Wijzig dit alleen als je server een andere gebruikt.</string>
+    <string name="settings_port_invalid">Vul een getal van 1 tot 65535 in</string>
+    <string name="settings_username_title">Gebruikersnaam</string>
+    <!-- Hint in the username dialog, for SSH -->
+    <string name="settings_username_hint_ssh">Je login op de server</string>
+    <!-- Hint in the username dialog, for the rsync daemon -->
+    <string name="settings_username_hint_daemon">De gebruiker die de rsync-module toestaat</string>
+    <!-- Error under the username field during guided setup when it is empty -->
+    <string name="settings_username_required">Nodig om in te loggen</string>
+
+    <!-- Login section -->
+    <string name="settings_private_key_title">Privésleutel</string>
+    <string name="settings_private_key_set">Geïmporteerd. Tik om te vervangen</string>
+    <string name="settings_private_key_none">Geen. Tik om te importeren (aanbevolen)</string>
+    <string name="settings_key_imported">Sleutel geïmporteerd</string>
+    <string name="settings_remove_key_title">Privésleutel verwijderen</string>
+    <string name="settings_remove_key_text">In plaats daarvan inloggen met het wachtwoord</string>
+    <string name="settings_ssh_password_title">SSH-wachtwoord</string>
+    <!-- Shown under "SSH password" when a private key is imported -->
+    <string name="settings_ssh_password_unused">Niet gebruikt zolang er een sleutel is ingesteld</string>
+    <string name="settings_ssh_password_hint">Versleuteld opgeslagen op deze telefoon. Een sleutel is nog steeds veiliger.</string>
+    <string name="settings_trust_server_title">Server vertrouwen</string>
+    <string name="settings_trust_server_needed">Eén keer nodig vóór de eerste synchronisatie</string>
+    <!-- Shown under "Trust server". %d is the number of trusted servers. -->
+    <plurals name="settings_trust_server_count">
+        <item quantity="one">%d vertrouwde server. Tik om toe te voegen</item>
+        <item quantity="other">%d vertrouwde servers. Tik om toe te voegen</item>
+    </plurals>
+    <string name="settings_no_server_title">Geen server</string>
+    <string name="settings_no_server_text">Vul eerst het serveradres in.</string>
+    <string name="settings_forget_servers_title">Vertrouwde servers vergeten</string>
+    <string name="settings_forget_servers_text">Gebruik dit als de server opnieuw is geïnstalleerd</string>
+    <string name="settings_rsync_password_title">rsync-wachtwoord</string>
+    <string name="settings_rsync_password_hint">Laat leeg als de module er geen nodig heeft</string>
+    <!-- Shown at the end of guided setup for the rsync daemon -->
+    <string name="settings_setup_done_title">Server ingesteld</string>
+    <string name="settings_setup_done_text">Voeg nu op het startscherm een profiel toe om te kiezen wat er wordt gesynchroniseerd.</string>
+
+    <!-- Guided setup: choosing how to log in over SSH -->
+    <string name="settings_login_choice_title">Hoe moet deze telefoon inloggen?</string>
+    <string name="settings_login_choice_text">Een privésleutel is veiliger en de gebruikelijke keuze: maak er een op je computer met ssh-keygen (zonder wachtwoordzin), zet het .pub-bestand op de server in ~/.ssh/authorized_keys en kopieer het bestand met de privésleutel naar deze telefoon.\n\nEen wachtwoord werkt ook. Het wordt versleuteld opgeslagen, maar een sleutel is nog steeds veiliger.</string>
+    <!-- Button. Keep short. -->
+    <string name="settings_login_choice_key">Sleutel importeren</string>
+    <!-- Button. Keep short. -->
+    <string name="settings_login_choice_password">Wachtwoord gebruiken</string>
+    <!-- Title of a progress dialog. %1$s is the server address. -->
+    <string name="settings_contacting">Contact maken met %1$s…</string>
+
+    <!-- Automatic sync section -->
+    <string name="settings_frequency_title">Frequentie</string>
+    <!-- Automatic sync is turned off; shown under "Frequency" and as an option -->
+    <string name="settings_frequency_off">Uit</string>
+    <!-- Shown under "Frequency", short form. %d is a number of hours. -->
+    <plurals name="settings_frequency_every_short">
+        <item quantity="one">Om de %d u</item>
+        <item quantity="other">Om de %d u</item>
+    </plurals>
+    <!-- Option in the frequency dialog. %d is a number of hours. -->
+    <plurals name="settings_frequency_every">
+        <item quantity="one">Om de %d uur</item>
+        <item quantity="other">Om de %d uur</item>
+    </plurals>
+    <string name="settings_frequency_dialog_title">Automatisch synchroniseren</string>
+    <string name="settings_wifi_only_title">Alleen via wifi</string>
+    <string name="settings_wifi_only_text">Automatische synchronisaties overslaan op mobiele data</string>
+    <string name="settings_wifi_names_title">Alleen op deze netwerken</string>
+    <!-- Shown under "Only on these networks" when no names are given -->
+    <string name="settings_wifi_names_any">Elk wifi-netwerk</string>
+    <string name="settings_wifi_names_dialog_title">Namen van wifi-netwerken</string>
+    <!-- Hint in the Wi-Fi names dialog. The ; is the separator the user types; keep it. -->
+    <string name="settings_wifi_names_hint">Scheid namen met ;  Laat leeg voor elk netwerk.</string>
+    <string name="settings_location_title">Locatietoegang toestaan</string>
+    <string name="settings_location_text">Android toont de netwerknaam alleen aan apps met locatietoegang</string>
+    <string name="settings_location_always_title">Locatie altijd toestaan</string>
+    <!-- "Allow all the time" is the label of Android's own permission option; use the system's translation. -->
+    <string name="settings_location_always_text">Nodig om de netwerknaam te lezen tijdens automatische synchronisaties. Kies ‘Altijd toestaan’</string>
+    <string name="settings_charging_only_title">Alleen tijdens opladen</string>
+    <string name="settings_charging_only_text">Automatische synchronisaties wachten op de oplader</string>
+
+    <!-- Phone section: permissions -->
+    <!-- A permission is granted -->
+    <string name="settings_permission_allowed">Toegestaan</string>
+    <string name="settings_file_access_title">Toegang tot bestanden</string>
+    <string name="settings_file_access_denied">Niet toegestaan: synchronisaties kunnen je mappen niet lezen</string>
+    <string name="settings_notifications_title">Meldingen</string>
+    <string name="settings_notifications_denied">Uit: je ziet geen voortgang of fouten</string>
+    <string name="settings_battery_title">Synchroniseren op de achtergrond</string>
+    <!-- Battery optimisation is off for the app -->
+    <string name="settings_battery_unrestricted">Onbeperkt</string>
+    <string name="settings_battery_restricted">Beperkt: lange automatische synchronisaties kunnen worden gestopt</string>
+
+    <!-- Advanced section -->
+    <string name="settings_rsync_options_title">rsync-opties</string>
+    <string name="settings_rsync_options_hint">Gebruikt door elk profiel. Opties voor de voortgang worden automatisch toegevoegd.</string>
+    <string name="settings_root_title">Uitvoeren als root</string>
+    <string name="settings_root_text">Vereist een geroote telefoon; leest elk bestand</string>
+
+    <!-- Backup section -->
+    <string name="settings_export_title">Instellingen exporteren</string>
+    <string name="settings_export_text">Serverinstellingen en profielen, als JSON-bestand. Wachtwoorden worden niet meegenomen</string>
+    <!-- Toast -->
+    <string name="settings_export_done">Instellingen geëxporteerd</string>
+    <string name="settings_export_failed">Exporteren mislukt</string>
+    <string name="settings_import_title">Instellingen importeren</string>
+    <string name="settings_import_text">Leest ook exports van de oorspronkelijke Syncopoli</string>
+    <string name="settings_import_done_title">Importeren voltooid</string>
+    <!-- Import result when the file had only profiles. %d is the number of profiles imported. -->
+    <plurals name="settings_import_done_text">
+        <item quantity="one">%d profiel geïmporteerd.</item>
+        <item quantity="other">%d profielen geïmporteerd.</item>
+    </plurals>
+    <!-- Import result when the file also replaced the server settings. %1$d is the number of profiles imported, %2$s the new server address (or the "not set" text below). -->
+    <plurals name="settings_import_done_server_text">
+        <item quantity="one">%1$d profiel geïmporteerd. Nieuwe server: %2$s. Controleer vóór het synchroniseren of dit jouw server is.</item>
+        <item quantity="other">%1$d profielen geïmporteerd. Nieuwe server: %2$s. Controleer vóór het synchroniseren of dit jouw server is.</item>
+    </plurals>
+    <!-- Used in place of the server address in the import result: "The server is now not set" -->
+    <string name="settings_import_server_not_set">niet ingesteld</string>
+    <string name="settings_import_failed">Importeren mislukt</string>
+    <!-- %1$s is the technical error message -->
+    <string name="settings_import_failed_text">Dit lijkt geen export van Syncopoli of Syncopoli++ te zijn. (%1$s)</string>
+
+    <!-- About section -->
+    <!-- %1$s is the version number, e.g. 2.1.0. Syncopoli++ is the app name. -->
+    <string name="settings_about_version">Syncopoli++ %1$s</string>
+    <string name="settings_about_text">Een gemoderniseerde fork van Syncopoli door Ashkan Moradi. GPLv3. Bevat rsync 3.1.1 en de SSH-client Dropbear.</string>
+</resources>

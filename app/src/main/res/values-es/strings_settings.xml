@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- Settings screen: top bar and shared buttons -->
+    <string name="settings_title">Ajustes</string>
+    <!-- Content description of the back arrow in the top bar -->
+    <string name="settings_back">Atrás</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_ok">Aceptar</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_save">Guardar</string>
+    <!-- Dialog button. Keep short. -->
+    <string name="settings_cancel">Cancelar</string>
+    <!-- Shown under a setting that has no value yet -->
+    <string name="settings_not_set">Sin configurar</string>
+
+    <!-- Section headers -->
+    <string name="settings_section_server">Servidor</string>
+    <string name="settings_section_login">Inicio de sesión</string>
+    <string name="settings_section_auto_sync">Sincronización automática</string>
+    <!-- Section about this phone's permissions -->
+    <string name="settings_section_phone">Teléfono</string>
+    <string name="settings_section_advanced">Avanzado</string>
+    <string name="settings_section_backup">Copia de seguridad</string>
+    <string name="settings_section_about">Información</string>
+
+    <!-- Server section -->
+    <string name="settings_protocol_title">Protocolo</string>
+    <!-- Current protocol, shown under "Protocol" -->
+    <string name="settings_protocol_ssh">rsync a través de SSH</string>
+    <!-- Current protocol, shown under "Protocol"; also an option in the protocol dialog -->
+    <string name="settings_protocol_daemon">Daemon de rsync (rsync://)</string>
+    <!-- Title of the dialog that picks the protocol -->
+    <string name="settings_protocol_dialog_title">¿Cómo ejecuta rsync el servidor?</string>
+    <!-- Option in the protocol dialog -->
+    <string name="settings_protocol_ssh_option">rsync a través de SSH (lo más habitual)</string>
+    <string name="settings_address_title">Dirección</string>
+    <!-- Title of the dialog that edits the server address -->
+    <string name="settings_address_dialog_title">Dirección del servidor</string>
+    <string name="settings_address_hint">Nombre de host o IP, p. ej., 192.168.1.10</string>
+    <!-- Error under the address field during guided setup when it is empty -->
+    <string name="settings_address_required">Introduce el nombre o la dirección IP del servidor</string>
+    <string name="settings_port_title">Puerto</string>
+    <!-- Hint in the port dialog during guided setup, for SSH -->
+    <string name="settings_port_hint_ssh">Normalmente es 22 para SSH. Cámbialo solo si tu servidor usa otro.</string>
+    <!-- Hint in the port dialog during guided setup, for the rsync daemon -->
+    <string name="settings_port_hint_daemon">Normalmente es 873 para el daemon de rsync. Cámbialo solo si tu servidor usa otro.</string>
+    <string name="settings_port_invalid">Introduce un número del 1 al 65535</string>
+    <string name="settings_username_title">Nombre de usuario</string>
+    <!-- Hint in the username dialog, for SSH -->
+    <string name="settings_username_hint_ssh">Tu usuario en el servidor</string>
+    <!-- Hint in the username dialog, for the rsync daemon -->
+    <string name="settings_username_hint_daemon">El usuario que permite el módulo de rsync</string>
+    <!-- Error under the username field during guided setup when it is empty -->
+    <string name="settings_username_required">Es necesario para iniciar sesión</string>
+
+    <!-- Login section -->
+    <string name="settings_private_key_title">Clave privada</string>
+    <string name="settings_private_key_set">Importada. Toca para sustituirla</string>
+    <string name="settings_private_key_none">Ninguna. Toca para importarla (recomendado)</string>
+    <string name="settings_key_imported">Clave importada</string>
+    <string name="settings_remove_key_title">Quitar clave privada</string>
+    <string name="settings_remove_key_text">Iniciar sesión con la contraseña</string>
+    <string name="settings_ssh_password_title">Contraseña SSH</string>
+    <!-- Shown under "SSH password" when a private key is imported -->
+    <string name="settings_ssh_password_unused">No se usa mientras haya una clave</string>
+    <string name="settings_ssh_password_hint">Se guarda cifrada en este teléfono. Una clave sigue siendo más segura.</string>
+    <string name="settings_trust_server_title">Confiar en el servidor</string>
+    <string name="settings_trust_server_needed">Necesario una vez antes de la primera sincronización</string>
+    <!-- Shown under "Trust server". %d is the number of trusted servers. -->
+    <plurals name="settings_trust_server_count">
+        <item quantity="one">%d servidor de confianza. Toca para añadir otro</item>
+        <item quantity="many">%d de servidores de confianza. Toca para añadir otro</item>
+        <item quantity="other">%d servidores de confianza. Toca para añadir otro</item>
+    </plurals>
+    <string name="settings_no_server_title">No hay servidor</string>
+    <string name="settings_no_server_text">Primero introduce la dirección del servidor.</string>
+    <string name="settings_forget_servers_title">Olvidar servidores de confianza</string>
+    <string name="settings_forget_servers_text">Úsalo si se ha reinstalado el servidor</string>
+    <string name="settings_rsync_password_title">Contraseña de rsync</string>
+    <string name="settings_rsync_password_hint">Déjala vacía si el módulo no la necesita</string>
+    <!-- Shown at the end of guided setup for the rsync daemon -->
+    <string name="settings_setup_done_title">Servidor configurado</string>
+    <string name="settings_setup_done_text">Ahora añade un perfil en la pantalla de inicio para elegir qué sincronizar.</string>
+
+    <!-- Guided setup: choosing how to log in over SSH -->
+    <string name="settings_login_choice_title">¿Cómo debe iniciar sesión este teléfono?</string>
+    <string name="settings_login_choice_text">Una clave privada es más segura y es lo habitual: crea una en tu ordenador con ssh-keygen (sin frase de contraseña), añade su .pub a ~/.ssh/authorized_keys en el servidor y copia el archivo de la clave privada a este teléfono.\n\nTambién puedes usar una contraseña. Se guarda cifrada, pero una clave sigue siendo más segura.</string>
+    <!-- Button. Keep short. -->
+    <string name="settings_login_choice_key">Importar clave</string>
+    <!-- Button. Keep short. -->
+    <string name="settings_login_choice_password">Usar contraseña</string>
+    <!-- Title of a progress dialog. %1$s is the server address. -->
+    <string name="settings_contacting">Contactando con %1$s…</string>
+
+    <!-- Automatic sync section -->
+    <string name="settings_frequency_title">Frecuencia</string>
+    <!-- Automatic sync is turned off; shown under "Frequency" and as an option -->
+    <string name="settings_frequency_off">Desactivada</string>
+    <!-- Shown under "Frequency", short form. %d is a number of hours. -->
+    <plurals name="settings_frequency_every_short">
+        <item quantity="one">Cada %d h</item>
+        <item quantity="many">Cada %d h</item>
+        <item quantity="other">Cada %d h</item>
+    </plurals>
+    <!-- Option in the frequency dialog. %d is a number of hours. -->
+    <plurals name="settings_frequency_every">
+        <item quantity="one">Cada %d hora</item>
+        <item quantity="many">Cada %d horas</item>
+        <item quantity="other">Cada %d horas</item>
+    </plurals>
+    <string name="settings_frequency_dialog_title">Sincronizar automáticamente</string>
+    <string name="settings_wifi_only_title">Solo con Wi-Fi</string>
+    <string name="settings_wifi_only_text">Omitir las sincronizaciones automáticas con datos móviles</string>
+    <string name="settings_wifi_names_title">Solo en estas redes</string>
+    <!-- Shown under "Only on these networks" when no names are given -->
+    <string name="settings_wifi_names_any">Cualquier red Wi-Fi</string>
+    <string name="settings_wifi_names_dialog_title">Nombres de redes Wi-Fi</string>
+    <!-- Hint in the Wi-Fi names dialog. The ; is the separator the user types; keep it. -->
+    <string name="settings_wifi_names_hint">Separa los nombres con ;  Déjalo vacío para cualquier red.</string>
+    <string name="settings_location_title">Permitir acceso a la ubicación</string>
+    <string name="settings_location_text">Android solo muestra el nombre de la red a las aplicaciones con acceso a la ubicación</string>
+    <string name="settings_location_always_title">Permitir ubicación todo el tiempo</string>
+    <!-- "Allow all the time" is the label of Android's own permission option; use the system's translation. -->
+    <string name="settings_location_always_text">Necesario para leer el nombre de la red durante las sincronizaciones automáticas. Elige «Permitir todo el tiempo»</string>
+    <string name="settings_charging_only_title">Solo mientras se carga</string>
+    <string name="settings_charging_only_text">Las sincronizaciones automáticas esperan a que el teléfono se esté cargando</string>
+
+    <!-- Phone section: permissions -->
+    <!-- A permission is granted -->
+    <string name="settings_permission_allowed">Permitido</string>
+    <string name="settings_file_access_title">Acceso a archivos</string>
+    <string name="settings_file_access_denied">No permitido: las sincronizaciones no pueden leer tus carpetas</string>
+    <string name="settings_notifications_title">Notificaciones</string>
+    <string name="settings_notifications_denied">Desactivadas: no verás el progreso ni los fallos</string>
+    <string name="settings_battery_title">Sincronización en segundo plano</string>
+    <!-- Battery optimisation is off for the app -->
+    <string name="settings_battery_unrestricted">Sin restricciones</string>
+    <string name="settings_battery_restricted">Restringida: las sincronizaciones automáticas largas pueden detenerse</string>
+
+    <!-- Advanced section -->
+    <string name="settings_rsync_options_title">Opciones de rsync</string>
+    <string name="settings_rsync_options_hint">Las usan todos los perfiles. Las opciones de progreso se añaden automáticamente.</string>
+    <string name="settings_root_title">Ejecutar como root</string>
+    <string name="settings_root_text">Requiere un teléfono rooteado; puede leer cualquier archivo</string>
+
+    <!-- Backup section -->
+    <string name="settings_export_title">Exportar ajustes</string>
+    <string name="settings_export_text">Ajustes del servidor y perfiles, en un archivo JSON. No se incluyen las contraseñas</string>
+    <!-- Toast -->
+    <string name="settings_export_done">Ajustes exportados</string>
+    <string name="settings_export_failed">Error al exportar</string>
+    <string name="settings_import_title">Importar ajustes</string>
+    <string name="settings_import_text">También lee exportaciones del Syncopoli original</string>
+    <string name="settings_import_done_title">Importación completada</string>
+    <!-- Import result when the file had only profiles. %d is the number of profiles imported. -->
+    <plurals name="settings_import_done_text">
+        <item quantity="one">Se ha importado %d perfil.</item>
+        <item quantity="many">Se han importado %d de perfiles.</item>
+        <item quantity="other">Se han importado %d perfiles.</item>
+    </plurals>
+    <!-- Import result when the file also replaced the server settings. %1$d is the number of profiles imported, %2$s the new server address (or the "not set" text below). -->
+    <plurals name="settings_import_done_server_text">
+        <item quantity="one">Se ha importado %1$d perfil. Servidor actual: %2$s. Comprueba que sea el tuyo antes de sincronizar.</item>
+        <item quantity="many">Se han importado %1$d de perfiles. Servidor actual: %2$s. Comprueba que sea el tuyo antes de sincronizar.</item>
+        <item quantity="other">Se han importado %1$d perfiles. Servidor actual: %2$s. Comprueba que sea el tuyo antes de sincronizar.</item>
+    </plurals>
+    <!-- Used in place of the server address in the import result: "The server is now not set" -->
+    <string name="settings_import_server_not_set">sin configurar</string>
+    <string name="settings_import_failed">Error al importar</string>
+    <!-- %1$s is the technical error message -->
+    <string name="settings_import_failed_text">No parece una exportación de Syncopoli ni de Syncopoli++. (%1$s)</string>
+
+    <!-- About section -->
+    <!-- %1$s is the version number, e.g. 2.1.0. Syncopoli++ is the app name. -->
+    <string name="settings_about_version">Syncopoli++ %1$s</string>
+    <string name="settings_about_text">Un fork modernizado de Syncopoli, de Ashkan Moradi. GPLv3. Incluye rsync 3.1.1 y el cliente SSH Dropbear.</string>
+</resources>

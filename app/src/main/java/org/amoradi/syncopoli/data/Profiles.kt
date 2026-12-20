@@ -43,6 +43,16 @@ data class RunRecord(
     val filesTransferred: Int? = null,
     val bytesTransferred: Long? = null,
     val totalFiles: Int? = null,
+    /** The server's key was unknown or changed: the app offers to check it. */
+    val hostKeyProblem: Boolean = false,
+) {
+    /** Also recognises records saved before [hostKeyProblem] existed, by their English titles. */
+    val isHostKeyProblem: Boolean
+        get() = hostKeyProblem || title in LEGACY_HOST_KEY_TITLES
+}
+
+private val LEGACY_HOST_KEY_TITLES = setOf(
+    "The server's identity changed", "The server's identity isn't trusted yet", "The server's host key changed",
 )
 
 /** Profiles and run history, kept as JSON files in app storage. */

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- Sync results and errors. A title is a short line; a hint says what to do. -->
+    <string name="run_up_to_date">Già aggiornato</string>
+    <plurals name="run_synced">
+        <item quantity="one">%d file sincronizzato</item>
+        <item quantity="many">%d di file sincronizzati</item>
+        <item quantity="other">%d file sincronizzati</item>
+    </plurals>
+    <string name="run_cancelled">Annullata</string>
+    <string name="run_stopped">Interrotta</string>
+    <string name="err_host_key_changed">L\'identità del server è cambiata</string>
+    <string name="err_host_key_changed_hint">Il server ha presentato una chiave diversa da quella di cui questo telefono si fida. Apri l\'app per confrontare le impronte digitali e decidere se fidarti.</string>
+    <string name="err_host_key_unknown">L\'identità del server non è ancora considerata attendibile</string>
+    <string name="err_host_key_unknown_hint">Questo telefono deve fidarsi del server una volta. Tocca “Verifica server” per vederne l\'impronta digitale e fidarti.</string>
+    <string name="err_login_refused">Il server ha rifiutato l\'accesso</string>
+    <string name="err_login_refused_hint">Controlla nelle Impostazioni il nome utente, la password SSH o la chiave privata, e che la chiave sia in ~/.ssh/authorized_keys sul server.</string>
+    <string name="err_connection_refused">Il server ha rifiutato la connessione</string>
+    <string name="err_connection_refused_hint">Controlla la porta nelle Impostazioni e che sshd o il demone rsync sia in esecuzione.</string>
+    <string name="err_unreachable">Impossibile raggiungere il server</string>
+    <string name="err_unreachable_hint">Controlla di essere sulla rete giusta, o la VPN, e l\'indirizzo del server.</string>
+    <string name="err_unknown_host">Impossibile trovare il server tramite il nome</string>
+    <string name="err_unknown_host_hint">Controlla l\'indirizzo del server nelle Impostazioni, oppure usa il suo indirizzo IP.</string>
+    <string name="err_no_remote_rsync">rsync non è installato sul server</string>
+    <string name="err_no_remote_rsync_hint">Installalo sul server, ad esempio con “sudo apt install rsync”.</string>
+    <string name="err_bad_key">Impossibile leggere la chiave privata</string>
+    <string name="err_bad_key_hint">Importa di nuovo la chiave nelle Impostazioni. Deve essere non cifrata, in formato OpenSSH o Dropbear.</string>
+    <string name="err_daemon_auth">Il demone rsync ha rifiutato l\'accesso</string>
+    <string name="err_daemon_auth_hint">Controlla il nome utente e la password rsync nelle Impostazioni.</string>
+    <string name="err_daemon_module">Il demone rsync non ha quel modulo</string>
+    <string name="err_daemon_module_hint">Controlla la destinazione: con il protocollo rsync inizia con il nome di un modulo di rsyncd.conf.</string>
+    <string name="err_no_space">Spazio esaurito nella destinazione</string>
+    <string name="err_vanished">Completata; alcuni file sono spariti durante la sincronizzazione</string>
+    <string name="err_vanished_hint">Alcuni file sono stati eliminati o rinominati durante la sincronizzazione. Non c\'è niente da correggere.</string>
+    <string name="err_partial">Completata, ma alcuni file sono stati saltati</string>
+    <string name="err_partial_denied_hint">Alcuni file non si sono potuti leggere o scrivere (autorizzazione negata). Il log indica quali.</string>
+    <string name="err_partial_hint">Alcuni file non si sono potuti trasferire. Il log indica quali.</string>
+    <string name="err_options">rsync ha rifiutato le opzioni</string>
+    <string name="err_options_hint">Controlla le opzioni rsync nelle Impostazioni e in questo profilo.</string>
+    <string name="err_protocol">La versione di rsync sul server non è compatibile</string>
+    <string name="err_paths">Impossibile usare una cartella di origine o di destinazione</string>
+    <string name="err_paths_hint">Controlla che i percorsi esistano e che l\'app abbia accesso a tutti i file.</string>
+    <string name="err_not_daemon">Il server non ha risposto come demone rsync</string>
+    <string name="err_not_daemon_hint">Controlla indirizzo e porta, e che il demone rsync sia in esecuzione. Se sul server c\'è solo SSH, cambia il protocollo nelle Impostazioni.</string>
+    <string name="err_network">Connessione di rete non riuscita</string>
+    <string name="err_network_hint">Controlla l\'indirizzo e la porta del server.</string>
+    <string name="err_file_io">Impossibile leggere o scrivere un file</string>
+    <string name="err_file_io_hint">Controlla le autorizzazioni e lo spazio libero da entrambe le parti.</string>
+    <string name="err_dropped">La connessione si è interrotta</string>
+    <string name="err_dropped_hint">La rete o rsync sul server si è fermato a metà sincronizzazione. Avviandola di nuovo riprende da dove si era interrotta.</string>
+    <string name="err_timeout">Il server ha smesso di rispondere</string>
+    <string name="err_ssh">Impossibile connettersi tramite SSH</string>
+    <string name="err_ssh_hint">Il log mostra l\'errore SSH.</string>
+    <string name="err_no_rsync">Impossibile avviare rsync</string>
+    <string name="err_no_rsync_hint">Reinstalla l\'app: manca il suo rsync integrato.</string>
+    <string name="err_exit_code">rsync non riuscito (codice %1$d)</string>
+    <string name="err_unknown_hint">Il log contiene i dettagli.</string>
+    <string name="err_exit_ssh">ssh è terminato con il codice %1$d</string>
+    <string name="err_no_answer">Il server non ha risposto in tempo</string>
+    <string name="err_no_answer_hint">Controlla l\'indirizzo e di essere sulla rete giusta.</string>
+    <string name="err_list_failed">Impossibile elencare le cartelle del server</string>
+
+    <!-- Why an automatic sync was skipped. Shown after "Automatic sync skipped 5 min ago:" -->
+    <string name="skip_no_server">Nessun server configurato</string>
+    <string name="skip_not_wifi">Non connesso al Wi-Fi</string>
+    <string name="skip_not_charging">Non in carica</string>
+    <string name="skip_no_wifi_name">Impossibile leggere il nome della rete Wi-Fi: consenti l\'accesso alla posizione nelle Impostazioni</string>
+    <string name="skip_other_wifi">Connesso a “%1$s”, che non è tra le reti indicate</string>
+    <string name="skip_unreachable">Il server %1$s non è raggiungibile</string>
+
+    <!-- Live progress, in the app and the notification -->
+    <string name="live_time_left">%1$s rimanenti</string>
+    <string name="live_bytes_of">%1$s di %2$s</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_progress">Avanzamento della sincronizzazione</string>
+    <string name="notif_channel_progress_desc">Mostrata durante una sincronizzazione</string>
+    <string name="notif_channel_problems">Problemi di sincronizzazione</string>
+    <string name="notif_channel_problems_desc">Una sincronizzazione non è riuscita o ha saltato dei file</string>
+    <string name="notif_cancel">Annulla</string>
+    <string name="notif_starting">Avvio della sincronizzazione</string>
+    <string name="notif_batch">%1$s (%2$d di %3$d)</string>
+    <string name="notif_connecting">Connessione…</string>
+    <string name="notif_comparing">Confronto dei file…</string>
+    <string name="notif_problem_title">%1$s: %2$s</string>
+    <string name="notif_tap_for_log">Tocca per vedere il log</string>
+
+    <!-- Importing an SSH private key -->
+    <string name="key_not_a_key">Impossibile leggere la chiave</string>
+    <string name="key_not_a_key_text">Non sembra una chiave privata. Sono supportate chiavi ed25519, ECDSA e RSA create con ssh-keygen, senza passphrase.</string>
+    <string name="key_import_failed">Impossibile importare la chiave</string>
+    <string name="key_open_failed">Impossibile aprire il file</string>
+    <string name="key_public">Questa è una chiave pubblica</string>
+    <string name="key_public_text">Importa la chiave privata: il file senza .pub, ad esempio id_ed25519. Il file .pub va in ~/.ssh/authorized_keys sul server.</string>
+    <string name="key_too_big">Il file è troppo grande per essere una chiave</string>
+    <string name="key_too_big_text">Scegli il file della chiave privata, ad esempio id_ed25519.</string>
+    <string name="key_passphrase">La chiave ha una passphrase</string>
+    <string name="key_passphrase_text">L\'app non può sbloccare chiavi con passphrase. Creane una copia senza, ad esempio:\ncp ~/.ssh/id_ed25519 phone_key &amp;&amp; ssh-keygen -p -N \"\" -f phone_key\ne importa phone_key.</string>
+
+    <!-- Trusting a server's key -->
+    <string name="hostkey_unreachable">Impossibile raggiungere %1$s</string>
+    <string name="hostkey_trusted">Server attendibile</string>
+    <string name="hostkey_trusted_text">Ora questo telefono si connetterà a %1$s e ti avviserà se la sua identità dovesse cambiare.</string>
+    <string name="hostkey_save_failed">Impossibile salvare la chiave del server</string>
+    <string name="hostkey_bad_address">L\'indirizzo del server non è valido</string>
+    <string name="hostkey_mismatch">Il server ha presentato una chiave diversa da quella che ti è stata mostrata, quindi non è stato salvato nulla. Qualcuno potrebbe intercettare la connessione.</string>
+    <string name="hostkey_unreadable">Impossibile leggere la chiave del server, quindi non è stato salvato nulla.</string>
+
+    <!-- Sizes, speeds and durations. %1$s is a number formatted for the language. -->
+    <string name="size_bytes">%1$s B</string>
+    <string name="size_kb">%1$s KB</string>
+    <string name="size_mb">%1$s MB</string>
+    <string name="size_gb">%1$s GB</string>
+    <string name="size_tb">%1$s TB</string>
+    <string name="rate_per_second">%1$s/s</string>
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="time_just_now">poco fa</string>
+</resources>

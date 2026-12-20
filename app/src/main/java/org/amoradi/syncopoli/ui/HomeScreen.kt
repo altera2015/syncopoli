@@ -10,6 +10,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import org.amoradi.syncopoli.R
 import org.amoradi.syncopoli.data.UiPrefs
 import androidx.compose.animation.scaleIn
@@ -67,6 +69,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -98,6 +101,7 @@ import org.amoradi.syncopoli.sync.HostKeys
 @Composable
 fun HomeScreen(nav: Navigator) {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val profiles by Repo.profiles.profiles.collectAsStateWithLifecycle()
     val history by Repo.profiles.history.collectAsStateWithLifecycle()
     val settings by Repo.settings.settings.collectAsStateWithLifecycle()
@@ -120,7 +124,7 @@ fun HomeScreen(nav: Navigator) {
     val hostPrompt = rememberHostKeyPrompt()
     val hostKeys = remember { HostKeys(ctx) }
     val tick = resumeTick()
-    val hostKeyFailed = profiles.any { p -> history.firstOrNull { it.profile == p.name }?.title in ErrorExplainer.HOST_KEY_TITLES }
+    val hostKeyFailed = profiles.any { p -> history.firstOrNull { it.profile == p.name }?.isHostKeyProblem == true }
     LaunchedEffect(tick, settings.serverAddress, settings.port, settings.protocol, hostKeyFailed, running) {
         if (settings.protocol == Protocol.SSH && settings.isServerConfigured && !running &&
             (hostKeyFailed || !withContext(Dispatchers.IO) { hostKeys.isKnown(settings) })
@@ -134,8 +138,8 @@ fun HomeScreen(nav: Navigator) {
             TopAppBar(
                 title = { AppTitle() },
                 actions = {
-                    IconButton(onClick = { nav.push(Screen.Edit(null)) }) { Icon(Icons.Rounded.Add, "Add profile") }
-                    IconButton(onClick = { nav.push(Screen.Settings) }) { Icon(Icons.Rounded.Settings, "Settings") }
+                    IconButton(onClick = { nav.push(Screen.Edit(null)) }) { Icon(Icons.Rounded.Add, stringResource(R.string.home_add_profile_desc)) }
+                    IconButton(onClick = { nav.push(Screen.Settings) }) { Icon(Icons.Rounded.Settings, stringResource(R.string.home_settings_desc)) }
                 },
                 scrollBehavior = scroll,
             )
@@ -145,7 +149,7 @@ fun HomeScreen(nav: Navigator) {
                 ExtendedFloatingActionButton(
                     onClick = { SyncScheduler.runNow(ctx) },
                     icon = { Icon(Icons.Rounded.Sync, null) },
-                    text = { Text(if (profiles.size == 1) "Sync now" else "Sync all") },
+                    text = { Text(stringResource(if (profiles.size == 1) R.string.home_sync_now else R.string.home_sync_all)) },
                 )
             }
         },
@@ -166,7 +170,7 @@ fun HomeScreen(nav: Navigator) {
             if (profiles.isEmpty()) {
                 item { EmptyState(onAdd = { nav.push(Screen.Edit(null)) }) }
             } else {
-                item { SectionHeader("Profiles") }
+                item { SectionHeader(stringResource(R.string.home_profiles_header)) }
                 items(profiles, key = { it.name }) { p ->
                     ProfileRow(
                         profile = p,
@@ -192,19 +196,19 @@ private fun IdleSummary(
     val neverRun = profiles.size - latest.size
     val lastGood = history.firstOrNull { it.outcome == Outcome.SUCCESS }?.endedAt
     val (icon, headline, tint) = when {
-        profiles.isEmpty() -> Triple(Icons.Rounded.CloudOff, "Nothing to sync yet", MaterialTheme.colorScheme.onSurfaceVariant)
-        latest.isEmpty() -> Triple(Icons.Rounded.CloudOff, "Not synced yet", MaterialTheme.colorScheme.onSurfaceVariant)
+        profiles.isEmpty() -> Triple(Icons.Rounded.CloudOff, stringResource(R.string.home_status_nothing_to_sync), MaterialTheme.colorScheme.onSurfaceVariant)
+        latest.isEmpty() -> Triple(Icons.Rounded.CloudOff, stringResource(R.string.home_status_not_synced), MaterialTheme.colorScheme.onSurfaceVariant)
         problems > 0 -> Triple(
             Icons.Rounded.SyncProblem,
-            if (problems == 1) "1 profile needs attention" else "$problems profiles need attention",
+            pluralStringResource(R.plurals.home_status_need_attention, problems, problems),
             MaterialTheme.colorScheme.error,
         )
         cancelled > 0 || neverRun > 0 -> Triple(
             Icons.Rounded.CloudOff,
-            if (cancelled > 0) "Last sync was cancelled" else "Some profiles haven't synced yet",
+            stringResource(if (cancelled > 0) R.string.home_status_last_cancelled else R.string.home_status_some_never_synced),
             MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        else -> Triple(Icons.Rounded.CloudDone, "Everything is synced", StatusColors.success)
+        else -> Triple(Icons.Rounded.CloudDone, stringResource(R.string.home_status_all_synced), StatusColors.success)
     }
     OutlinedCard(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -212,12 +216,12 @@ private fun IdleSummary(
             Spacer(Modifier.width(16.dp))
             Column {
                 Text(headline, style = MaterialTheme.typography.titleMedium)
-                lastGood?.let { Text("Last successful sync ${relativeTime(it)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                lastGood?.let { Text(stringResource(R.string.home_last_successful_sync, relativeTime(it)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 val schedule = when {
-                    frequencyHours <= 0 -> "Automatic sync is off"
-                    nextRun != null && nextRun - System.currentTimeMillis() > 60_000 -> "Next automatic sync ${relativeTime(nextRun)}"
-                    nextRun != null -> "Automatic sync due now"
-                    else -> "Syncs automatically every $frequencyHours h"
+                    frequencyHours <= 0 -> stringResource(R.string.home_auto_sync_off)
+                    nextRun != null && nextRun - System.currentTimeMillis() > 60_000 -> stringResource(R.string.home_next_auto_sync, relativeTime(nextRun))
+                    nextRun != null -> stringResource(R.string.home_auto_sync_due)
+                    else -> pluralStringResource(R.plurals.home_auto_sync_every_hours, frequencyHours, frequencyHours)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                     Icon(Icons.Rounded.Schedule, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -226,7 +230,7 @@ private fun IdleSummary(
                 }
                 skipped?.let { (reason, at) ->
                     Text(
-                        "Automatic sync skipped ${relativeTime(at)}: $reason",
+                        stringResource(R.string.home_auto_sync_skipped, relativeTime(at), reason),
                         style = MaterialTheme.typography.bodySmall, color = StatusColors.warning,
                         modifier = Modifier.padding(top = 4.dp),
                     )
@@ -259,7 +263,7 @@ private fun ProfileRow(profile: Profile, last: RunRecord?, live: LiveSync?, canR
                 Spacer(Modifier.height(4.dp))
                 when {
                     live != null -> Text(
-                        live.percent?.let { "Syncing · $it%" } ?: "Syncing…",
+                        live.percent?.let { stringResource(R.string.home_row_syncing_percent, it) } ?: stringResource(R.string.home_row_syncing),
                         style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
                     )
                     last != null -> {
@@ -274,7 +278,7 @@ private fun ProfileRow(profile: Profile, last: RunRecord?, live: LiveSync?, canR
                             )
                         }
                     }
-                    else -> Text("Never synced", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    else -> Text(stringResource(R.string.home_row_never_synced), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             if (live != null) {
@@ -284,21 +288,24 @@ private fun ProfileRow(profile: Profile, last: RunRecord?, live: LiveSync?, canR
                     else CircularProgressIndicator(Modifier.size(28.dp))
                 }
             } else {
-                IconButton(onClick = onRun, enabled = canRun) { Icon(Icons.Rounded.PlayArrow, "Sync ${profile.name}") }
+                IconButton(onClick = onRun, enabled = canRun) { Icon(Icons.Rounded.PlayArrow, stringResource(R.string.home_row_sync_profile_desc, profile.name)) }
             }
         }
     }
 }
 
+@Composable
 fun routeSummary(p: Profile): String {
     fun short(path: String) = path.removePrefix("/storage/emulated/0/").trimEnd('/').ifEmpty { "/" }
     val src = p.sources.joinToString(", ") { short(it) }
-    return if (p.direction == Direction.OUTGOING) "$src → server:${p.destination}" else "server:$src → ${short(p.destination)}"
+    return if (p.direction == Direction.OUTGOING) stringResource(R.string.home_route_to_server, src, p.destination)
+    else stringResource(R.string.home_route_from_server, src, short(p.destination))
 }
 
 @Composable
 private fun SetupCards(nav: Navigator, serverConfigured: Boolean) {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val tick = resumeTick() // re-read permissions when returning from system settings
     val fileAccess = remember(tick) { Permissions.hasFileAccess(ctx) }
     val notifications = remember(tick) { Permissions.hasNotifications(ctx) }
@@ -313,20 +320,20 @@ private fun SetupCards(nav: Navigator, serverConfigured: Boolean) {
 
     Column(Modifier.padding(horizontal = 16.dp)) {
         if (!serverConfigured) {
-            SetupCard(Icons.Rounded.Dns, "Set up your server", "Enter the address and login of the computer to sync with.", "Set up") {
+            SetupCard(Icons.Rounded.Dns, stringResource(R.string.home_setup_server_title), stringResource(R.string.home_setup_server_text), stringResource(R.string.home_setup_server_action)) {
                 ServerSetup.pending = true
                 nav.push(Screen.Settings)
             }
         }
         if (!fileAccess) {
-            SetupCard(Icons.Rounded.FolderOpen, "Allow access to files", "rsync reads and writes your folders directly, so it needs access to all files.", "Allow") {
+            SetupCard(Icons.Rounded.FolderOpen, stringResource(R.string.home_setup_files_title), stringResource(R.string.home_setup_files_text), stringResource(R.string.home_setup_allow)) {
                 val i = Permissions.fileAccessIntent(ctx)
                 if (i != null) ctx.startActivity(i) else legacyStorage.launch(Permissions.legacyStoragePermissions)
             }
         }
         AnimatedVisibility(!notifications && !hideNotifications && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU, exit = shrinkVertically() + fadeOut()) {
             SetupCard(
-                Icons.Rounded.NotificationsActive, "Turn on notifications", "See progress while syncing and hear about failures.", "Turn on",
+                Icons.Rounded.NotificationsActive, stringResource(R.string.home_setup_notifications_title), stringResource(R.string.home_setup_notifications_text), stringResource(R.string.home_setup_notifications_action),
                 onDismiss = { ui.dismiss(UiPrefs.CARD_NOTIFICATIONS); hideNotifications = true; laterInSettings(ctx) },
             ) {
                 notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -334,7 +341,7 @@ private fun SetupCards(nav: Navigator, serverConfigured: Boolean) {
         }
         AnimatedVisibility(!battery && !hideBackground, exit = shrinkVertically() + fadeOut()) {
             SetupCard(
-                Icons.Rounded.BatteryAlert, "Let syncs run in the background", "Without this, Android may stop long automatic syncs after a few minutes.", "Allow",
+                Icons.Rounded.BatteryAlert, stringResource(R.string.home_setup_background_title), stringResource(R.string.home_setup_background_text), stringResource(R.string.home_setup_allow),
                 onDismiss = { ui.dismiss(UiPrefs.CARD_BACKGROUND); hideBackground = true; laterInSettings(ctx) },
             ) {
                 ctx.startActivity(Permissions.batteryExemptIntent(ctx))
@@ -360,7 +367,7 @@ private fun SetupCard(
                 Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onTertiaryContainer)
                 Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onTertiaryContainer)
                 Row(Modifier.align(Alignment.End)) {
-                    if (onDismiss != null) TextButton(onClick = onDismiss) { Text("Not now") }
+                    if (onDismiss != null) TextButton(onClick = onDismiss) { Text(stringResource(R.string.home_setup_not_now)) }
                     TextButton(onClick = onClick) {
                         Text(action)
                         Spacer(Modifier.width(4.dp))
@@ -373,7 +380,7 @@ private fun SetupCard(
 }
 
 private fun laterInSettings(ctx: android.content.Context) =
-    android.widget.Toast.makeText(ctx, "You can turn this on later in Settings", android.widget.Toast.LENGTH_LONG).show()
+    android.widget.Toast.makeText(ctx, ctx.getString(R.string.home_setup_later_in_settings), android.widget.Toast.LENGTH_LONG).show()
 
 /** The app's logo and name, like the header of Google's apps. */
 @Composable
@@ -381,7 +388,7 @@ private fun AppTitle() {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Image(painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.size(32.dp))
         Spacer(Modifier.width(12.dp))
-        Text("Syncopoli++", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
     }
 }
 
@@ -393,16 +400,16 @@ private fun EmptyState(onAdd: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Icon(Icons.Rounded.FolderOpen, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.primary)
-        Text("No profiles yet", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.home_empty_title), style = MaterialTheme.typography.titleLarge)
         Text(
-            "A profile is a set of folders to sync, like your camera roll to a folder on the server.",
+            stringResource(R.string.home_empty_text),
             style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         FilledTonalButton(onClick = onAdd) {
             Icon(Icons.Rounded.Add, null)
             Spacer(Modifier.width(8.dp))
-            Text("Add a profile")
+            Text(stringResource(R.string.home_empty_add))
         }
     }
 }
@@ -415,16 +422,16 @@ private fun WelcomeDialog(onSetUp: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Rounded.Dns, null) },
-        title = { Text("Welcome to Syncopoli++") },
+        title = { Text(stringResource(R.string.home_welcome_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Syncopoli++ copies folders between this phone and a computer you run, such as a home server or NAS, using rsync.")
-                Text("To start, you need:", fontWeight = FontWeight.SemiBold)
-                Text("•  The computer's address, such as 192.168.1.10 or nas.local\n•  rsync installed on it\n•  A way in: an SSH login (a key or a password), or an rsync daemon module")
-                Text("Setup asks for these one at a time and takes about a minute. Then you add a profile to choose which folders to sync.")
+                Text(stringResource(R.string.home_welcome_intro))
+                Text(stringResource(R.string.home_welcome_needs_header), fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.home_welcome_needs_list))
+                Text(stringResource(R.string.home_welcome_outro))
             }
         },
-        confirmButton = { Button(onClick = onSetUp) { Text("Set up server") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Later") } },
+        confirmButton = { Button(onClick = onSetUp) { Text(stringResource(R.string.home_welcome_set_up)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.home_welcome_later)) } },
     )
 }

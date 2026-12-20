@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- Sync results and errors. A title is a short line; a hint says what to do. -->
+    <string name="run_up_to_date">最新の状態です</string>
+    <plurals name="run_synced">
+        <item quantity="other">%d 個のファイルを同期しました</item>
+    </plurals>
+    <string name="run_cancelled">キャンセルしました</string>
+    <string name="run_stopped">停止しました</string>
+    <string name="err_host_key_changed">サーバーの識別情報が変わりました</string>
+    <string name="err_host_key_changed_hint">サーバーが、このスマートフォンが信頼している鍵とは異なる鍵を提示しました。アプリを開いてフィンガープリントを比較し、信頼するかどうかを判断してください。</string>
+    <string name="err_host_key_unknown">サーバーの識別情報はまだ信頼されていません</string>
+    <string name="err_host_key_unknown_hint">このスマートフォンでサーバーを一度信頼する必要があります。「サーバーを確認」をタップしてフィンガープリントを確認し、信頼してください。</string>
+    <string name="err_login_refused">サーバーがログインを拒否しました</string>
+    <string name="err_login_refused_hint">設定でユーザー名、SSH パスワードまたは秘密鍵を確認し、サーバーの ~/.ssh/authorized_keys に鍵が登録されているか確認してください。</string>
+    <string name="err_connection_refused">サーバーが接続を拒否しました</string>
+    <string name="err_connection_refused_hint">設定でポートを確認し、sshd または rsync デーモンが実行中か確認してください。</string>
+    <string name="err_unreachable">サーバーに接続できませんでした</string>
+    <string name="err_unreachable_hint">正しいネットワークまたは VPN に接続しているか、サーバーアドレスが正しいか確認してください。</string>
+    <string name="err_unknown_host">サーバー名からサーバーが見つかりませんでした</string>
+    <string name="err_unknown_host_hint">設定でサーバーアドレスを確認するか、IP アドレスを使用してください。</string>
+    <string name="err_no_remote_rsync">サーバーに rsync がインストールされていません</string>
+    <string name="err_no_remote_rsync_hint">サーバーにインストールしてください（例:「sudo apt install rsync」）。</string>
+    <string name="err_bad_key">秘密鍵を読み込めませんでした</string>
+    <string name="err_bad_key_hint">設定で鍵をもう一度インポートしてください。暗号化されていない OpenSSH 形式または Dropbear 形式である必要があります。</string>
+    <string name="err_daemon_auth">rsync デーモンがログインを拒否しました</string>
+    <string name="err_daemon_auth_hint">設定でユーザー名と rsync パスワードを確認してください。</string>
+    <string name="err_daemon_module">rsync デーモンにそのモジュールがありません</string>
+    <string name="err_daemon_module_hint">同期先を確認してください。rsync プロトコルでは rsyncd.conf のモジュール名で始まります。</string>
+    <string name="err_no_space">同期先の空き容量が不足しています</string>
+    <string name="err_vanished">完了しました（同期中に一部のファイルが消えました）</string>
+    <string name="err_vanished_hint">同期中にファイルが削除または名前変更されました。対処は不要です。</string>
+    <string name="err_partial">完了しました（一部のファイルをスキップ）</string>
+    <string name="err_partial_denied_hint">一部のファイルを読み書きできませんでした（権限がありません）。対象のファイルはログで確認できます。</string>
+    <string name="err_partial_hint">一部のファイルを転送できませんでした。対象のファイルはログで確認できます。</string>
+    <string name="err_options">rsync がオプションを受け付けませんでした</string>
+    <string name="err_options_hint">設定とこのプロファイルの rsync オプションを確認してください。</string>
+    <string name="err_protocol">サーバーの rsync に互換性がありません</string>
+    <string name="err_paths">同期元または同期先のフォルダを使用できませんでした</string>
+    <string name="err_paths_hint">パスが存在し、アプリにすべてのファイルへのアクセス権があるか確認してください。</string>
+    <string name="err_not_daemon">サーバーが rsync デーモンとして応答しませんでした</string>
+    <string name="err_not_daemon_hint">アドレスとポート、rsync デーモンが実行中かを確認してください。サーバーで SSH のみが動作している場合は、設定でプロトコルを切り替えてください。</string>
+    <string name="err_network">ネットワーク接続に失敗しました</string>
+    <string name="err_network_hint">サーバーアドレスとポートを確認してください。</string>
+    <string name="err_file_io">ファイルを読み書きできませんでした</string>
+    <string name="err_file_io_hint">両側の権限と空き容量を確認してください。</string>
+    <string name="err_dropped">接続が切断されました</string>
+    <string name="err_dropped_hint">同期の途中でネットワークまたはサーバーの rsync が停止しました。もう一度実行すると、中断したところから再開します。</string>
+    <string name="err_timeout">サーバーが応答しなくなりました</string>
+    <string name="err_ssh">SSH で接続できませんでした</string>
+    <string name="err_ssh_hint">SSH のエラーはログで確認できます。</string>
+    <string name="err_no_rsync">rsync を起動できませんでした</string>
+    <string name="err_no_rsync_hint">アプリを再インストールしてください。同梱の rsync が見つかりません。</string>
+    <string name="err_exit_code">rsync が失敗しました（コード %1$d）</string>
+    <string name="err_unknown_hint">詳細はログで確認できます。</string>
+    <string name="err_exit_ssh">ssh がコード %1$d で終了しました</string>
+    <string name="err_no_answer">サーバーが時間内に応答しませんでした</string>
+    <string name="err_no_answer_hint">アドレスと、正しいネットワークに接続しているかを確認してください。</string>
+    <string name="err_list_failed">サーバーのフォルダ一覧を取得できませんでした</string>
+
+    <!-- Why an automatic sync was skipped. Shown after "Automatic sync skipped 5 min ago:" -->
+    <string name="skip_no_server">サーバーが設定されていません</string>
+    <string name="skip_not_wifi">Wi-Fi に接続していません</string>
+    <string name="skip_not_charging">充電していません</string>
+    <string name="skip_no_wifi_name">Wi-Fi ネットワーク名を取得できません。設定で位置情報へのアクセスを許可してください</string>
+    <string name="skip_other_wifi">「%1$s」に接続中ですが、リストにないネットワークです</string>
+    <string name="skip_unreachable">サーバー %1$s に接続できません</string>
+
+    <!-- Live progress, in the app and the notification -->
+    <string name="live_time_left">残り %1$s</string>
+    <string name="live_bytes_of">%1$s / %2$s</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_progress">同期の進行状況</string>
+    <string name="notif_channel_progress_desc">同期の実行中に表示されます</string>
+    <string name="notif_channel_problems">同期の問題</string>
+    <string name="notif_channel_problems_desc">同期が失敗した、またはファイルがスキップされました</string>
+    <string name="notif_cancel">キャンセル</string>
+    <string name="notif_starting">同期を開始しています</string>
+    <string name="notif_batch">%1$s（%2$d / %3$d）</string>
+    <string name="notif_connecting">接続しています…</string>
+    <string name="notif_comparing">ファイルを比較しています…</string>
+    <string name="notif_problem_title">%1$s: %2$s</string>
+    <string name="notif_tap_for_log">タップしてログを表示</string>
+
+    <!-- Importing an SSH private key -->
+    <string name="key_not_a_key">鍵を読み込めませんでした</string>
+    <string name="key_not_a_key_text">秘密鍵ではないようです。対応しているのは、ssh-keygen で作成したパスフレーズなしの ed25519、ECDSA、RSA 鍵です。</string>
+    <string name="key_import_failed">鍵をインポートできませんでした</string>
+    <string name="key_open_failed">ファイルを開けませんでした</string>
+    <string name="key_public">これは公開鍵です</string>
+    <string name="key_public_text">秘密鍵をインポートしてください。.pub の付いていないファイル（例: id_ed25519）です。.pub ファイルはサーバーの ~/.ssh/authorized_keys に追加します。</string>
+    <string name="key_too_big">鍵としてはファイルが大きすぎます</string>
+    <string name="key_too_big_text">秘密鍵のファイル（例: id_ed25519）を選択してください。</string>
+    <string name="key_passphrase">鍵にパスフレーズが設定されています</string>
+    <string name="key_passphrase_text">このアプリはパスフレーズ付きの鍵のロックを解除できません。パスフレーズなしのコピーを作成してください。例:\ncp ~/.ssh/id_ed25519 phone_key &amp;&amp; ssh-keygen -p -N \"\" -f phone_key\nその後 phone_key をインポートします。</string>
+
+    <!-- Trusting a server's key -->
+    <string name="hostkey_unreachable">%1$s に接続できませんでした</string>
+    <string name="hostkey_trusted">サーバーを信頼しました</string>
+    <string name="hostkey_trusted_text">このスマートフォンは今後 %1$s に接続し、識別情報が変わった場合は警告します。</string>
+    <string name="hostkey_save_failed">サーバーの鍵を保存できませんでした</string>
+    <string name="hostkey_bad_address">サーバーアドレスが無効です</string>
+    <string name="hostkey_mismatch">サーバーが、表示された鍵とは異なる鍵を提示したため、何も保存されていません。接続が第三者に傍受されている可能性があります。</string>
+    <string name="hostkey_unreadable">サーバーの鍵を読み込めなかったため、何も保存されていません。</string>
+
+    <!-- Sizes, speeds and durations. %1$s is a number formatted for the language. -->
+    <string name="size_bytes">%1$s B</string>
+    <string name="size_kb">%1$s KB</string>
+    <string name="size_mb">%1$s MB</string>
+    <string name="size_gb">%1$s GB</string>
+    <string name="size_tb">%1$s TB</string>
+    <string name="rate_per_second">%1$s/秒</string>
+    <string name="duration_seconds">%1$d 秒</string>
+    <string name="duration_minutes">%1$d 分</string>
+    <string name="duration_hours">%1$d 時間</string>
+    <string name="duration_hours_minutes">%1$d 時間 %2$d 分</string>
+    <string name="time_just_now">たった今</string>
+</resources>

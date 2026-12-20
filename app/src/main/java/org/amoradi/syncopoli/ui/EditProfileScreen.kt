@@ -48,9 +48,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import org.amoradi.syncopoli.R
 import org.amoradi.syncopoli.data.Direction
 import org.amoradi.syncopoli.data.Profile
 import org.amoradi.syncopoli.data.Repo
@@ -112,12 +114,12 @@ fun EditProfileScreen(nav: Navigator, name: String?, copyOf: String?) {
 
     val nameTaken = title.isNotBlank() && title != name && Repo.profiles.find(title.trim()) != null
     val errName = when {
-        title.isBlank() -> "Give the profile a name"
-        nameTaken -> "Another profile has this name"
+        title.isBlank() -> stringResource(R.string.edit_error_name_missing)
+        nameTaken -> stringResource(R.string.edit_error_name_taken)
         else -> null
     }
-    val errSources = if (sources.none { it.isNotBlank() }) "Add at least one folder" else null
-    val errDest = if (destination.isBlank()) "Where should the files go?" else null
+    val errSources = if (sources.none { it.isNotBlank() }) stringResource(R.string.edit_error_no_sources) else null
+    val errDest = if (destination.isBlank()) stringResource(R.string.edit_error_no_destination) else null
 
     fun save() {
         if (errName != null || errSources != null || errDest != null) {
@@ -141,9 +143,9 @@ fun EditProfileScreen(nav: Navigator, name: String?, copyOf: String?) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (isNew) "New profile" else "Edit profile") },
-                navigationIcon = { IconButton(onClick = nav::pop) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
-                actions = { TextButton(onClick = ::save) { Text("Save") } },
+                title = { Text(stringResource(if (isNew) R.string.edit_title_new else R.string.edit_title_edit)) },
+                navigationIcon = { IconButton(onClick = nav::pop) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.edit_back)) } },
+                actions = { TextButton(onClick = ::save) { Text(stringResource(R.string.edit_save)) } },
             )
         },
     ) { padding ->
@@ -152,31 +154,31 @@ fun EditProfileScreen(nav: Navigator, name: String?, copyOf: String?) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             OutlinedTextField(
-                value = title, onValueChange = { title = it }, label = { Text("Name") },
-                placeholder = { Text("Camera roll") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                value = title, onValueChange = { title = it }, label = { Text(stringResource(R.string.edit_name)) },
+                placeholder = { Text(stringResource(R.string.edit_name_placeholder)) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                 isError = showErrors && errName != null,
                 supportingText = (if (showErrors || nameTaken) errName else null)?.let { { Text(it) } },
             )
 
             Column {
-                Text("Direction", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(bottom = 8.dp))
+                Text(stringResource(R.string.edit_direction), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(bottom = 8.dp))
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     SegmentedButton(
                         selected = direction == Direction.OUTGOING, onClick = { direction = Direction.OUTGOING },
                         shape = SegmentedButtonDefaults.itemShape(0, 2),
                         icon = { SegmentedButtonDefaults.Icon(direction == Direction.OUTGOING) { Icon(Icons.Rounded.CloudUpload, null) } },
-                    ) { Text("Phone → server") }
+                    ) { Text(stringResource(R.string.edit_direction_outgoing)) }
                     SegmentedButton(
                         selected = direction == Direction.INCOMING, onClick = { direction = Direction.INCOMING },
                         shape = SegmentedButtonDefaults.itemShape(1, 2),
                         icon = { SegmentedButtonDefaults.Icon(direction == Direction.INCOMING) { Icon(Icons.Rounded.CloudDownload, null) } },
-                    ) { Text("Server → phone") }
+                    ) { Text(stringResource(R.string.edit_direction_incoming)) }
                 }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    if (local) "Folders on this phone" else "Folders on the server",
+                    stringResource(if (local) R.string.edit_sources_local else R.string.edit_sources_remote),
                     style = MaterialTheme.typography.labelLarge,
                 )
                 sources.forEachIndexed { i, s ->
@@ -193,25 +195,25 @@ fun EditProfileScreen(nav: Navigator, name: String?, copyOf: String?) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (local) {
                         TextButton(onClick = { pickTarget = -1; picker.launch(null) }) {
-                            Icon(Icons.Rounded.CreateNewFolder, null); Spacer(Modifier.width(8.dp)); Text("Choose folder")
+                            Icon(Icons.Rounded.CreateNewFolder, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.edit_choose_folder))
                         }
                     } else if (serverReady) {
                         TextButton(onClick = { remoteTarget = -1 }) {
-                            Icon(Icons.Rounded.Dns, null); Spacer(Modifier.width(8.dp)); Text("Browse server")
+                            Icon(Icons.Rounded.Dns, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.edit_browse_server))
                         }
                     }
                     TextButton(onClick = { sources.add("") }) {
-                        Icon(Icons.Rounded.Add, null); Spacer(Modifier.width(8.dp)); Text("Type a path")
+                        Icon(Icons.Rounded.Add, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.edit_type_path))
                     }
                 }
                 Text(
-                    "A path ending in / copies the folder's contents. Without it, the folder itself is copied into the destination.",
+                    stringResource(R.string.edit_sources_help),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(if (local) "Destination on the server" else "Destination on this phone", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(if (local) R.string.edit_destination_remote else R.string.edit_destination_local), style = MaterialTheme.typography.labelLarge)
                 PathField(
                     value = destination, onChange = { destination = it },
                     placeholder = if (local) "/srv/photos/phone" else "/storage/emulated/0/Pictures/Server",
@@ -221,21 +223,21 @@ fun EditProfileScreen(nav: Navigator, name: String?, copyOf: String?) {
                     isError = showErrors && errDest != null,
                     supporting = when {
                         showErrors && errDest != null -> errDest
-                        local && !serverReady -> "Set up the server in Settings to browse its folders"
+                        local && !serverReady -> stringResource(R.string.edit_server_not_set_up)
                         else -> null
                     },
                 )
             }
 
             OutlinedTextField(
-                value = options, onValueChange = { options = it }, label = { Text("Extra rsync options (optional)") },
+                value = options, onValueChange = { options = it }, label = { Text(stringResource(R.string.edit_rsync_options)) },
                 placeholder = { Text("--exclude=.thumbnails") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                 textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, autoCorrectEnabled = false),
-                supportingText = { Text("Added after the options in Settings: $globalOptions") },
+                supportingText = { Text(stringResource(R.string.edit_rsync_options_help, globalOptions)) },
             )
 
-            Button(onClick = ::save, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Save profile") }
+            Button(onClick = ::save, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text(stringResource(R.string.edit_save_profile)) }
         }
     }
 }
@@ -253,13 +255,13 @@ private fun PathField(
             textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false),
             trailingIcon = when {
-                onPick != null -> { { IconButton(onClick = onPick) { Icon(Icons.Rounded.FolderOpen, "Choose folder") } } }
-                onBrowseServer != null -> { { IconButton(onClick = onBrowseServer) { Icon(Icons.Rounded.Dns, "Browse server") } } }
+                onPick != null -> { { IconButton(onClick = onPick) { Icon(Icons.Rounded.FolderOpen, stringResource(R.string.edit_choose_folder)) } } }
+                onBrowseServer != null -> { { IconButton(onClick = onBrowseServer) { Icon(Icons.Rounded.Dns, stringResource(R.string.edit_browse_server)) } } }
                 else -> null
             },
             supportingText = supporting?.let { { Text(it) } },
         )
-        if (onRemove != null) IconButton(onClick = onRemove) { Icon(Icons.Rounded.Close, "Remove") }
+        if (onRemove != null) IconButton(onClick = onRemove) { Icon(Icons.Rounded.Close, stringResource(R.string.edit_remove)) }
     }
 }
 

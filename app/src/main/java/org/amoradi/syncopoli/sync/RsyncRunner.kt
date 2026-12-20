@@ -1,5 +1,6 @@
 package org.amoradi.syncopoli.sync
 
+import org.amoradi.syncopoli.R
 import android.content.Context
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -113,20 +114,21 @@ class RsyncRunner(private val context: Context) {
                 }
 
                 val ex = ErrorExplainer.explain(exitCode, tail.toList(), cancelled)
-                log.write("\n${ex.title} (exit code $exitCode)\n")
-                ex.hint?.let { log.write("$it\n") }
+                log.write("\n${ex.title.resolve(context)} (exit code $exitCode)\n")
+                ex.hint?.let { log.write("${it.resolve(context)}\n") }
             }
 
             val ex = ErrorExplainer.explain(exitCode, tail.toList(), cancelled)
             val stats = parser?.stats
             val title = if (ex.outcome == Outcome.SUCCESS) {
                 val n = stats?.filesTransferred ?: 0
-                if (n == 0) "Up to date" else "Synced $n ${if (n == 1) "file" else "files"}"
-            } else ex.title
+                if (n == 0) context.getString(R.string.run_up_to_date)
+                else context.resources.getQuantityString(R.plurals.run_synced, n, n)
+            } else ex.title.resolve(context)
             val record = RunRecord(
                 profile = profile.name, trigger = trigger, startedAt = started,
                 endedAt = System.currentTimeMillis(), outcome = ex.outcome, exitCode = exitCode,
-                title = title, hint = ex.hint,
+                title = title, hint = ex.hint?.resolve(context), hostKeyProblem = ex.hostKeyProblem,
                 filesTransferred = stats?.filesTransferred, bytesTransferred = stats?.transferredSize,
                 totalFiles = stats?.files,
             )

@@ -32,6 +32,9 @@ Features
 * **History** of each profile's runs.
 * Passwords are stored encrypted. Settings can be exported and imported, including from the
   original Syncopoli.
+* In English, Czech, Dutch, French, German, Italian, Japanese, Portuguese, Russian, Spanish and
+  Ukrainian. It follows the phone's language; on Android 13 and later you can also pick one for
+  this app alone, in Android's settings under *Apps → Syncopoli++ → Language*.
 
 Install
 -------
@@ -97,6 +100,15 @@ GitHub Actions runs the tests and lint on every pull request. Only pushing a tag
 such as `v1.0.0` (matching `versionName` in `app/build.gradle.kts`) builds a release and attaches the
 APK. To sign it, set the repository secrets `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`,
 `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD`. Without them, the release gets an unsigned APK.
+
+Translations
+------------
+The translations are machine-made (by Claude) and still need checking by native speakers: every
+language except German and Dutch, which the maintainer reviews, is marked *needs human review* at
+the top of its files in `app/src/main/res/values-<language>/`. Corrections are very welcome as pull
+requests. New text goes in `app/src/main/res/values/strings_*.xml`; `./gradlew testDebugUnitTest`
+checks that every language has all strings, with the same placeholders and the plural forms the
+language needs.
 
 Credits and license
 -------------------

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Needs human review by a native speaker. -->
+<resources>
+
+    <!-- ===== Home screen: top bar and main button ===== -->
+    <!-- Content description of the "+" icon in the top bar (screen readers) -->
+    <string name="home_add_profile_desc">プロファイルを追加</string>
+    <!-- Content description of the gear icon in the top bar (screen readers) -->
+    <string name="home_settings_desc">設定</string>
+    <!-- Floating button label when there is only one profile. Short. -->
+    <string name="home_sync_now">今すぐ同期</string>
+    <!-- Floating button label when there are several profiles. Short. -->
+    <string name="home_sync_all">すべて同期</string>
+    <!-- Header above the list of sync profiles -->
+    <string name="home_profiles_header">プロファイル</string>
+
+    <!-- ===== Home screen: status summary card (shown when no sync is running) ===== -->
+    <string name="home_status_nothing_to_sync">同期する項目はまだありません</string>
+    <string name="home_status_not_synced">まだ同期していません</string>
+    <!-- Headline when the latest sync of some profiles failed or skipped files. %d is the number of profiles. -->
+    <plurals name="home_status_need_attention">
+        <item quantity="other">%d 個のプロファイルに確認が必要です</item>
+    </plurals>
+    <string name="home_status_last_cancelled">前回の同期はキャンセルされました</string>
+    <string name="home_status_some_never_synced">まだ同期していないプロファイルがあります</string>
+    <string name="home_status_all_synced">すべて同期済みです</string>
+    <!-- %1$s is a relative time, e.g. "5 min. ago" or "just now" -->
+    <string name="home_last_successful_sync">前回の同期成功: %1$s</string>
+    <string name="home_auto_sync_off">自動同期はオフです</string>
+    <!-- %1$s is a relative time in the future, e.g. "in 7 hr." -->
+    <string name="home_next_auto_sync">次回の自動同期: %1$s</string>
+    <string name="home_auto_sync_due">自動同期の予定時刻です</string>
+    <!-- %d is a number of hours; "h" is the abbreviation for hours -->
+    <plurals name="home_auto_sync_every_hours">
+        <item quantity="other">%d 時間ごとに自動同期します</item>
+    </plurals>
+    <!-- %1$s is a relative time, e.g. "5 min. ago"; %2$s is the reason, e.g. "Not on Wi-Fi" -->
+    <string name="home_auto_sync_skipped">%1$s に自動同期をスキップしました: %2$s</string>
+
+    <!-- ===== Home screen: one row per profile ===== -->
+    <!-- Status line of a profile while it syncs. %1$d is the percentage done. -->
+    <string name="home_row_syncing_percent">同期中 · %1$d%%</string>
+    <!-- Status line of a profile while it syncs, before the percentage is known -->
+    <string name="home_row_syncing">同期中…</string>
+    <!-- Status line of a profile that has never been synced -->
+    <string name="home_row_never_synced">未同期</string>
+    <!-- Content description of the play button on a profile row. %1$s is the profile name. -->
+    <string name="home_row_sync_profile_desc">%1$s を同期</string>
+    <!-- Where an outgoing profile copies to, below its name. %1$s is the phone folder(s), %2$s the folder on the server. Keep "server:" short; the arrow shows the direction. -->
+    <string name="home_route_to_server">%1$s → サーバー:%2$s</string>
+    <!-- Where an incoming profile copies from. %1$s is the server folder(s), %2$s the phone folder. -->
+    <string name="home_route_from_server">サーバー:%1$s → %2$s</string>
+
+    <!-- ===== Home screen: setup cards at the top ===== -->
+    <string name="home_setup_server_title">サーバーを設定</string>
+    <string name="home_setup_server_text">同期するコンピュータのアドレスとログイン情報を入力してください。</string>
+    <!-- Button on the server setup card. Short. -->
+    <string name="home_setup_server_action">設定する</string>
+    <string name="home_setup_files_title">ファイルへのアクセスを許可</string>
+    <string name="home_setup_files_text">rsync はフォルダを直接読み書きするため、すべてのファイルへのアクセス権が必要です。</string>
+    <!-- Button on the file access and background cards. Short. -->
+    <string name="home_setup_allow">許可</string>
+    <string name="home_setup_notifications_title">通知をオンにする</string>
+    <string name="home_setup_notifications_text">同期中の進行状況やエラーを確認できます。</string>
+    <!-- Button on the notifications card. Short. -->
+    <string name="home_setup_notifications_action">オンにする</string>
+    <string name="home_setup_background_title">バックグラウンドでの同期を許可</string>
+    <string name="home_setup_background_text">許可しないと、Android が長時間の自動同期を数分後に停止することがあります。</string>
+    <!-- Button to hide a setup card. Short. -->
+    <string name="home_setup_not_now">後で</string>
+    <!-- Toast after hiding a setup card -->
+    <string name="home_setup_later_in_settings">後で設定からオンにできます</string>
+
+    <!-- ===== Home screen: no profiles yet ===== -->
+    <string name="home_empty_title">プロファイルはまだありません</string>
+    <string name="home_empty_text">プロファイルとは、同期するフォルダのセットです。たとえば、カメラロールをサーバー上のフォルダに同期できます。</string>
+    <string name="home_empty_add">プロファイルを追加</string>
+
+    <!-- ===== Welcome dialog, shown on first start ===== -->
+    <string name="home_welcome_title">Syncopoli++ へようこそ</string>
+    <string name="home_welcome_intro">Syncopoli++ は rsync を使って、このスマートフォンと自宅サーバーや NAS などご自身で管理するコンピュータとの間でフォルダをコピーします。</string>
+    <string name="home_welcome_needs_header">始めるには、次のものが必要です:</string>
+    <!-- A bulleted list, one item per line. Keep the "•  " bullets and line breaks. -->
+    <string name="home_welcome_needs_list">•  コンピュータのアドレス（例: 192.168.1.10、nas.local）\n•  そのコンピュータにインストールされた rsync\n•  接続手段: SSH ログイン（鍵またはパスワード）、または rsync デーモンのモジュール</string>
+    <string name="home_welcome_outro">セットアップではこれらを順番に尋ねます。所要時間は 1 分ほどです。その後、プロファイルを追加して同期するフォルダを選択します。</string>
+    <string name="home_welcome_set_up">サーバーを設定</string>
+    <string name="home_welcome_later">後で</string>
+
+    <!-- ===== Live progress card (home and profile screens) ===== -->
+    <string name="common_live_starting">同期を開始しています…</string>
+    <!-- Card title. %1$s is the profile name. -->
+    <string name="common_live_syncing_profile">%1$s を同期中</string>
+    <!-- Card title when several profiles sync in a row. %1$s is the profile name, %2$d the position, %3$d the number of profiles. -->
+    <string name="common_live_syncing_profile_batch">%1$s を同期中  ·  %2$d / %3$d</string>
+    <!-- Card title on a profile's own screen, where the name is already shown -->
+    <string name="common_live_syncing">同期中</string>
+    <string name="common_live_connecting">サーバーに接続しています…</string>
+    <string name="common_live_comparing">相手側とファイルを比較しています…</string>
+    <!-- %1$d is the percentage done -->
+    <string name="common_live_percent_done">%1$d%% 完了</string>
+    <string name="common_live_transferring">転送しています…</string>
+    <!-- Small label above a value; three sit side by side, so keep them short -->
+    <string name="common_live_speed">速度</string>
+    <string name="common_live_time_left">残り時間</string>
+    <string name="common_live_files_sent">送信済み</string>
+    <!-- Button to stop the running sync -->
+    <string name="common_cancel">キャンセル</string>
+
+    <!-- Outcome of a sync, shown next to an icon in history and on the profile screen -->
+    <string name="common_outcome_synced">同期済み</string>
+    <string name="common_outcome_partly_synced">一部同期済み</string>
+    <string name="common_outcome_failed">失敗</string>
+    <string name="common_outcome_cancelled">キャンセル済み</string>
+
+    <!-- ===== Log screen ===== -->
+    <!-- Title of the log screen. %1$s is the profile name. -->
+    <string name="log_title">ログ: %1$s</string>
+    <!-- Content description of the back arrow (screen readers) -->
+    <string name="log_back_desc">戻る</string>
+    <!-- Content description of the share icon (screen readers) -->
+    <string name="log_share_desc">共有</string>
+    <!-- Title of the system share sheet -->
+    <string name="log_share_chooser">ログを共有</string>
+    <!-- Subject of the shared log, e.g. in an email. %1$s is the profile name. -->
+    <string name="log_share_subject">Syncopoli++ ログ: %1$s</string>
+    <string name="log_empty">ログはまだありません。最初の同期の後に表示されます。</string>
+</resources>

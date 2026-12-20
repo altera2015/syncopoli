@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Review: pending, by the maintainer. -->
+<resources>
+
+    <!-- ===== Home screen: top bar and main button ===== -->
+    <!-- Content description of the "+" icon in the top bar (screen readers) -->
+    <string name="home_add_profile_desc">Profiel toevoegen</string>
+    <!-- Content description of the gear icon in the top bar (screen readers) -->
+    <string name="home_settings_desc">Instellingen</string>
+    <!-- Floating button label when there is only one profile. Short. -->
+    <string name="home_sync_now">Nu synchroniseren</string>
+    <!-- Floating button label when there are several profiles. Short. -->
+    <string name="home_sync_all">Alles synchroniseren</string>
+    <!-- Header above the list of sync profiles -->
+    <string name="home_profiles_header">Profielen</string>
+
+    <!-- ===== Home screen: status summary card (shown when no sync is running) ===== -->
+    <string name="home_status_nothing_to_sync">Nog niets om te synchroniseren</string>
+    <string name="home_status_not_synced">Nog niet gesynchroniseerd</string>
+    <!-- Headline when the latest sync of some profiles failed or skipped files. %d is the number of profiles. -->
+    <plurals name="home_status_need_attention">
+        <item quantity="one">%d profiel vraagt aandacht</item>
+        <item quantity="other">%d profielen vragen aandacht</item>
+    </plurals>
+    <string name="home_status_last_cancelled">Laatste synchronisatie is geannuleerd</string>
+    <string name="home_status_some_never_synced">Sommige profielen zijn nog niet gesynchroniseerd</string>
+    <string name="home_status_all_synced">Alles is gesynchroniseerd</string>
+    <!-- %1$s is a relative time, e.g. "5 min. ago" or "just now" -->
+    <string name="home_last_successful_sync">Laatst gelukte synchronisatie: %1$s</string>
+    <string name="home_auto_sync_off">Automatisch synchroniseren staat uit</string>
+    <!-- %1$s is a relative time in the future, e.g. "in 7 hr." -->
+    <string name="home_next_auto_sync">Volgende automatische synchronisatie %1$s</string>
+    <string name="home_auto_sync_due">Automatische synchronisatie is nu aan de beurt</string>
+    <!-- %d is a number of hours; "h" is the abbreviation for hours -->
+    <plurals name="home_auto_sync_every_hours">
+        <item quantity="one">Synchroniseert automatisch om de %d u</item>
+        <item quantity="other">Synchroniseert automatisch om de %d u</item>
+    </plurals>
+    <!-- %1$s is a relative time, e.g. "5 min. ago"; %2$s is the reason, e.g. "Not on Wi-Fi" -->
+    <string name="home_auto_sync_skipped">Automatische synchronisatie %1$s overgeslagen: %2$s</string>
+
+    <!-- ===== Home screen: one row per profile ===== -->
+    <!-- Status line of a profile while it syncs. %1$d is the percentage done. -->
+    <string name="home_row_syncing_percent">Synchroniseren · %1$d%%</string>
+    <!-- Status line of a profile while it syncs, before the percentage is known -->
+    <string name="home_row_syncing">Synchroniseren…</string>
+    <!-- Status line of a profile that has never been synced -->
+    <string name="home_row_never_synced">Nooit gesynchroniseerd</string>
+    <!-- Content description of the play button on a profile row. %1$s is the profile name. -->
+    <string name="home_row_sync_profile_desc">%1$s synchroniseren</string>
+    <!-- Where an outgoing profile copies to, below its name. %1$s is the phone folder(s), %2$s the folder on the server. Keep "server:" short; the arrow shows the direction. -->
+    <string name="home_route_to_server">%1$s → server:%2$s</string>
+    <!-- Where an incoming profile copies from. %1$s is the server folder(s), %2$s the phone folder. -->
+    <string name="home_route_from_server">server:%1$s → %2$s</string>
+
+    <!-- ===== Home screen: setup cards at the top ===== -->
+    <string name="home_setup_server_title">Stel je server in</string>
+    <string name="home_setup_server_text">Vul het adres en de inloggegevens in van de computer waarmee je wilt synchroniseren.</string>
+    <!-- Button on the server setup card. Short. -->
+    <string name="home_setup_server_action">Instellen</string>
+    <string name="home_setup_files_title">Toegang tot bestanden toestaan</string>
+    <string name="home_setup_files_text">rsync leest en schrijft je mappen rechtstreeks en heeft daarom toegang tot alle bestanden nodig.</string>
+    <!-- Button on the file access and background cards. Short. -->
+    <string name="home_setup_allow">Toestaan</string>
+    <string name="home_setup_notifications_title">Meldingen aanzetten</string>
+    <string name="home_setup_notifications_text">Zie de voortgang tijdens het synchroniseren en hoor het als er iets misgaat.</string>
+    <!-- Button on the notifications card. Short. -->
+    <string name="home_setup_notifications_action">Aanzetten</string>
+    <string name="home_setup_background_title">Synchroniseren op de achtergrond toestaan</string>
+    <string name="home_setup_background_text">Zonder dit kan Android lange automatische synchronisaties na een paar minuten stoppen.</string>
+    <!-- Button to hide a setup card. Short. -->
+    <string name="home_setup_not_now">Niet nu</string>
+    <!-- Toast after hiding a setup card -->
+    <string name="home_setup_later_in_settings">Je kunt dit later aanzetten in Instellingen</string>
+
+    <!-- ===== Home screen: no profiles yet ===== -->
+    <string name="home_empty_title">Nog geen profielen</string>
+    <string name="home_empty_text">Een profiel is een set mappen om te synchroniseren, zoals je camerafoto\'s naar een map op de server.</string>
+    <string name="home_empty_add">Profiel toevoegen</string>
+
+    <!-- ===== Welcome dialog, shown on first start ===== -->
+    <string name="home_welcome_title">Welkom bij Syncopoli++</string>
+    <string name="home_welcome_intro">Syncopoli++ kopieert mappen tussen deze telefoon en een computer die je zelf beheert, zoals een thuisserver of NAS, met rsync.</string>
+    <string name="home_welcome_needs_header">Om te beginnen heb je nodig:</string>
+    <!-- A bulleted list, one item per line. Keep the "•  " bullets and line breaks. -->
+    <string name="home_welcome_needs_list">•  Het adres van de computer, zoals 192.168.1.10 of nas.local\n•  rsync, daarop geïnstalleerd\n•  Een manier om binnen te komen: een SSH-login (sleutel of wachtwoord) of een module van de rsync-daemon</string>
+    <string name="home_welcome_outro">Het instellen vraagt hier één voor één om en duurt ongeveer een minuut. Daarna voeg je een profiel toe om te kiezen welke mappen je synchroniseert.</string>
+    <string name="home_welcome_set_up">Server instellen</string>
+    <string name="home_welcome_later">Later</string>
+
+    <!-- ===== Live progress card (home and profile screens) ===== -->
+    <string name="common_live_starting">Synchronisatie starten…</string>
+    <!-- Card title. %1$s is the profile name. -->
+    <string name="common_live_syncing_profile">%1$s synchroniseren</string>
+    <!-- Card title when several profiles sync in a row. %1$s is the profile name, %2$d the position, %3$d the number of profiles. -->
+    <string name="common_live_syncing_profile_batch">%1$s synchroniseren  ·  %2$d van %3$d</string>
+    <!-- Card title on a profile's own screen, where the name is already shown -->
+    <string name="common_live_syncing">Synchroniseren</string>
+    <string name="common_live_connecting">Verbinden met de server…</string>
+    <string name="common_live_comparing">Bestanden vergelijken met de andere kant…</string>
+    <!-- %1$d is the percentage done -->
+    <string name="common_live_percent_done">%1$d%% klaar</string>
+    <string name="common_live_transferring">Overzetten…</string>
+    <!-- Small label above a value; three sit side by side, so keep them short -->
+    <string name="common_live_speed">Snelheid</string>
+    <string name="common_live_time_left">Resterend</string>
+    <string name="common_live_files_sent">Verzonden</string>
+    <!-- Button to stop the running sync -->
+    <string name="common_cancel">Annuleren</string>
+
+    <!-- Outcome of a sync, shown next to an icon in history and on the profile screen -->
+    <string name="common_outcome_synced">Gesynchroniseerd</string>
+    <string name="common_outcome_partly_synced">Deels gesynchroniseerd</string>
+    <string name="common_outcome_failed">Mislukt</string>
+    <string name="common_outcome_cancelled">Geannuleerd</string>
+
+    <!-- ===== Log screen ===== -->
+    <!-- Title of the log screen. %1$s is the profile name. -->
+    <string name="log_title">Logboek: %1$s</string>
+    <!-- Content description of the back arrow (screen readers) -->
+    <string name="log_back_desc">Terug</string>
+    <!-- Content description of the share icon (screen readers) -->
+    <string name="log_share_desc">Delen</string>
+    <!-- Title of the system share sheet -->
+    <string name="log_share_chooser">Logboek delen</string>
+    <!-- Subject of the shared log, e.g. in an email. %1$s is the profile name. -->
+    <string name="log_share_subject">Syncopoli++-logboek: %1$s</string>
+    <string name="log_empty">Nog geen logboek. Het verschijnt na de eerste synchronisatie.</string>
+</resources>

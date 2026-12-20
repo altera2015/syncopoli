@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Sync results and errors. A title is a short line; a hint says what to do. -->
+    <string name="run_up_to_date">Up to date</string>
+    <plurals name="run_synced">
+        <item quantity="one">Synced %d file</item>
+        <item quantity="other">Synced %d files</item>
+    </plurals>
+    <string name="run_cancelled">Cancelled</string>
+    <string name="run_stopped">Stopped</string>
+    <string name="err_host_key_changed">The server\'s identity changed</string>
+    <string name="err_host_key_changed_hint">The server presented a different key from the one this phone trusts. Open the app to compare the fingerprints and decide whether to trust it.</string>
+    <string name="err_host_key_unknown">The server\'s identity isn\'t trusted yet</string>
+    <string name="err_host_key_unknown_hint">This phone needs to trust the server once. Tap \"Check server\" to see its fingerprint and trust it.</string>
+    <string name="err_login_refused">The server refused the login</string>
+    <string name="err_login_refused_hint">Check the username, the SSH password or private key in Settings, and that the key is in ~/.ssh/authorized_keys on the server.</string>
+    <string name="err_connection_refused">The server refused the connection</string>
+    <string name="err_connection_refused_hint">Check the port in Settings and that sshd or the rsync daemon is running.</string>
+    <string name="err_unreachable">Couldn\'t reach the server</string>
+    <string name="err_unreachable_hint">Check you\'re on the right network, or your VPN, and the server address.</string>
+    <string name="err_unknown_host">Couldn\'t find the server by name</string>
+    <string name="err_unknown_host_hint">Check the server address in Settings, or use its IP address.</string>
+    <string name="err_no_remote_rsync">rsync isn\'t installed on the server</string>
+    <string name="err_no_remote_rsync_hint">Install it there, for example with \"sudo apt install rsync\".</string>
+    <string name="err_bad_key">The private key couldn\'t be read</string>
+    <string name="err_bad_key_hint">Import the key again in Settings. It must be unencrypted, in OpenSSH or Dropbear format.</string>
+    <string name="err_daemon_auth">The rsync daemon refused the login</string>
+    <string name="err_daemon_auth_hint">Check the username and rsync password in Settings.</string>
+    <string name="err_daemon_module">The rsync daemon doesn\'t have that module</string>
+    <string name="err_daemon_module_hint">Check the destination: for the rsync protocol it starts with a module name from rsyncd.conf.</string>
+    <string name="err_no_space">The destination is out of space</string>
+    <string name="err_vanished">Finished; some files vanished during the sync</string>
+    <string name="err_vanished_hint">Files were deleted or renamed while syncing. Nothing to fix.</string>
+    <string name="err_partial">Finished with some files skipped</string>
+    <string name="err_partial_denied_hint">Some files couldn\'t be read or written (permission denied). See the log for which.</string>
+    <string name="err_partial_hint">Some files couldn\'t be transferred. See the log for which.</string>
+    <string name="err_options">rsync rejected the options</string>
+    <string name="err_options_hint">Check the rsync options in Settings and in this profile.</string>
+    <string name="err_protocol">The server\'s rsync is incompatible</string>
+    <string name="err_paths">A source or destination folder couldn\'t be used</string>
+    <string name="err_paths_hint">Check the paths exist and the app has access to all files.</string>
+    <string name="err_not_daemon">The server didn\'t answer as an rsync daemon</string>
+    <string name="err_not_daemon_hint">Check the address and port, and that the rsync daemon is running. If the server only runs SSH, switch the protocol in Settings.</string>
+    <string name="err_network">The network connection failed</string>
+    <string name="err_network_hint">Check the server address and port.</string>
+    <string name="err_file_io">A file couldn\'t be read or written</string>
+    <string name="err_file_io_hint">Check permissions and free space on both sides.</string>
+    <string name="err_dropped">The connection dropped</string>
+    <string name="err_dropped_hint">The network or the server\'s rsync stopped mid-sync. Running again continues where it stopped.</string>
+    <string name="err_timeout">The server stopped responding</string>
+    <string name="err_ssh">SSH couldn\'t connect</string>
+    <string name="err_ssh_hint">See the log for the SSH error.</string>
+    <string name="err_no_rsync">rsync couldn\'t be started</string>
+    <string name="err_no_rsync_hint">Reinstall the app; its bundled rsync is missing.</string>
+    <string name="err_exit_code">rsync failed (code %1$d)</string>
+    <string name="err_unknown_hint">See the log for details.</string>
+    <string name="err_exit_ssh">ssh exited with code %1$d</string>
+    <string name="err_no_answer">The server didn\'t answer in time</string>
+    <string name="err_no_answer_hint">Check the address and that you\'re on the right network.</string>
+    <string name="err_list_failed">Couldn\'t list the server\'s folders</string>
+
+    <!-- Why an automatic sync was skipped. Shown after "Automatic sync skipped 5 min ago:" -->
+    <string name="skip_no_server">No server set up</string>
+    <string name="skip_not_wifi">Not on Wi-Fi</string>
+    <string name="skip_not_charging">Not charging</string>
+    <string name="skip_no_wifi_name">Can\'t read the Wi-Fi network name: allow location access in Settings</string>
+    <string name="skip_other_wifi">Connected to \"%1$s\", not a listed network</string>
+    <string name="skip_unreachable">Server %1$s isn\'t reachable</string>
+
+    <!-- Live progress, in the app and the notification -->
+    <string name="live_time_left">%1$s left</string>
+    <string name="live_bytes_of">%1$s of %2$s</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_progress">Sync progress</string>
+    <string name="notif_channel_progress_desc">Shown while a sync runs</string>
+    <string name="notif_channel_problems">Sync problems</string>
+    <string name="notif_channel_problems_desc">A sync failed or skipped files</string>
+    <string name="notif_cancel">Cancel</string>
+    <string name="notif_starting">Starting sync</string>
+    <string name="notif_batch">%1$s (%2$d of %3$d)</string>
+    <string name="notif_connecting">Connecting…</string>
+    <string name="notif_comparing">Comparing files…</string>
+    <string name="notif_problem_title">%1$s: %2$s</string>
+    <string name="notif_tap_for_log">Tap to see the log</string>
+
+    <!-- Importing an SSH private key -->
+    <string name="key_not_a_key">Couldn\'t read the key</string>
+    <string name="key_not_a_key_text">This doesn\'t look like a private key. Supported: ed25519, ECDSA and RSA keys from ssh-keygen, without a passphrase.</string>
+    <string name="key_import_failed">Couldn\'t import the key</string>
+    <string name="key_open_failed">Couldn\'t open the file</string>
+    <string name="key_public">That\'s a public key</string>
+    <string name="key_public_text">Import the private key: the file without .pub, for example id_ed25519. The .pub file goes in ~/.ssh/authorized_keys on the server.</string>
+    <string name="key_too_big">That file is too big to be a key</string>
+    <string name="key_too_big_text">Choose the private key file, for example id_ed25519.</string>
+    <string name="key_passphrase">The key has a passphrase</string>
+    <string name="key_passphrase_text">The app can\'t unlock keys with a passphrase. Make a copy without one, e.g.:\ncp ~/.ssh/id_ed25519 phone_key &amp;&amp; ssh-keygen -p -N \"\" -f phone_key\nand import phone_key.</string>
+
+    <!-- Trusting a server's key -->
+    <string name="hostkey_unreachable">Couldn\'t reach %1$s</string>
+    <string name="hostkey_trusted">Server trusted</string>
+    <string name="hostkey_trusted_text">This phone will now connect to %1$s, and will warn you if its identity ever changes.</string>
+    <string name="hostkey_save_failed">Couldn\'t save the server\'s key</string>
+    <string name="hostkey_bad_address">The server address isn\'t valid</string>
+    <string name="hostkey_mismatch">The server presented a different key from the one you were shown, so nothing was saved. Someone may be intercepting the connection.</string>
+    <string name="hostkey_unreadable">The server\'s key couldn\'t be read, so nothing was saved.</string>
+
+    <!-- Sizes, speeds and durations. %1$s is a number formatted for the language. -->
+    <string name="size_bytes">%1$s B</string>
+    <string name="size_kb">%1$s KB</string>
+    <string name="size_mb">%1$s MB</string>
+    <string name="size_gb">%1$s GB</string>
+    <string name="size_tb">%1$s TB</string>
+    <string name="rate_per_second">%1$s/s</string>
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="time_just_now">just now</string>
+</resources>

@@ -47,6 +47,7 @@ class RemotePathsTest {
     @Test
     fun labels() {
         assertEquals("~/Photos", RemotePaths.label("Photos", ssh = true))
-        assertEquals("Modules", RemotePaths.label("", ssh = false))
+        assertEquals("photos/2024", RemotePaths.label("photos/2024", ssh = false))
+        assertEquals("/srv/photos", RemotePaths.label("/srv/photos", ssh = true))
     }
 }

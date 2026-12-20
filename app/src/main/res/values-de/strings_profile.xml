@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation (Claude). Review: pending, by the maintainer. -->
+<resources>
+
+    <!-- ===== Edit profile screen: create or change a sync profile ===== -->
+    <!-- Screen title when creating a profile -->
+    <string name="edit_title_new">Neues Profil</string>
+    <!-- Screen title when changing an existing profile -->
+    <string name="edit_title_edit">Profil bearbeiten</string>
+    <!-- Content description of the back arrow in the top bar -->
+    <string name="edit_back">Zurück</string>
+    <!-- Short button in the top bar; little room -->
+    <string name="edit_save">Speichern</string>
+    <!-- Full-width button at the bottom of the form -->
+    <string name="edit_save_profile">Profil speichern</string>
+    <!-- Label of the profile name field -->
+    <string name="edit_name">Name</string>
+    <!-- Example profile name shown greyed out in the empty name field -->
+    <string name="edit_name_placeholder">Kamerafotos</string>
+    <!-- Validation errors shown under the fields -->
+    <string name="edit_error_name_missing">Gib dem Profil einen Namen</string>
+    <string name="edit_error_name_taken">Ein anderes Profil hat diesen Namen</string>
+    <string name="edit_error_no_sources">Füge mindestens einen Ordner hinzu</string>
+    <string name="edit_error_no_destination">Wohin sollen die Dateien?</string>
+    <!-- Label above the two direction buttons -->
+    <string name="edit_direction">Richtung</string>
+    <!-- Segmented button: copy files from the phone to the server. Half the screen width. -->
+    <string name="edit_direction_outgoing">Handy → Server</string>
+    <!-- Segmented button: copy files from the server to the phone. Half the screen width. -->
+    <string name="edit_direction_incoming">Server → Handy</string>
+    <!-- Label above the list of folders to copy, when copying from the phone -->
+    <string name="edit_sources_local">Ordner auf diesem Smartphone</string>
+    <!-- Label above the list of folders to copy, when copying from the server -->
+    <string name="edit_sources_remote">Ordner auf dem Server</string>
+    <!-- Button (and icon description) that opens the system folder picker on the phone -->
+    <string name="edit_choose_folder">Ordner wählen</string>
+    <!-- Button (and icon description) that opens a list of the server's folders -->
+    <string name="edit_browse_server">Server durchsuchen</string>
+    <!-- Button that adds an empty field to type a folder path into -->
+    <string name="edit_type_path">Pfad eingeben</string>
+    <!-- Help text under the source folders. "/" is the path separator character. -->
+    <string name="edit_sources_help">Ein Pfad mit / am Ende kopiert den Inhalt des Ordners. Ohne / wird der Ordner selbst ins Ziel kopiert.</string>
+    <!-- Label above the destination folder field, when copying to the server -->
+    <string name="edit_destination_remote">Ziel auf dem Server</string>
+    <!-- Label above the destination folder field, when copying to the phone -->
+    <string name="edit_destination_local">Ziel auf diesem Smartphone</string>
+    <!-- Shown under the destination field when no server is configured yet -->
+    <string name="edit_server_not_set_up">Richte den Server in den Einstellungen ein, um seine Ordner zu durchsuchen</string>
+    <!-- Content description of the icon button that removes one source folder -->
+    <string name="edit_remove">Entfernen</string>
+    <!-- Label of the field for additional rsync command-line options -->
+    <string name="edit_rsync_options">Weitere rsync-Optionen (optional)</string>
+    <!-- Under the rsync options field. %1$s: the global rsync options from Settings, e.g. "-rltv" -->
+    <string name="edit_rsync_options_help">Werden nach den Optionen aus den Einstellungen angehängt: %1$s</string>
+
+    <!-- ===== Profile screen: one sync profile, its route and its history ===== -->
+    <!-- Content descriptions of the top bar icons -->
+    <string name="profile_back">Zurück</string>
+    <string name="profile_edit">Bearbeiten</string>
+    <string name="profile_more">Mehr</string>
+    <!-- Overflow menu items -->
+    <string name="profile_duplicate">Duplizieren</string>
+    <string name="profile_delete">Löschen</string>
+    <!-- Main button. Shown instead of "Sync now" while another sync runs. -->
+    <string name="profile_sync_busy">Andere Synchronisierung läuft</string>
+    <string name="profile_sync_now">Jetzt synchronisieren</string>
+    <!-- Short button next to "Sync now" that opens the sync log; little room -->
+    <string name="profile_log">Protokoll</string>
+    <!-- Section header above the list of past syncs -->
+    <string name="profile_history">Verlauf</string>
+    <string name="profile_no_syncs">Noch keine Synchronisierungen.</string>
+    <!-- Delete confirmation dialog. %1$s: the profile name -->
+    <string name="profile_delete_title">„%1$s“ löschen?</string>
+    <string name="profile_delete_text">Das Profil und sein Verlauf werden entfernt. Es werden keine Dateien gelöscht.</string>
+    <!-- Delete confirmation dialog buttons -->
+    <string name="profile_delete_confirm">Löschen</string>
+    <string name="profile_delete_keep">Behalten</string>
+    <!-- Labels above the source and destination paths in the route card -->
+    <string name="profile_from_phone">Von diesem Smartphone</string>
+    <string name="profile_to_phone">Auf dieses Smartphone</string>
+    <!-- %1$s: the server address, e.g. "nas.local" -->
+    <string name="profile_from_server">Von %1$s</string>
+    <!-- %1$s: the server address, e.g. "nas.local" -->
+    <string name="profile_to_server">Nach %1$s</string>
+    <!-- Used when no server address is set yet -->
+    <string name="profile_from_server_unnamed">Vom Server</string>
+    <string name="profile_to_server_unnamed">Auf den Server</string>
+    <string name="profile_extra_options">Weitere rsync-Optionen</string>
+    <!-- Buttons on the card about the last failed sync -->
+    <string name="profile_show_log">Protokoll ansehen</string>
+    <!-- Must match the button name used in err_host_key_unknown_hint -->
+    <string name="profile_check_server">Server prüfen</string>
+    <!-- Tags in a history row, joined with the date and duration by " · ". How the sync was started. -->
+    <string name="profile_trigger_scheduled">automatisch</string>
+    <string name="profile_trigger_external">durch andere App</string>
+
+    <!-- ===== Remote folder picker: browse the server's folders ===== -->
+    <!-- Dialog title. %1$s: the server address -->
+    <string name="browse_title">Ordner auf %1$s</string>
+    <!-- Subtitle before the user picked where to start browsing -->
+    <string name="browse_choose_start">Startpunkt wählen</string>
+    <!-- Subtitle on the list of rsync daemon modules (shares) -->
+    <string name="browse_modules">Module</string>
+    <!-- Subtitle in the user's home folder on the server. "~" is the Unix sign for the home folder; keep it. -->
+    <string name="browse_home_path">~  (Home-Verzeichnis)</string>
+    <!-- Content descriptions of the top bar icons -->
+    <string name="browse_close">Schließen</string>
+    <string name="browse_new_folder">Neuer Ordner</string>
+    <!-- Bottom buttons; each gets half the screen width -->
+    <string name="browse_cancel">Abbrechen</string>
+    <string name="browse_use_folder">Ordner verwenden</string>
+    <!-- Starting point choices -->
+    <string name="browse_home">Home-Verzeichnis</string>
+    <!-- %1$s: the username used to log in to the server -->
+    <string name="browse_home_text">Das Home-Verzeichnis von %1$s</string>
+    <!-- "/" is the root of the server's filesystem; keep it -->
+    <string name="browse_root">Ganzer Server  ( / )</string>
+    <!-- /srv and /mnt are folder names; keep them -->
+    <string name="browse_root_text">Ganz oben beginnen, z. B. für /srv oder /mnt</string>
+    <!-- List item that goes to the parent folder -->
+    <string name="browse_up">Nach oben</string>
+    <!-- Must match the button name used in err_host_key_unknown_hint -->
+    <string name="browse_check_server">Server prüfen</string>
+    <string name="browse_try_again">Erneut versuchen</string>
+    <string name="browse_no_modules">Der rsync-Daemon hat keine Module, die du sehen kannst.</string>
+    <string name="browse_no_folders">Keine Ordner vorhanden.</string>
+    <!-- Dialog to type the name of a new folder -->
+    <string name="browse_new_folder_title">Neuer Ordner</string>
+    <string name="browse_new_folder_text">rsync erstellt ihn bei der ersten Synchronisierung.</string>
+    <string name="browse_new_folder_name">Name</string>
+    <!-- Short dialog button; little room -->
+    <string name="browse_new_folder_use">Verwenden</string>
+    <string name="browse_new_folder_cancel">Abbrechen</string>
+
+    <!-- ===== Trusting a server's SSH key (host key). Security-critical: keep the meaning exact. ===== -->
+    <!-- Dialog titles while waiting -->
+    <string name="prompt_contacting">Verbindung zum Server…</string>
+    <string name="prompt_saving">Wird gespeichert…</string>
+    <string name="prompt_ok">OK</string>
+    <string name="prompt_already_trusted">Server ist bereits vertrauenswürdig</string>
+    <!-- Followed by the fingerprint on its own line. %1$s: the server address -->
+    <string name="prompt_already_trusted_text">%1$s hat weiterhin die Identität, der dieses Smartphone vertraut:</string>
+    <!-- Dialog title when connecting to a server for the first time -->
+    <string name="prompt_new_title">Neuer Server</string>
+    <!-- Followed by the fingerprint on its own line. %1$s: the server address -->
+    <string name="prompt_new_text">Dieses Smartphone war noch nie mit %1$s verbunden. Bestätige vor der ersten Synchronisierung, dass es dein Server ist. Er weist sich mit diesem Fingerabdruck aus:</string>
+    <!-- "Trust" is the button name; must match prompt_trust -->
+    <string name="prompt_new_footer">Wenn sie übereinstimmen, tippe auf „Vertrauen“. Das ist nur einmal nötig.</string>
+    <!-- Short dialog button; little room -->
+    <string name="prompt_trust">Vertrauen</string>
+    <string name="prompt_not_now">Nicht jetzt</string>
+    <!-- Red warning dialog when the server's key differs from the one trusted before -->
+    <string name="prompt_changed_title">Warnung: Die Identität des Servers hat sich geändert</string>
+    <!-- %1$s: the server address -->
+    <string name="prompt_changed_text">%1$s legt einen anderen Schlüssel vor als den, dem dieses Smartphone vertraut hat. Die Synchronisierung ist blockiert, bis du entscheidest.</string>
+    <!-- Label above the new fingerprint -->
+    <string name="prompt_presented_now">Jetzt vorgelegt:</string>
+    <!-- Label above the old fingerprint(s), shown struck through -->
+    <string name="prompt_trusted_before">Bisher vertraut:</string>
+    <string name="prompt_changed_explain">Das ist zu erwarten, wenn du den Server neu installiert, ersetzt oder seine SSH-Schlüssel neu erzeugt hast. Wenn nicht, fängt möglicherweise jemand die Verbindung ab: Vertraue ihm nicht.</string>
+    <!-- The safe choice, the main (red) button -->
+    <string name="prompt_dont_trust">Nicht vertrauen</string>
+    <!-- The risky choice, a red text button -->
+    <string name="prompt_trust_anyway">Ich habe das erwartet: vertrauen</string>
+    <!-- How to see the fingerprint on the server. %1$s: a shell command (prompt_check_command), on its own line -->
+    <string name="prompt_check_hint">Führe zum Vergleich auf dem Server Folgendes aus:\n%1$s</string>
+</resources>
