@@ -47,7 +47,7 @@ class ProfileStoreTest {
         val store = ProfileStore(tmp.root)
         repeat(ProfileStore.MAX_HISTORY + 5) { store.record(run("p", at = it.toLong())) }
         assertEquals(ProfileStore.MAX_HISTORY, store.historyFor("p").size)
-        assertEquals((ProfileStore.MAX_HISTORY + 4).toLong(), store.lastRun("p")!!.startedAt)
+        assertEquals((ProfileStore.MAX_HISTORY + 4).toLong(), store.historyFor("p").first().startedAt)
     }
 
     @Test
