@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.io.File
 
 enum class Protocol { SSH, Rsync }
 
@@ -38,7 +39,11 @@ data class Settings(
  * Settings in SharedPreferences. The SSH and rsync passwords are stored encrypted with [cipher];
  * plain-text passwords left by older versions (or the original app) are encrypted on first start.
  */
-class SettingsStore(private val prefs: SharedPreferences, private val cipher: SecretCipher) {
+class SettingsStore(
+    private val prefs: SharedPreferences,
+    private val cipher: SecretCipher,
+    private val keyReadable: (String) -> Boolean = { File(it).canRead() },
+) {
     constructor(context: Context) : this(context.getSharedPreferences("settings", Context.MODE_PRIVATE), KeystoreCipher())
 
     init {
@@ -105,7 +110,11 @@ class SettingsStore(private val prefs: SharedPreferences, private val cipher: Se
             if (k !in EXPORT_KEYS) continue
             // Store each key with the type read() expects, whatever the file holds: a mismatch
             // would crash every later start.
-            if (k in BOOLEAN_KEYS) {
+            if (k == KEY_PRIVATE_KEY) {
+                // A path from another install (the original app, another phone) points at a file
+                // this app can't read. Keep the current key then; the user imports it again.
+                if (v is String && v.isNotEmpty() && keyReadable(v)) e.putString(k, v)
+            } else if (k in BOOLEAN_KEYS) {
                 val on = v == true || v == "true"
                 // A file can't switch on running as root; that stays a choice made in Settings.
                 if (k == KEY_AS_ROOT && on && !prefs.getBoolean(k, false)) continue
