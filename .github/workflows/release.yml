@@ -76,7 +76,8 @@ jobs:
           cp "$apk" "dist/SyncopoliPlusPlus-$GITHUB_REF_NAME$suffix.apk"
           (cd dist && sha256sum *.apk > SHA256SUMS)
 
+      # Attaches the APK to the tag's release, creating it if needed. No generated notes: when the
+      # release was made in the GitHub UI, its text is kept as written.
       - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           files: dist/*
-          generate_release_notes: true
