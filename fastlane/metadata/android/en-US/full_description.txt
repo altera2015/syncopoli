@@ -1,0 +1,26 @@
+Syncopoli++ copies folders between your phone and a computer you run yourself, such as a home server or a NAS, using rsync over SSH or the rsync daemon. Use it to back up your photos to the server, or to bring folders from the server to the phone. Only files that changed are sent.
+
+It is a modernised fork of Syncopoli.
+
+<b>Features</b>
+<ul>
+<li><b>Live progress</b>: percentage, speed, time left and files sent, in the app and in a notification with a Cancel button.</li>
+<li><b>Errors in plain language</b>: a failed sync says what went wrong and what to do. The full rsync log is one tap away.</li>
+<li><b>Guided setup</b> for the server, port, username and login.</li>
+<li><b>Server folder browser</b>: pick folders on the server instead of typing paths.</li>
+<li><b>Your usual SSH key works</b>: OpenSSH and PEM keys (ed25519, ECDSA, RSA) are converted on import.</li>
+<li><b>Clear server checks</b>: a new server shows its fingerprint so you can confirm it once. If its key changes later, a red warning blocks syncing until you decide.</li>
+<li><b>Automatic syncs</b> every few hours, optionally only on Wi-Fi, on specific networks or while charging.</li>
+<li><b>History</b> of each profile's runs.</li>
+<li>Imports the settings and profiles exported by the classic Syncopoli app.</li>
+<li>Passwords are stored encrypted.</li>
+<li>In English, Czech, Dutch, French, German, Italian, Japanese, Portuguese, Russian, Spanish and Ukrainian.</li>
+</ul>
+
+<b>What you need</b>
+<ul>
+<li>A Linux or other Unix machine with rsync installed.</li>
+<li>An SSH login (with a key or a password), or an rsync daemon module.</li>
+</ul>
+
+rsync and the SSH client (Dropbear) are built into the app; nothing else needs installing on the phone.

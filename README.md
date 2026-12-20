@@ -116,6 +116,10 @@ such as `v1.0.0` (matching `versionName` in `app/build.gradle.kts`) builds a rel
 APK. To sign it, set the repository secrets `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`,
 `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD`. Without them, the release gets an unsigned APK.
 
+The store listing (title, descriptions, icon, screenshots) is in
+[`fastlane/metadata/android/`](fastlane/metadata/android), the layout F-Droid and fastlane read. For
+each release, add `en-US/changelogs/<versionCode>.txt` (at most 500 characters).
+
 Translations
 ------------
 The translations are machine-made (by Claude) and still need checking by native speakers: every

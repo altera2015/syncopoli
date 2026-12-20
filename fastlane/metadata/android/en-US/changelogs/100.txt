@@ -1,0 +1,11 @@
+First release of Syncopoli++, a modernised fork of Syncopoli.
+
+- New Material 3 interface
+- Live progress with speed and time left
+- Plain-language errors with hints
+- Guided setup and a server folder browser
+- Fingerprint check for new servers, red warning if a key changes
+- Encrypted passwords; OpenSSH and PEM keys
+- rsync 3.5.2 and Dropbear 2026.95
+- Imports classic Syncopoli exports
+- Translated into ten languages

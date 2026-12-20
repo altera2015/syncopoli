@@ -1,0 +1,1 @@
+Synchronizace složek s vlastním serverem přes rsync s průběhem v reálném čase

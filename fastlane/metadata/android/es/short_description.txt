@@ -1,0 +1,1 @@
+Sincroniza carpetas del teléfono con tu servidor por rsync, con progreso en vivo

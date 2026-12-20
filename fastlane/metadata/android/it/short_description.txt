@@ -1,0 +1,1 @@
+Sincronizza le cartelle del telefono con il tuo server via rsync, in tempo reale

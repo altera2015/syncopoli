@@ -1,0 +1,1 @@
+Sync phone folders with your own server over rsync, with live progress
