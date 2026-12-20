@@ -62,6 +62,7 @@ import org.amoradi.syncopoli.sync.SyncScheduler
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(nav: Navigator, name: String) {
+    val hostPrompt = rememberHostKeyPrompt()
     val ctx = LocalContext.current
     val profiles by Repo.profiles.profiles.collectAsStateWithLifecycle()
     val history by Repo.profiles.history.collectAsStateWithLifecycle()
@@ -127,7 +128,7 @@ fun ProfileScreen(nav: Navigator, name: String) {
                 }
             }
             runs.firstOrNull()?.takeIf { mine == null && (it.outcome == Outcome.FAILED || it.outcome == Outcome.WARNING) }?.let { last ->
-                item { ProblemCard(last, onLog = { nav.push(Screen.Log(name)) }) }
+                item { ProblemCard(last, onLog = { nav.push(Screen.Log(name)) }, onCheckServer = { hostPrompt.check() }) }
             }
             item { SectionHeader("History") }
             if (runs.isEmpty()) {
@@ -185,7 +186,7 @@ private fun PathBlock(label: String, value: String) {
 }
 
 @Composable
-private fun ProblemCard(run: RunRecord, onLog: () -> Unit) {
+private fun ProblemCard(run: RunRecord, onLog: () -> Unit, onCheckServer: () -> Unit) {
     val st = outcomeStyle(run.outcome)
     Card(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -204,7 +205,13 @@ private fun ProblemCard(run: RunRecord, onLog: () -> Unit) {
                 Spacer(Modifier.height(6.dp))
                 Text(it, style = MaterialTheme.typography.bodyMedium)
             }
-            TextButton(onClick = onLog, modifier = Modifier.align(Alignment.End)) { Text("Show log") }
+            Row(Modifier.align(Alignment.End)) {
+                TextButton(onClick = onLog) { Text("Show log") }
+                if (run.title in org.amoradi.syncopoli.sync.ErrorExplainer.HOST_KEY_TITLES) {
+                    Spacer(Modifier.width(8.dp))
+                    androidx.compose.material3.Button(onClick = onCheckServer) { Text("Check server") }
+                }
+            }
         }
     }
 }

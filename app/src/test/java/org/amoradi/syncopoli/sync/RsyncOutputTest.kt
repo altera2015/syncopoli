@@ -101,3 +101,46 @@ class RsyncOutputTest {
         assertEquals(emptyList<String>(), RsyncRunner.tokenize("   "))
     }
 }
+
+class RemoteBrowserTest {
+    @Test
+    fun parsesFolderListing() {
+        // Captured from `rsync --list-only` against an rsync daemon.
+        val out = """
+            drwxrwxr-x             80 2026/12/19 16:01:20 .
+            drwxrwx---            100 2026/12/19 15:58:27 arsync-test
+            -rw-rw----     40,000,000 2026/12/19 15:42:00 IMG_0001.jpg
+            drwxrwxr-x             40 2026/12/19 16:01:20 my album
+            lrwxrwxrwx              7 2026/12/19 16:01:20 link
+        """.trimIndent().lines()
+        assertEquals(listOf("arsync-test", "my album"), RemoteBrowser.parseFolders(out))
+    }
+
+    @Test
+    fun parsesModuleList() {
+        val out = listOf("test           \t", "photos         \tFamily photos", "")
+        assertEquals(listOf("test", "photos"), RemoteBrowser.parseModules(out))
+    }
+}
+
+class HomeRelativeTest {
+    @Test
+    fun stripsTilde() {
+        assertEquals("Photos/2024", RsyncRunner.homeRelative("~/Photos/2024"))
+        assertEquals(".", RsyncRunner.homeRelative("~"))
+        assertEquals("/srv/photos", RsyncRunner.homeRelative("/srv/photos"))
+        assertEquals("my album", RsyncRunner.homeRelative("my album"))
+    }
+}
+
+class HostKeysTest {
+    @Test
+    fun fingerprintMatchesDropbear() {
+        // Key from a known_hosts line; dropbear printed "sha1!! c9:3c:…:45:fa" for the same server.
+        assertEquals(
+            "c9:3c:dd:e6:41:29:cb:de:0e:78:c9:55:52:96:84:ee:db:3d:45:fa",
+            HostKeys.fingerprintOf("AAAAC3NzaC1lZDI1NTE5AAAAIAo6PxAhxfvZ/zWRMRLFKu8UtyKZy+RjBNW8a8oUnbVj"),
+        )
+        assertEquals(null, HostKeys.fingerprintOf("not base64!"))
+    }
+}

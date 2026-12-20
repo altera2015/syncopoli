@@ -1,8 +1,17 @@
-v1.0.0 (modernised fork)
-------------------------
+v1.0.0 (Syncopoli++)
+--------------------
 - Rewrite the app in Kotlin with Jetpack Compose and Material 3
 - Live sync progress in the app and in a notification, with Cancel
 - Plain-English failure messages, run history per profile, log viewer that follows a running sync
+- Guided first-run setup for the server, port, username and login
+- Browse the server's folders when choosing paths, over SSH or rsync daemon modules
+- Host key checks: confirm a new server's fingerprint; a red warning when a server's key changed
+- Import keys made with ssh-keygen (OpenSSH/PEM), converted with a bundled dropbearconvert
+- Server paths with spaces work over SSH (--protect-args)
+- Security fixes: host keys are only trusted if they match the fingerprint shown; server address,
+  username and key path are validated or quoted before reaching ssh/rsync; "Run as root" quotes
+  every argument; exports leave out passwords; imports can't enable root; broadcast-triggered
+  syncs follow the Wi-Fi and charger settings
 - Syncs run through WorkManager as a foreground service; automatic syncs check the server first
 - Package rsync and ssh as native libraries so they run on Android 10+; build with NDK 29
 - Fix "charger only" being ignored unless "Wi-Fi only" was on

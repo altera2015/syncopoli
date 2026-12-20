@@ -19,11 +19,76 @@ class HostKeys(context: Context) {
         data class Error(val message: String) : Result
     }
 
-    suspend fun fetchFingerprint(s: Settings): Result = runSsh(listOf("-p", s.port.toString(), "-C", s.serverAddress)) { out ->
-        FINGERPRINT.find(out)?.groupValues?.get(1)?.let { Result.Fingerprint(it) }
+    /** How the key the server presents now compares with what this phone trusts. */
+    sealed interface Status {
+        data class Trusted(val fingerprint: String) : Status
+        /** Never connected to this server before. */
+        data class New(val fingerprint: String) : Status
+        /** This phone trusts a different key for this address. */
+        data class Changed(val fingerprint: String, val previous: List<String>) : Status
+        data class Unreachable(val message: String) : Status
     }
 
-    suspend fun accept(s: Settings, fingerprint: String): Result =
+    /** Whether known_hosts has any key for the server, without connecting. */
+    fun isKnown(s: Settings): Boolean = storedFingerprints(s.serverAddress).isNotEmpty()
+
+    suspend fun check(s: Settings): Status = when (val r = fetchFingerprint(s)) {
+        is Result.Error -> Status.Unreachable(r.message)
+        is Result.Fingerprint -> {
+            val stored = withContext(Dispatchers.IO) { storedFingerprints(s.serverAddress) }
+            when {
+                stored.isEmpty() -> Status.New(r.value)
+                stored.any { it.equals(r.value, ignoreCase = true) } -> Status.Trusted(r.value)
+                else -> Status.Changed(r.value, stored)
+            }
+        }
+    }
+
+    /** Trusts [fingerprint] for the server, first dropping any older key stored for its address. */
+    suspend fun trust(s: Settings, fingerprint: String): Result {
+        if (!validAddress(s)) return Result.Error("The server address isn't valid")
+        withContext(Dispatchers.IO) { forget(s.serverAddress) }
+        val r = accept(s, fingerprint)
+        if (r is Result.Error) return r
+        // dropbear saves whatever key the server presents during this second connection, which
+        // need not be the one the user was shown. Keep it only if it is.
+        return withContext(Dispatchers.IO) {
+            if (storedFingerprints(s.serverAddress).let { it.isNotEmpty() && it.all { fp -> fp.equals(fingerprint, ignoreCase = true) } }) r
+            else {
+                forget(s.serverAddress)
+                Result.Error("The server presented a different key from the one you were shown, so nothing was saved. Someone may be intercepting the connection.")
+            }
+        }
+    }
+
+    private fun validAddress(s: Settings) = try {
+        RsyncRunner.requireSafeServer(s.copy(username = s.username.ifEmpty { "x" }))
+        true
+    } catch (_: IllegalArgumentException) {
+        false
+    }
+
+    /** SHA-1 fingerprints of the keys known_hosts holds for [host], formatted like dropbear's. */
+    private fun storedFingerprints(host: String): List<String> = knownLines()
+        .filter { it.substringBefore(' ') == host }
+        .mapNotNull { line -> line.split(' ').getOrNull(2)?.let(::fingerprintOf) }
+
+    private fun forget(host: String) {
+        if (!tools.knownHosts.exists()) return
+        tools.knownHosts.writeText(knownLines().filter { it.substringBefore(' ') != host }.joinToString("") { "$it\n" })
+    }
+
+    private fun knownLines(): List<String> =
+        if (tools.knownHosts.exists()) tools.knownHosts.readLines().map { it.trim() }.filter { it.isNotEmpty() } else emptyList()
+
+    suspend fun fetchFingerprint(s: Settings): Result {
+        if (!validAddress(s)) return Result.Error("The server address isn't valid")
+        return runSsh(listOf("-p", s.port.toString(), "-C", s.serverAddress)) { out ->
+            FINGERPRINT.find(out)?.groupValues?.get(1)?.let { Result.Fingerprint(it) }
+        }
+    }
+
+    private suspend fun accept(s: Settings, fingerprint: String): Result =
         runSsh(listOf("-p", s.port.toString(), "-Z", fingerprint, s.serverAddress), stdin = "y") { out ->
             if ("Accepted fingerprint" in out || "accepted" in out) Result.Fingerprint(fingerprint) else null
         }
@@ -64,5 +129,13 @@ class HostKeys(context: Context) {
 
     companion object {
         private val FINGERPRINT = Regex("""Fingerprint: \S+ ([0-9a-fA-F:]+)""")
+
+        /** "ab:cd:…": SHA-1 of the base64 key blob from a known_hosts line, as dropbear prints it. */
+        fun fingerprintOf(base64Key: String): String? = try {
+            val blob = java.util.Base64.getDecoder().decode(base64Key)
+            java.security.MessageDigest.getInstance("SHA-1").digest(blob).joinToString(":") { "%02x".format(it) }
+        } catch (_: IllegalArgumentException) {
+            null
+        }
     }
 }

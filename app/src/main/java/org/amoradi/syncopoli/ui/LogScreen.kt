@@ -68,7 +68,7 @@ fun LogScreen(nav: Navigator, name: String) {
                 actions = {
                     IconButton(onClick = {
                         val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                            .putExtra(Intent.EXTRA_SUBJECT, "Syncopoli log: $name")
+                            .putExtra(Intent.EXTRA_SUBJECT, "Syncopoli++ log: $name")
                             .putExtra(Intent.EXTRA_TEXT, lines?.joinToString("\n").orEmpty())
                         ctx.startActivity(Intent.createChooser(send, "Share log"))
                     }, enabled = !lines.isNullOrEmpty()) { Icon(Icons.Rounded.Share, "Share") }

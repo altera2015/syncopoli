@@ -8,6 +8,7 @@ import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
+import android.os.BatteryManager
 import android.os.Build
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -18,18 +19,28 @@ import java.net.InetSocketAddress
 import java.net.Socket
 import kotlin.coroutines.resume
 
-/** Checks made before an automatic sync. Manual syncs skip them, as in the original app. */
+/** Checks made before an automatic sync. Syncs started in the app skip them, as in the original app. */
 object Conditions {
     /** Returns why an automatic sync should not run now, or null if it should. */
-    suspend fun blocker(context: Context, s: Settings): String? {
+    suspend fun blocker(context: Context, s: Settings, external: Boolean = false): String? {
         if (!s.isServerConfigured) return "No server set up"
-        // Wi-Fi and charging are enforced by WorkManager constraints; only the network name is checked here.
+        // Scheduled syncs have Wi-Fi and charging enforced by WorkManager constraints. Syncs asked
+        // for by other apps ([external]) have no constraints, so the same rules are checked here.
+        if (external) {
+            if (s.wifiOnly && context.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered) {
+                return "Not on Wi-Fi"
+            }
+            if (s.chargerOnly && !context.getSystemService(BatteryManager::class.java).isCharging) {
+                return "Not charging"
+            }
+        }
         if (s.wifiOnly && s.wifiNameList.isNotEmpty()) {
             val ssid = currentSsid(context)
                 ?: return "Can't read the Wi-Fi network name: allow location access in Settings"
             if (ssid !in s.wifiNameList) return "Connected to \"$ssid\", not a listed network"
         }
-        if (!reachable(s.serverAddress, s.port)) return "Server ${s.serverAddress} isn't reachable"
+        // An external sync goes ahead and reports an unreachable server as a failure, as it always has.
+        if (!external && !reachable(s.serverAddress, s.port)) return "Server ${s.serverAddress} isn't reachable"
         return null
     }
 

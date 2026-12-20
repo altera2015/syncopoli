@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.CloudUpload
 import androidx.compose.material.icons.rounded.CreateNewFolder
+import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -85,6 +86,29 @@ fun EditProfileScreen(nav: Navigator, name: String?, copyOf: String?) {
             else -> sources.add(path)
         }
     }
+
+    // Index into sources, -2 for the destination, -1 to add a source; null when closed.
+    var remoteTarget by rememberSaveable { mutableStateOf<Int?>(null) }
+    remoteTarget?.let { target ->
+        val current = when (target) {
+            -2 -> destination
+            in sources.indices -> sources[target]
+            else -> ""
+        }
+        RemoteFolderPicker(
+            initial = current,
+            onPick = { picked ->
+                when (target) {
+                    -2 -> destination = picked
+                    in sources.indices -> sources[target] = picked
+                    else -> if (sources.size == 1 && sources[0].isBlank()) sources[0] = picked else sources.add(picked)
+                }
+                remoteTarget = null
+            },
+            onDismiss = { remoteTarget = null },
+        )
+    }
+    val serverReady = Repo.settings.current.isServerConfigured
 
     val nameTaken = title.isNotBlank() && title != name && Repo.profiles.find(title.trim()) != null
     val errName = when {
@@ -160,6 +184,7 @@ fun EditProfileScreen(nav: Navigator, name: String?, copyOf: String?) {
                         value = s, onChange = { sources[i] = it },
                         placeholder = if (local) "/storage/emulated/0/DCIM/Camera" else "/home/you/Photos",
                         onPick = if (local) ({ pickTarget = i; picker.launch(null) }) else null,
+                        onBrowseServer = if (!local && serverReady) ({ remoteTarget = i }) else null,
                         onRemove = if (sources.size > 1) ({ sources.removeAt(i) }) else null,
                         isError = showErrors && errSources != null && s.isBlank(),
                     )
@@ -169,6 +194,10 @@ fun EditProfileScreen(nav: Navigator, name: String?, copyOf: String?) {
                     if (local) {
                         TextButton(onClick = { pickTarget = -1; picker.launch(null) }) {
                             Icon(Icons.Rounded.CreateNewFolder, null); Spacer(Modifier.width(8.dp)); Text("Choose folder")
+                        }
+                    } else if (serverReady) {
+                        TextButton(onClick = { remoteTarget = -1 }) {
+                            Icon(Icons.Rounded.Dns, null); Spacer(Modifier.width(8.dp)); Text("Browse server")
                         }
                     }
                     TextButton(onClick = { sources.add("") }) {
@@ -187,9 +216,14 @@ fun EditProfileScreen(nav: Navigator, name: String?, copyOf: String?) {
                     value = destination, onChange = { destination = it },
                     placeholder = if (local) "/srv/photos/phone" else "/storage/emulated/0/Pictures/Server",
                     onPick = if (!local) ({ pickTarget = -2; picker.launch(null) }) else null,
+                    onBrowseServer = if (local && serverReady) ({ remoteTarget = -2 }) else null,
                     onRemove = null,
                     isError = showErrors && errDest != null,
-                    supporting = if (showErrors) errDest else if (local && Repo.settings.current.protocol.name == "Rsync") "For the rsync protocol, start with the module name" else null,
+                    supporting = when {
+                        showErrors && errDest != null -> errDest
+                        local && !serverReady -> "Set up the server in Settings to browse its folders"
+                        else -> null
+                    },
                 )
             }
 
@@ -210,6 +244,7 @@ fun EditProfileScreen(nav: Navigator, name: String?, copyOf: String?) {
 private fun PathField(
     value: String, onChange: (String) -> Unit, placeholder: String,
     onPick: (() -> Unit)?, onRemove: (() -> Unit)?, isError: Boolean, supporting: String? = null,
+    onBrowseServer: (() -> Unit)? = null,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         OutlinedTextField(
@@ -217,7 +252,11 @@ private fun PathField(
             placeholder = { Text(placeholder) }, isError = isError,
             textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false),
-            trailingIcon = onPick?.let { { IconButton(onClick = it) { Icon(Icons.Rounded.FolderOpen, "Choose folder") } } },
+            trailingIcon = when {
+                onPick != null -> { { IconButton(onClick = onPick) { Icon(Icons.Rounded.FolderOpen, "Choose folder") } } }
+                onBrowseServer != null -> { { IconButton(onClick = onBrowseServer) { Icon(Icons.Rounded.Dns, "Browse server") } } }
+                else -> null
+            },
             supportingText = supporting?.let { { Text(it) } },
         )
         if (onRemove != null) IconButton(onClick = onRemove) { Icon(Icons.Rounded.Close, "Remove") }

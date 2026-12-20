@@ -1,7 +1,7 @@
-Syncopoli (modernised fork)
-===========================
+Syncopoli++
+===========
 
-A fork of [Syncopoli](https://gitlab.com/fengshaun/syncopoli) by Ashkan Moradi, updated for current
+Syncopoli++ is a fork of [Syncopoli](https://gitlab.com/fengshaun/syncopoli) by Ashkan Moradi, updated for current
 Android (tested on Android 17). It still uses rsync, over SSH or to an rsync daemon, with the same
 bundled rsync 3.1.1 and Dropbear SSH client.
 
@@ -12,15 +12,51 @@ What changed
 * **Plain-English errors**: failures name the cause and what to do (login refused, host key not
   trusted, server unreachable...), with the full log one tap away.
 * **New UI** in Jetpack Compose and Material 3, with run history per profile.
+* **Guided setup**: on first start the app explains what it needs and asks for the server, port,
+  username and login one step at a time.
+* **Server folder browser**: pick destination (or, for downloads, source) folders on the server
+  instead of typing paths. It works over SSH and for rsync daemon modules, and can name a new folder.
+* **Normal SSH keys work**: keys from `ssh-keygen` are converted on import (Dropbear only reads its
+  own format), with clear messages for a `.pub` file or a key with a passphrase.
+* **Clear host key checks**: a new server shows its fingerprint to confirm once; a server whose key
+  changed gets a red warning with the old and new fingerprints, and syncing stays blocked until you
+  decide.
 * **Reliable background syncs**: WorkManager with a foreground service, so long syncs aren't stopped
   after 10 minutes. Automatic syncs check the server is reachable first and say why they skipped.
 * **Runs on modern Android**: rsync and ssh are packaged as native libraries, the only place Android
   10+ allows an app to execute programs from.
 * Fixes: "charger only" works without "Wi-Fi only", network-name checks get the permission they
-  need, profile names may contain quotes.
+  need, profile names may contain quotes, and server paths with spaces work over SSH
+  (`--protect-args`; a leading `~/` is read as the home folder).
 
 Installs as `org.amoradi.syncopoli.fork`, next to the original. Settings exports are compatible both
 ways: Export in the original app, Import in this one.
+
+Setting up a server
+-------------------
+Any Linux machine with rsync works. For SSH (recommended), create a key on your computer with
+`ssh-keygen -t ed25519`, append the `.pub` file to `~/.ssh/authorized_keys` on the server, and copy
+the private key (the file without `.pub`) to the phone to import it in Settings. The app converts
+OpenSSH and PEM keys (ed25519, ECDSA, RSA) to the format the bundled Dropbear client reads; keys with
+a passphrase aren't supported. When the app first connects it shows the server's SHA-1 fingerprint;
+compare it on the server with:
+
+    ssh-keygen -l -E sha1 -f /etc/ssh/ssh_host_ed25519_key.pub
+
+For an rsync daemon, set the protocol to "rsync daemon" and start destinations with the module name.
+
+Other apps (Tasker, for example) can start a sync with the broadcast
+`org.amoradi.syncopoli.SYNC_PROFILE` and the extra `profile_name`. Such syncs follow the "Wi-Fi only",
+network name and "charger only" settings.
+
+Security notes
+--------------
+* Settings exports leave out the SSH and rsync passwords; re-enter them after importing. Imports
+  can't switch on "Run as root", and after an import the app names the server it now points to.
+* Trusting a server only saves the exact key whose fingerprint you were shown.
+* Server addresses and usernames are checked before they reach ssh or rsync, and paths are passed
+  so that they can't be read as options or, with "Run as root", as shell commands.
+* The rsync daemon protocol doesn't authenticate the server; prefer SSH outside a trusted network.
 
 Building
 --------
@@ -29,6 +65,14 @@ download itself.
 
     git submodule update --init
     ./gradlew assembleDebug
+
+Releases
+--------
+Pushing a tag like `v1.0.0` runs `.github/workflows/release.yml`, which builds the APK and attaches it
+to a GitHub release. The tag must match `versionName` in `app/build.gradle.kts`. To sign the APK, add
+the repository secrets `RELEASE_KEYSTORE_BASE64` (`base64 -w0 release.jks`),
+`RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD`; without them the release
+gets an unsigned APK. Keep the keystore safe: updates only install over an APK signed with the same key.
 
 Original README
 ===============

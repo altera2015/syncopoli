@@ -75,6 +75,20 @@ import org.amoradi.syncopoli.sync.LiveStatus
 import org.amoradi.syncopoli.sync.LiveSync
 import org.amoradi.syncopoli.sync.SyncScheduler
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.font.FontWeight
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.amoradi.syncopoli.data.Protocol
+import org.amoradi.syncopoli.sync.ErrorExplainer
+import org.amoradi.syncopoli.sync.HostKeys
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(nav: Navigator) {
@@ -90,12 +104,30 @@ fun HomeScreen(nav: Navigator) {
     val nextRun by nextFlow.collectAsStateWithLifecycle(null)
     val running = live != null || busy
 
+    // First run: explain what's needed and go straight into the server setup.
+    var welcome by remember { mutableStateOf(!settings.isServerConfigured && !welcomeSeen) }
+    if (welcome) WelcomeDialog(
+        onSetUp = { welcome = false; welcomeSeen = true; ServerSetup.pending = true; nav.push(Screen.Settings) },
+        onDismiss = { welcome = false; welcomeSeen = true },
+    )
+
+    // Ask about the server's SSH key when it has never been trusted, or a sync failed over it.
+    val hostPrompt = rememberHostKeyPrompt()
+    val hostKeys = remember { HostKeys(ctx) }
+    val tick = resumeTick()
+    val hostKeyFailed = profiles.any { p -> history.firstOrNull { it.profile == p.name }?.title in ErrorExplainer.HOST_KEY_TITLES }
+    LaunchedEffect(tick, settings.serverAddress, settings.port, settings.protocol, hostKeyFailed, running) {
+        if (settings.protocol == Protocol.SSH && settings.isServerConfigured && !running &&
+            (hostKeyFailed || !withContext(Dispatchers.IO) { hostKeys.isKnown(settings) })
+        ) hostPrompt.check(quiet = true)
+    }
+
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
             LargeTopAppBar(
-                title = { Text("Syncopoli") },
+                title = { Text("Syncopoli++") },
                 actions = {
                     IconButton(onClick = { nav.push(Screen.Edit(null)) }) { Icon(Icons.Rounded.Add, "Add profile") }
                     IconButton(onClick = { nav.push(Screen.Settings) }) { Icon(Icons.Rounded.Settings, "Settings") }
@@ -272,7 +304,8 @@ private fun SetupCards(nav: Navigator, serverConfigured: Boolean) {
 
     Column(Modifier.padding(horizontal = 16.dp)) {
         if (!serverConfigured) {
-            SetupCard(Icons.Rounded.Dns, "Set up your server", "Enter the address and login of the computer to sync with.", "Open settings") {
+            SetupCard(Icons.Rounded.Dns, "Set up your server", "Enter the address and login of the computer to sync with.", "Set up") {
+                ServerSetup.pending = true
                 nav.push(Screen.Settings)
             }
         }
@@ -337,4 +370,26 @@ private fun EmptyState(onAdd: () -> Unit) {
             Text("Add a profile")
         }
     }
+}
+
+/** Whether the welcome dialog was shown or turned down since the app started. */
+private var welcomeSeen = false
+
+@Composable
+private fun WelcomeDialog(onSetUp: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Rounded.Dns, null) },
+        title = { Text("Welcome to Syncopoli++") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Syncopoli++ copies folders between this phone and a computer you run, such as a home server or NAS, using rsync.")
+                Text("To start, you need:", fontWeight = FontWeight.SemiBold)
+                Text("•  The computer's address, such as 192.168.1.10 or nas.local\n•  rsync installed on it\n•  A way in: an SSH login (a key or a password), or an rsync daemon module")
+                Text("Setup asks for these one at a time and takes about a minute. Then you add a profile to choose which folders to sync.")
+            }
+        },
+        confirmButton = { Button(onClick = onSetUp) { Text("Set up server") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Later") } },
+    )
 }

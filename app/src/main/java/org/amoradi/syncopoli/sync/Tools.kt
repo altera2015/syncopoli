@@ -4,11 +4,12 @@ import android.content.Context
 import org.amoradi.syncopoli.data.Settings
 import java.io.File
 
-/** Locations of the bundled rsync and ssh programs and of ssh's home directory. */
+/** Locations of the bundled programs (rsync, dropbear's ssh and dropbearconvert) and of ssh's home directory. */
 class Tools(context: Context) {
     private val nativeDir = File(context.applicationInfo.nativeLibraryDir)
     val rsync = File(nativeDir, "librsync.so")
     val ssh = File(nativeDir, "libssh.so")
+    val keyConvert = File(nativeDir, "libdropbearconvert.so")
 
     /** Dropbear keeps known_hosts under $HOME/.ssh. */
     val home: File = context.filesDir

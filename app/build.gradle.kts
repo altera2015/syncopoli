@@ -22,8 +22,23 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Release signing for GitHub builds: provided by CI through environment variables. Without them
+    // (local builds) the release APK is left unsigned.
+    val keystore = System.getenv("RELEASE_KEYSTORE")?.let { file(it) }?.takeIf { it.exists() }
+    signingConfigs {
+        if (keystore != null) {
+            create("release") {
+                storeFile = keystore
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (keystore != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
@@ -82,7 +97,7 @@ val buildNativeTools by tasks.registering(Exec::class) {
 val packageNativeTools by tasks.registering(Sync::class) {
     dependsOn(buildNativeTools)
     from(ndkBuildDir.map { it.dir("libs") }) {
-        include("*/rsync", "*/ssh")
+        include("*/rsync", "*/ssh", "*/dropbearconvert")
         rename { "lib$it.so" }
     }
     into(layout.buildDirectory.dir("generated/nativeTools"))

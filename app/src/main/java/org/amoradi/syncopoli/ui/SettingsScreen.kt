@@ -14,7 +14,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.BatteryChargingFull
@@ -79,18 +86,28 @@ import org.amoradi.syncopoli.data.Protocol
 import org.amoradi.syncopoli.data.Repo
 import org.amoradi.syncopoli.data.Settings
 import org.amoradi.syncopoli.sync.HostKeys
+import org.amoradi.syncopoli.sync.KeyImport
 import org.amoradi.syncopoli.sync.SyncScheduler
 import org.amoradi.syncopoli.sync.Tools
 
 private sealed interface Dialog {
     data class Text(
         val title: String, val value: String, val hint: String? = null, val password: Boolean = false,
-        val number: Boolean = false, val mono: Boolean = false, val save: (String) -> Unit,
+        val number: Boolean = false, val mono: Boolean = false,
+        /** Returns why the value can't be saved, or null if it can. */
+        val validate: (String) -> String? = { null },
+        val save: (String) -> Unit,
     ) : Dialog
     data class Choice(val title: String, val options: List<String>, val selected: Int, val save: (Int) -> Unit) : Dialog
     data object Fetching : Dialog
-    data class Fingerprint(val fp: String) : Dialog
+    /** Guided setup: how to log in over SSH. */
+    data object LoginChoice : Dialog
     data class Message(val title: String, val text: String) : Dialog
+}
+
+/** Set before opening Settings to be walked through the server fields one dialog at a time. */
+object ServerSetup {
+    var pending = false
 }
 
 private val FREQUENCIES = listOf(0, 1, 3, 6, 8, 12, 24)
@@ -106,22 +123,34 @@ fun SettingsScreen(nav: Navigator) {
     val hostKeys = remember { HostKeys(ctx) }
     val tools = remember { Tools(ctx) }
     var trusted by remember { mutableStateOf(hostKeys.knownHostCount()) }
+    val hostPrompt = rememberHostKeyPrompt()
+    hostPrompt.onTrusted = { trusted = hostKeys.knownHostCount() }
+    // In guided setup, the key import continues to the host key check.
+    var guidedKeyImport by remember { mutableStateOf(false) }
 
     fun update(reschedule: Boolean = false, f: (Settings) -> Settings) {
         Repo.settings.update(f)
         if (reschedule) SyncScheduler.schedule(ctx)
     }
 
+    val keyImport = remember { KeyImport(ctx) }
     val importKey = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        try {
-            tools.ensureSshDir()
-            ctx.contentResolver.openInputStream(uri)!!.use { input -> tools.importedKey.outputStream().use { input.copyTo(it) } }
-            tools.importedKey.setReadable(false, false); tools.importedKey.setReadable(true, true)
-            update { it.copy(privateKeyPath = tools.importedKey.path) }
-            Toast.makeText(ctx, "Key imported", Toast.LENGTH_SHORT).show()
-        } catch (e: Exception) {
-            dialog = Dialog.Message("Couldn't import the key", e.message ?: e.toString())
+        scope.launch {
+            val r = try {
+                keyImport.import(ctx.contentResolver.openInputStream(uri)!!)
+            } catch (e: Exception) {
+                KeyImport.Result.Error("Couldn't open the file", e.message ?: e.toString())
+            }
+            when (r) {
+                KeyImport.Result.Ok -> {
+                    update { it.copy(privateKeyPath = tools.importedKey.path) }
+                    Toast.makeText(ctx, "Key imported", Toast.LENGTH_SHORT).show()
+                    if (guidedKeyImport) hostPrompt.check()
+                }
+                is KeyImport.Result.Error -> dialog = Dialog.Message(r.title, r.text)
+            }
+            guidedKeyImport = false
         }
     }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -148,11 +177,68 @@ fun SettingsScreen(nav: Navigator) {
             }
             SyncScheduler.schedule(ctx)
             dialog = Dialog.Message("Import complete", "Imported $added ${if (added == 1) "profile" else "profiles"}" +
-                if (imp.globals != null) " and the server settings." else ".")
+                if (imp.globals != null) ". The server is now ${Repo.settings.current.serverAddress.ifBlank { "not set" }}: check that it's yours before syncing." else ".")
         } catch (e: Exception) {
-            dialog = Dialog.Message("Import failed", "This doesn't look like a Syncopoli export. (${e.message})")
+            dialog = Dialog.Message("Import failed", "This doesn't look like a Syncopoli or Syncopoli++ export. (${e.message})")
         }
     }
+    // The server dialogs, each optionally followed by the next step of the guided setup.
+    fun askUsername(next: (() -> Unit)? = null) {
+        val cur = Repo.settings.current
+        dialog = Dialog.Text(
+            "Username", cur.username,
+            if (cur.protocol == Protocol.SSH) "Your login on the server" else "The user the rsync module allows",
+            validate = { if (next != null && it.isBlank()) "Needed to log in" else null },
+        ) { v -> update { it.copy(username = v.trim()) }; next?.invoke() }
+    }
+    fun askAddress(next: (() -> Unit)? = null) {
+        dialog = Dialog.Text(
+            "Server address", Repo.settings.current.serverAddress, "Host name or IP, e.g. 192.168.1.10",
+            validate = { if (next != null && it.isBlank()) "Enter the server's name or IP address" else null },
+        ) { v -> update { it.copy(serverAddress = v.trim()) }; next?.invoke() }
+    }
+    fun askPort(next: (() -> Unit)? = null) {
+        val cur = Repo.settings.current
+        dialog = Dialog.Text(
+            "Port", cur.port.toString(),
+            if (next != null) "Usually ${if (cur.protocol == Protocol.SSH) "22 for SSH" else "873 for the rsync daemon"}. Change it only if your server uses another." else null,
+            number = true,
+            validate = { v -> if (v.trim().toIntOrNull() in 1..65535) null else "Enter a number from 1 to 65535" },
+        ) { v -> update { it.copy(port = v.trim().toInt()) }; next?.invoke() }
+    }
+    fun askProtocol(next: (() -> Unit)? = null) {
+        val cur = Repo.settings.current
+        dialog = Dialog.Choice("How does the server run rsync?", listOf("rsync over SSH (most common)", "rsync daemon (rsync://)"), cur.protocol.ordinal) { i ->
+            val p = Protocol.entries[i]
+            // Swap the default port along with the protocol, as the original app did.
+            update {
+                val port = when {
+                    p == Protocol.Rsync && it.port == 22 -> 873
+                    p == Protocol.SSH && it.port == 873 -> 22
+                    else -> it.port
+                }
+                it.copy(protocol = p, port = port)
+            }
+            next?.invoke()
+        }
+    }
+    fun guidedLogin() {
+        if (Repo.settings.current.protocol == Protocol.SSH) {
+            dialog = Dialog.LoginChoice
+        } else {
+            dialog = Dialog.Text("rsync password", Repo.settings.current.rsyncPassword, "Leave empty if the module doesn't need one", password = true) { v ->
+                update { it.copy(rsyncPassword = v) }
+                dialog = Dialog.Message("Server set up", "Next, add a profile on the home screen to choose what to sync.")
+            }
+        }
+    }
+    LaunchedEffect(Unit) {
+        if (ServerSetup.pending) {
+            ServerSetup.pending = false
+            askProtocol { askAddress { askPort { askUsername { guidedLogin() } } } }
+        }
+    }
+
     val locationPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     val notifPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
@@ -170,33 +256,16 @@ fun SettingsScreen(nav: Navigator) {
         LazyColumn(contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp)) {
             item { SectionHeader("Server") }
             item {
-                Row(Icons.Rounded.Lan, "Protocol", if (s.protocol == Protocol.SSH) "rsync over SSH" else "rsync daemon (rsync://)") {
-                    dialog = Dialog.Choice("Protocol", listOf("rsync over SSH", "rsync daemon (rsync://)"), s.protocol.ordinal) { i ->
-                        val p = Protocol.entries[i]
-                        // Swap the default port along with the protocol, as the original app did.
-                        val port = when {
-                            p == Protocol.Rsync && s.port == 22 -> 873
-                            p == Protocol.SSH && s.port == 873 -> 22
-                            else -> s.port
-                        }
-                        update { it.copy(protocol = p, port = port) }
-                    }
-                }
+                Row(Icons.Rounded.Lan, "Protocol", if (s.protocol == Protocol.SSH) "rsync over SSH" else "rsync daemon (rsync://)") { askProtocol() }
             }
             item {
-                Row(Icons.Rounded.Dns, "Address", s.serverAddress.ifBlank { "Not set" }, warn = s.serverAddress.isBlank()) {
-                    dialog = Dialog.Text("Server address", s.serverAddress, "Host name or IP, e.g. 192.168.1.10") { v -> update { it.copy(serverAddress = v.trim()) } }
-                }
+                Row(Icons.Rounded.Dns, "Address", s.serverAddress.ifBlank { "Not set" }, warn = s.serverAddress.isBlank()) { askAddress() }
             }
             item {
-                Row(Icons.Rounded.Numbers, "Port", s.port.toString()) {
-                    dialog = Dialog.Text("Port", s.port.toString(), number = true) { v -> v.trim().toIntOrNull()?.takeIf { it in 1..65535 }?.let { p -> update { it.copy(port = p) } } }
-                }
+                Row(Icons.Rounded.Numbers, "Port", s.port.toString()) { askPort() }
             }
             item {
-                Row(Icons.Rounded.Person, "Username", s.username.ifBlank { "Not set" }, warn = s.username.isBlank()) {
-                    dialog = Dialog.Text("Username", s.username) { v -> update { it.copy(username = v.trim()) } }
-                }
+                Row(Icons.Rounded.Person, "Username", s.username.ifBlank { "Not set" }, warn = s.username.isBlank()) { askUsername() }
             }
 
             item { SectionHeader("Login") }
@@ -235,13 +304,7 @@ fun SettingsScreen(nav: Navigator) {
                             dialog = Dialog.Message("No server", "Enter the server address first.")
                             return@Row
                         }
-                        dialog = Dialog.Fetching
-                        scope.launch {
-                            dialog = when (val r = hostKeys.fetchFingerprint(s)) {
-                                is HostKeys.Result.Fingerprint -> Dialog.Fingerprint(r.value)
-                                is HostKeys.Result.Error -> Dialog.Message("Couldn't reach the server", r.message)
-                            }
-                        }
+                        hostPrompt.check()
                     }
                 }
                 if (trusted > 0) item {
@@ -329,12 +392,12 @@ fun SettingsScreen(nav: Navigator) {
             }
 
             item { SectionHeader("Backup") }
-            item { Row(Icons.Rounded.Upload, "Export settings", "Server settings and profiles, as a JSON file") { export.launch("syncopoli_export.json") } }
+            item { Row(Icons.Rounded.Upload, "Export settings", "Server settings and profiles, as a JSON file. Passwords are left out") { export.launch("syncopoli_export.json") } }
             item { Row(Icons.Rounded.Download, "Import settings", "Also reads exports from the original Syncopoli") { import.launch(arrayOf("application/json", "text/*", "*/*")) } }
 
             item { SectionHeader("About") }
             item {
-                Row(Icons.Rounded.Info, "Syncopoli ${BuildConfig.VERSION_NAME}", "A modernised fork of Syncopoli by Ashkan Moradi. GPLv3. Bundles rsync 3.1.1 and the Dropbear SSH client.") {}
+                Row(Icons.Rounded.Info, "Syncopoli++ ${BuildConfig.VERSION_NAME}", "A modernised fork of Syncopoli by Ashkan Moradi. GPLv3. Bundles rsync 3.1.1 and the Dropbear SSH client.") {}
             }
         }
     }
@@ -349,36 +412,29 @@ fun SettingsScreen(nav: Navigator) {
             text = { Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) { CircularProgressIndicator() } },
             confirmButton = {},
         )
-        is Dialog.Fingerprint -> AlertDialog(
+        Dialog.LoginChoice -> AlertDialog(
             onDismissRequest = { dialog = null },
-            icon = { Icon(Icons.Rounded.VerifiedUser, null) },
-            title = { Text("Trust this server?") },
+            icon = { Icon(Icons.Rounded.Key, null) },
+            title = { Text("How should this phone log in?") },
             text = {
-                Column {
-                    Text("${s.serverAddress} identifies itself with this SHA-1 fingerprint:")
-                    Spacer(Modifier.height(12.dp))
-                    Text(d.fp, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        "To check it, run this on the server and compare:\nssh-keygen -l -E sha1 -f /etc/ssh/ssh_host_ed25519_key.pub",
-                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                Text(
+                    "A private key is safer and the usual choice: create one on your computer with ssh-keygen (without a passphrase), add its .pub to ~/.ssh/authorized_keys on the server, and copy the private key file to this phone.\n\nA password works too, but is stored on the phone in plain text."
+                )
             },
             confirmButton = {
                 TextButton(onClick = {
-                    dialog = Dialog.Fetching
-                    scope.launch {
-                        val r = hostKeys.accept(s, d.fp)
-                        trusted = withContext(Dispatchers.IO) { hostKeys.knownHostCount() }
-                        dialog = when (r) {
-                            is HostKeys.Result.Fingerprint -> Dialog.Message("Server trusted", "Syncs with ${s.serverAddress} can now connect.")
-                            is HostKeys.Result.Error -> Dialog.Message("Couldn't save the server's key", r.message)
-                        }
-                    }
-                }) { Text("Trust") }
+                    dialog = null; guidedKeyImport = true
+                    importKey.launch(arrayOf("*/*"))
+                }) { Text("Import key") }
             },
-            dismissButton = { TextButton(onClick = { dialog = null }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = {
+                    dialog = Dialog.Text("SSH password", Repo.settings.current.sshPassword, "Stored on this phone in plain text. A key is safer.", password = true) { v ->
+                        update { it.copy(sshPassword = v) }
+                        hostPrompt.check()
+                    }
+                }) { Text("Use a password") }
+            },
         )
         is Dialog.Message -> AlertDialog(
             onDismissRequest = { dialog = null },
@@ -418,14 +474,24 @@ private fun SwitchRow(icon: ImageVector, title: String, summary: String, checked
 
 @Composable
 private fun TextDialog(d: Dialog.Text, onDismiss: () -> Unit) {
-    var value by remember { mutableStateOf(d.value) }
+    // Focused with the old value selected, so typing replaces it.
+    // Keyed on the dialog: in the guided setup one text dialog directly replaces another.
+    var value by remember(d) { mutableStateOf(TextFieldValue(d.value, TextRange(0, d.value.length))) }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(d) { focus.requestFocus() }
+    val error = d.validate(value.text)
+    fun save() {
+        if (error == null) { onDismiss(); d.save(value.text) }
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(d.title) },
         text = {
             OutlinedTextField(
-                value = value, onValueChange = { value = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                supportingText = d.hint?.let { { Text(it) } },
+                value = value, onValueChange = { value = it }, singleLine = true,
+                modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                isError = error != null,
+                supportingText = (error ?: d.hint)?.let { { Text(it) } },
                 visualTransformation = if (d.password) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
                 textStyle = if (d.mono) MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace) else MaterialTheme.typography.bodyLarge,
                 keyboardOptions = KeyboardOptions(
@@ -435,10 +501,12 @@ private fun TextDialog(d: Dialog.Text, onDismiss: () -> Unit) {
                         else -> KeyboardType.Uri
                     },
                     autoCorrectEnabled = false,
+                    imeAction = ImeAction.Done,
                 ),
+                keyboardActions = KeyboardActions(onDone = { save() }),
             )
         },
-        confirmButton = { TextButton(onClick = { d.save(value); onDismiss() }) { Text("Save") } },
+        confirmButton = { TextButton(onClick = ::save, enabled = error == null) { Text("Save") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
 }
@@ -452,7 +520,7 @@ private fun ChoiceDialog(d: Dialog.Choice, onDismiss: () -> Unit) {
             Column {
                 d.options.forEachIndexed { i, label ->
                     ListItem(
-                        modifier = Modifier.selectable(selected = i == d.selected, role = Role.RadioButton) { d.save(i); onDismiss() },
+                        modifier = Modifier.selectable(selected = i == d.selected, role = Role.RadioButton) { onDismiss(); d.save(i) },
                         leadingContent = { RadioButton(selected = i == d.selected, onClick = null) },
                         headlineContent = { Text(label) },
                         colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),

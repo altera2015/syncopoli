@@ -86,7 +86,8 @@ class SettingsStore(context: Context) {
 
     /** Raw key/value access for the export format, which mirrors the original preference keys. */
     fun exportValues(): Map<String, Any> =
-        EXPORT_KEYS.associateWith { k ->
+        // Passwords stay on the phone: the export is a plain file, often saved to shared storage.
+        (EXPORT_KEYS - SECRET_KEYS).associateWith { k ->
             if (k in BOOLEAN_KEYS) prefs.getBoolean(k, false) else prefs.getString(k, "")!!
         }
 
@@ -94,9 +95,15 @@ class SettingsStore(context: Context) {
         val e = prefs.edit()
         for ((k, v) in values) {
             if (k !in EXPORT_KEYS) continue
-            when (v) {
-                is Boolean -> e.putBoolean(k, v)
-                else -> e.putString(k, v.toString())
+            // Store each key with the type read() expects, whatever the file holds: a mismatch
+            // would crash every later start.
+            if (k in BOOLEAN_KEYS) {
+                val on = v == true || v == "true"
+                // A file can't switch on running as root; that stays a choice made in Settings.
+                if (k == KEY_AS_ROOT && on && !prefs.getBoolean(k, false)) continue
+                e.putBoolean(k, on)
+            } else if (v is String || v is Number) {
+                e.putString(k, v.toString())
             }
         }
         e.apply()
@@ -119,6 +126,7 @@ class SettingsStore(context: Context) {
         const val KEY_CHARGER_ONLY = "pref_key_charger_only"
 
         val BOOLEAN_KEYS = setOf(KEY_WIFI_ONLY, KEY_AS_ROOT, KEY_CHARGER_ONLY)
+        val SECRET_KEYS = setOf(KEY_RSYNC_PASSWORD, KEY_SSH_PASSWORD)
         val EXPORT_KEYS = listOf(
             KEY_SERVER_ADDRESS, KEY_PROTOCOL, KEY_USERNAME, KEY_RSYNC_PASSWORD, KEY_OPTIONS,
             KEY_PRIVATE_KEY, KEY_PORT, KEY_FREQUENCY, KEY_SSH_PASSWORD, KEY_WIFI_ONLY,

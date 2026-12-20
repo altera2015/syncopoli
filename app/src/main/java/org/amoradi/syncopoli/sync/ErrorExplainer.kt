@@ -6,6 +6,10 @@ data class Explanation(val outcome: Outcome, val title: String, val hint: String
 
 /** Turns an rsync exit code plus the last lines of output into something a person can act on. */
 object ErrorExplainer {
+    const val HOST_KEY_CHANGED = "The server's identity changed"
+    const val HOST_KEY_UNKNOWN = "The server's identity isn't trusted yet"
+    val HOST_KEY_TITLES = setOf(HOST_KEY_CHANGED, HOST_KEY_UNKNOWN, "The server's host key changed")
+
     fun explain(exitCode: Int, output: List<String>, cancelled: Boolean): Explanation {
         if (cancelled) return Explanation(Outcome.CANCELLED, "Cancelled", null)
         val text = output.joinToString("\n")
@@ -16,13 +20,13 @@ object ErrorExplainer {
         if (exitCode !in setOf(0, 23, 24)) when {
             has("host key mismatch") ->
                 return fail(
-                    "The server's host key changed",
-                    "If you reinstalled the server this is expected: use \"Forget trusted servers\" and then \"Trust server\" in Settings. Otherwise, someone may be intercepting the connection."
+                    HOST_KEY_CHANGED,
+                    "The server presented a different key from the one this phone trusts. Open the app to compare the fingerprints and decide whether to trust it."
                 )
             has("Didn't validate host key", "not in the trusted hosts file") ->
                 return fail(
-                    "The server's identity isn't trusted yet",
-                    "Open Settings and use \"Trust server\" to accept its host key. If you already did, the server's key changed."
+                    HOST_KEY_UNKNOWN,
+                    "This phone needs to trust the server once. Tap \"Check server\" to see its fingerprint and trust it."
                 )
             has("Permission denied (publickey", "No auth methods could be used", "Bad password", "Permission denied, please try again") ->
                 return fail(

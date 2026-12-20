@@ -28,6 +28,7 @@ class RsyncRunner(private val context: Context) {
     private val tools = Tools(context)
 
     fun buildCommand(profile: Profile, s: Settings): List<String> {
+        requireSafeServer(s)
         val args = mutableListOf(tools.rsync.path)
         args += tokenize(s.rsyncOptions)
         args += tokenize(profile.rsyncOptions)
@@ -39,17 +40,19 @@ class RsyncRunner(private val context: Context) {
         val remote: (String) -> String
         when (s.protocol) {
             Protocol.SSH -> {
-                var ssh = "${tools.ssh.path} -p ${s.port}"
-                if (s.privateKeyPath.isNotEmpty()) ssh += " -i ${s.privateKeyPath}"
                 args += "-e"
-                args += if (s.asRoot) "'$ssh'" else ssh
-                remote = { "${s.username}@${s.serverAddress}:$it" }
+                args += sshCommand(tools.ssh.path, s)
+                // Keeps the server's shell from splitting paths with spaces ("my album").
+                args += "--protect-args"
+                remote = { "${s.username}@${s.serverAddress}:${homeRelative(it)}" }
             }
             Protocol.Rsync -> {
                 args += "--port=${s.port}"
                 remote = { "${s.username}@${s.serverAddress}::$it" }
             }
         }
+        // End of options, so a folder whose name starts with "-" can't be read as an rsync option.
+        args += "--"
         if (profile.direction == Direction.OUTGOING) {
             args += profile.sources
             args += remote(profile.destination)
@@ -57,7 +60,9 @@ class RsyncRunner(private val context: Context) {
             args += profile.sources.map(remote)
             args += profile.destination
         }
-        return if (s.asRoot) listOf("su", "--preserve-environment", "--command", args.joinToString(" ")) else args
+        // su hands the command to a shell: quote every argument so paths and options with spaces
+        // or shell characters ("; $( ` ...) stay data instead of running as root.
+        return if (s.asRoot) listOf("su", "--preserve-environment", "--command", args.joinToString(" ", transform = ::shellQuote)) else args
     }
 
     suspend fun run(profile: Profile, s: Settings, trigger: Trigger, index: Int, count: Int): RunRecord =
@@ -226,6 +231,44 @@ class RsyncRunner(private val context: Context) {
     }
 
     companion object {
+        /** With --protect-args the server's shell no longer expands "~", so give rsync a home-relative path. */
+        fun homeRelative(path: String): String = when {
+            path == "~" -> "."
+            path.startsWith("~/") -> path.removePrefix("~/").ifEmpty { "." }
+            else -> path
+        }
+
+        private val SERVER_ADDRESS = Regex("""[A-Za-z0-9_\[][A-Za-z0-9._:%\[\]-]*""")
+
+        /**
+         * Rejects a server address or username that ssh or rsync would read as something else:
+         * a leading "-" is taken as an option, and dropbear gives "," "^" "/" and "@" in the host
+         * a meaning (extra hops, port). Whitespace would also break up known_hosts lines.
+         * @throws IllegalArgumentException with a message for the user.
+         */
+        fun requireSafeServer(s: Settings) {
+            require(SERVER_ADDRESS.matches(s.serverAddress)) {
+                "The server address \"${s.serverAddress}\" isn't valid: use a host name or IP address, without spaces or a port."
+            }
+            val u = s.username
+            require(u.isNotEmpty() && !u.startsWith("-") && u.none { it.isWhitespace() || it.isISOControl() || it == ':' || it == '/' || it == ',' }) {
+                "The username \"$u\" isn't valid: it can't be empty, start with \"-\", or contain spaces, \":\" \"/\" or \",\"."
+            }
+        }
+
+        /** The remote shell command for rsync's -e, which rsync splits on spaces outside quotes. */
+        fun sshCommand(sshPath: String, s: Settings): String {
+            var ssh = "${rshQuote(sshPath)} -p ${s.port}"
+            if (s.privateKeyPath.isNotEmpty()) ssh += " -i ${rshQuote(s.privateKeyPath)}"
+            return ssh
+        }
+
+        /** Quotes one word of an rsync -e command; inside quotes rsync reads a doubled quote as one. */
+        fun rshQuote(word: String): String = "'" + word.replace("'", "''") + "'"
+
+        /** Quotes one argument for a POSIX shell. */
+        fun shellQuote(arg: String): String = "'" + arg.replace("'", "'\\''") + "'"
+
         /**
          * Splits an options string like a shell would, honouring quotes and backslashes.
          * @throws IllegalArgumentException on an unclosed quote.

@@ -48,8 +48,10 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         val profiles = if (names.isNullOrEmpty()) all else names.mapNotNull { n -> all.firstOrNull { it.name == n } }
         if (profiles.isEmpty()) return Result.success()
 
-        if (trigger == Trigger.SCHEDULED) {
-            val blocker = Conditions.blocker(applicationContext, settings)
+        // Only syncs started by the user in the app skip the conditions: any app on the phone can
+        // send the external trigger, and it must not get around "Wi-Fi only" or "only while charging".
+        if (trigger != Trigger.MANUAL) {
+            val blocker = Conditions.blocker(applicationContext, settings, external = trigger == Trigger.EXTERNAL)
             if (blocker != null) {
                 LiveStatus.setWaiting(Waiting(blocker))
                 return Result.success()
