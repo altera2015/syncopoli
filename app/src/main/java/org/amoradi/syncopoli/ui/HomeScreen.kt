@@ -7,6 +7,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import org.amoradi.syncopoli.R
+import org.amoradi.syncopoli.data.UiPrefs
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Arrangement
@@ -47,7 +52,7 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
@@ -122,12 +127,12 @@ fun HomeScreen(nav: Navigator) {
         ) hostPrompt.check(quiet = true)
     }
 
-    val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scroll = TopAppBarDefaults.pinnedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
-                title = { Text("Syncopoli++") },
+            TopAppBar(
+                title = { AppTitle() },
                 actions = {
                     IconButton(onClick = { nav.push(Screen.Edit(null)) }) { Icon(Icons.Rounded.Add, "Add profile") }
                     IconButton(onClick = { nav.push(Screen.Settings) }) { Icon(Icons.Rounded.Settings, "Settings") }
@@ -302,6 +307,10 @@ private fun SetupCards(nav: Navigator, serverConfigured: Boolean) {
     val legacyStorage = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {}
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
+    val ui = remember { UiPrefs(ctx) }
+    var hideNotifications by remember { mutableStateOf(ui.isDismissed(UiPrefs.CARD_NOTIFICATIONS)) }
+    var hideBackground by remember { mutableStateOf(ui.isDismissed(UiPrefs.CARD_BACKGROUND)) }
+
     Column(Modifier.padding(horizontal = 16.dp)) {
         if (!serverConfigured) {
             SetupCard(Icons.Rounded.Dns, "Set up your server", "Enter the address and login of the computer to sync with.", "Set up") {
@@ -315,13 +324,19 @@ private fun SetupCards(nav: Navigator, serverConfigured: Boolean) {
                 if (i != null) ctx.startActivity(i) else legacyStorage.launch(Permissions.legacyStoragePermissions)
             }
         }
-        if (!notifications && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            SetupCard(Icons.Rounded.NotificationsActive, "Turn on notifications", "See progress while syncing and hear about failures.", "Turn on") {
+        AnimatedVisibility(!notifications && !hideNotifications && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU, exit = shrinkVertically() + fadeOut()) {
+            SetupCard(
+                Icons.Rounded.NotificationsActive, "Turn on notifications", "See progress while syncing and hear about failures.", "Turn on",
+                onDismiss = { ui.dismiss(UiPrefs.CARD_NOTIFICATIONS); hideNotifications = true; laterInSettings(ctx) },
+            ) {
                 notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
         }
-        if (!battery) {
-            SetupCard(Icons.Rounded.BatteryAlert, "Let syncs run in the background", "Without this, Android may stop long automatic syncs after a few minutes.", "Allow") {
+        AnimatedVisibility(!battery && !hideBackground, exit = shrinkVertically() + fadeOut()) {
+            SetupCard(
+                Icons.Rounded.BatteryAlert, "Let syncs run in the background", "Without this, Android may stop long automatic syncs after a few minutes.", "Allow",
+                onDismiss = { ui.dismiss(UiPrefs.CARD_BACKGROUND); hideBackground = true; laterInSettings(ctx) },
+            ) {
                 ctx.startActivity(Permissions.batteryExemptIntent(ctx))
             }
         }
@@ -329,7 +344,11 @@ private fun SetupCards(nav: Navigator, serverConfigured: Boolean) {
 }
 
 @Composable
-private fun SetupCard(icon: ImageVector, title: String, text: String, action: String, onClick: () -> Unit) {
+private fun SetupCard(
+    icon: ImageVector, title: String, text: String, action: String,
+    onDismiss: (() -> Unit)? = null,
+    onClick: () -> Unit,
+) {
     Card(
         Modifier.fillMaxWidth().padding(vertical = 6.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
@@ -340,13 +359,29 @@ private fun SetupCard(icon: ImageVector, title: String, text: String, action: St
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onTertiaryContainer)
                 Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onTertiaryContainer)
-                TextButton(onClick = onClick, modifier = Modifier.align(Alignment.End)) {
-                    Text(action)
-                    Spacer(Modifier.width(4.dp))
-                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(16.dp))
+                Row(Modifier.align(Alignment.End)) {
+                    if (onDismiss != null) TextButton(onClick = onDismiss) { Text("Not now") }
+                    TextButton(onClick = onClick) {
+                        Text(action)
+                        Spacer(Modifier.width(4.dp))
+                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(16.dp))
+                    }
                 }
             }
         }
+    }
+}
+
+private fun laterInSettings(ctx: android.content.Context) =
+    android.widget.Toast.makeText(ctx, "You can turn this on later in Settings", android.widget.Toast.LENGTH_LONG).show()
+
+/** The app's logo and name, like the header of Google's apps. */
+@Composable
+private fun AppTitle() {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Image(painterResource(R.drawable.ic_logo), contentDescription = null, modifier = Modifier.size(32.dp))
+        Spacer(Modifier.width(12.dp))
+        Text("Syncopoli++", style = MaterialTheme.typography.titleLarge)
     }
 }
 
