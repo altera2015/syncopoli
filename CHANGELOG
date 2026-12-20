@@ -8,6 +8,8 @@ v1.0.0 (Syncopoli++)
 - Host key checks: confirm a new server's fingerprint; a red warning when a server's key changed
 - Import keys made with ssh-keygen (OpenSSH/PEM), converted with a bundled dropbearconvert
 - Server paths with spaces work over SSH (--protect-args)
+- New adaptive app icon (with a themed version for Android 13+) and a header with the logo
+- The notifications and background cards on the home screen can be dismissed
 - Passwords are stored encrypted with an Android Keystore key; older plain-text ones are migrated
 - Unit test suite (JVM, seconds) and GitHub Actions CI on pull requests; releases run it too
 - Security fixes: host keys are only trusted if they match the fingerprint shown; server address,
