@@ -108,7 +108,6 @@ class ProfileStore(private val dir: File) {
     }
 
     fun historyFor(name: String) = _history.value.filter { it.profile == name }
-    fun lastRun(name: String) = _history.value.firstOrNull { it.profile == name }
 
     private fun save(list: List<Profile>) {
         _profiles.value = list
